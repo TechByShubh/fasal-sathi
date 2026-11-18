@@ -98,31 +98,31 @@ function main() {
   const SYS = {
     overview: { kick: 'Overview', title: 'One wand. Every corner of the field.',
       text: 'The rover drives a grid over the field, stops at each point, lowers the Fasal Sathi wand to read the soil, and spreads lime or gypsum only where the reading says the soil needs it.',
-      spec: [], view: { t: [-0.01, 0.29, 0], yaw: 0.62, pitch: 0.28, dist: 1.92 } },
+      spec: [], view: { t: [0.0, 0.27, 0], yaw: 0.62, pitch: 0.28, dist: 2.45 } },
     wand: { kick: 'Wand · Arduino Uno Q', title: 'The Fasal Sathi wand rides in front.',
       text: 'The same wand that won Season 1. It reads the soil, photographs the crop, and speaks the advice in Hindi. Unstrap it and it still works by hand.',
       spec: [['Reads', 'moisture · temp · pH · EC'], ['Sees', 'webcam + crop ID'], ['Speaks', 'Hindi, out loud'], ['Body', 'Ø150 head · 527 mm']],
-      view: { t: [0.07, 0.49, 0], yaw: 0.30, pitch: 0.10, dist: 1.28 } },
+      view: { t: [0.13, 0.47, 0], yaw: 0.30, pitch: 0.10, dist: 1.62 } },
     lift: { kick: 'Lift · twin NEMA17', title: 'Two columns lower the wand to the ground.',
       text: 'A stepper on each column turns a T8 lead screw. The brass nuts carry the wand holder down 30 mm until the probe touches the soil, then back up.',
       spec: [['Motors', '2 × NEMA17'], ['Screw', 'T8, 2 mm lead'], ['Travel', '30 mm'], ['Load', 'thrust bearing + collar']],
-      view: { t: [0.04, 0.28, 0], yaw: 0.80, pitch: 0.18, dist: 1.30 } },
+      view: { t: [0.10, 0.30, 0], yaw: 0.80, pitch: 0.18, dist: 1.62 } },
     spread: { kick: 'Spreader · by measured pH', title: 'It feeds only the soil that needs it.',
       text: 'Acidic soil gets lime (chuna), alkaline soil gets gypsum. A servo opens the gate, and a spinning disc throws the powder out under the deck.',
       spec: [['Hoppers', 'lime · gypsum'], ['Gate', 'MG996R servo'], ['Spread', 'N20 spinning disc'], ['Rule', 'pH, measured']],
-      view: { t: [-0.19, 0.15, 0.02], yaw: 2.45, pitch: 0.34, dist: 1.10 } },
+      view: { t: [-0.21, 0.17, 0.0], yaw: 2.45, pitch: 0.34, dist: 1.40 } },
     sense: { kick: 'Sensors · HC-SR04', title: 'It sees people and walls before it touches them.',
-      text: 'Three ultrasonic sensors look ahead, one looks back, and an IR line sensor under the bumper keeps it on the grid. Two motion sensors and the wand camera watch the field.',
-      spec: [['Front', '3 × ultrasonic'], ['Rear', '1 × ultrasonic'], ['Floor', 'IR line sensor'], ['Watch', 'PIR × 2 + wand camera']],
-      view: { t: [0.18, 0.10, 0], yaw: 0.36, pitch: 0.18, dist: 0.98 } },
+      text: 'Three ultrasonic sensors set into the front strip look ahead. A fourth sweeps the ground behind on a servo, like a small radar. Two motion sensors on the hub and the wand camera watch the field.',
+      spec: [['Front', '3 × ultrasonic'], ['Rear', 'sweeping ultrasonic'], ['Sweep', 'SG90 servo'], ['Watch', 'PIR × 2 + wand camera']],
+      view: { t: [0.16, 0.13, 0], yaw: 0.36, pitch: 0.20, dist: 1.42 } },
     drive: { kick: 'Drive · 4WD', title: 'Four geared motors that count every turn.',
       text: 'JGB37 motors with encoders let it drive straight and stop exactly on each grid point. Two BTS7960 drivers run the left and right sides.',
-      spec: [['Motors', '4 × JGB37-520'], ['Wheels', 'Ø85 mm'], ['Drivers', '2 × BTS7960'], ['Base', '450 × 260 plywood']],
-      view: { t: [0.10, 0.07, 0.14], yaw: 0.95, pitch: 0.16, dist: 0.92 } },
-    brain: { kick: 'Control · ESP32 + Pi', title: 'Battery and brains under one hood.',
-      text: 'A Raspberry Pi plans the route and runs the hotspot, an ESP32 drives the motors and sensors. The red button cuts all power at once.',
-      spec: [['Battery', '11.1 V Li-ion 3S2P'], ['Brain', 'Raspberry Pi + ESP32'], ['Panel', 'E-stop · voltmeter'], ['Charge', 'USB-C']],
-      view: { t: [-0.12, 0.17, 0.05], yaw: 1.72, pitch: 0.56, dist: 1.05 } },
+      spec: [['Motors', '4 × JGB37-520'], ['Wheels', 'Ø100 mm'], ['Drivers', '2 × BTS7960'], ['Base', '600 × 430 faceted plate']],
+      view: { t: [0.10, 0.09, 0.12], yaw: 0.95, pitch: 0.16, dist: 1.34 } },
+    brain: { kick: 'Control · ESP32 + Pi', title: 'The brains live in one control hub.',
+      text: 'A Raspberry Pi plans the route and runs the hotspot, an ESP32 drives the motors and sensors. The battery hangs under the plate. The red button cuts all power at once.',
+      spec: [['Battery', '11.1 V Li-ion 3S2P'], ['Brain', 'Raspberry Pi + ESP32'], ['Hub', 'FS-01 · 32 × 22 cm'], ['Panel', 'E-stop · voltmeter']],
+      view: { t: [-0.09, 0.17, 0.0], yaw: 1.72, pitch: 0.56, dist: 1.42 } },
   };
   const NAMES = [
     [/^Wand_TFT/, 'wand', 'TFT screen'], [/^Wand_Speaker/, 'wand', 'Speaker'], [/^Wand_OLED/, 'wand', 'OLED weather screen'],
@@ -140,12 +140,13 @@ function main() {
     [/^Sensor_|^RearSensor/, 'sense', 'Ultrasonic sensor'], [/^Bumper_LineSensor|ref-pcb$/, 'sense', 'IR line sensor'], [/^Bumper_LED/, 'sense', 'Status light'],
     [/^Bumper_RubberStrip/, 'sense', 'Rubber bump strip'], [/^P-01|^Brand_Bumper/, 'sense', 'Front sensor bumper'], [/^P-14/, 'sense', 'Rear sensor mount'],
     [/ref-pir$/, 'sense', 'Motion sensor (PIR)'], [/^Hood_LEDWindow/, 'sense', 'Side light'],
-    [/_Tire$|_Tread$/, 'drive', 'Treaded tyre'], [/_Hub$|_Nut$/, 'drive', 'Wheel hub'], [/^Wheel/, 'drive', 'Ø85 wheel'],
+    [/_Tire$|_Tread$/, 'drive', 'Treaded tyre'], [/_Hub$|_Nut$/, 'drive', 'Wheel hub'], [/^Wheel/, 'drive', 'Ø100 wheel'],
+    [/^Radar_/, 'sense', 'Rear sweeping sensor'], [/^Hub_/, 'brain', 'Control hub'], [/^Body_Strips|^Strip_/, 'drive', 'Body strips'],
     [/_Encoder$|_Magnet$|_Header$/, 'drive', 'Motor encoder'], [/_Bracket$/, 'drive', 'Motor bracket'], [/^Motor_/, 'drive', 'JGB37 gear motor'],
     [/^EncoderCable/, 'drive', 'Encoder cable'],
     [/ref-estop$|^Hood_EStop/, 'brain', 'Emergency stop'], [/^Hood_Volt/, 'brain', 'Battery voltmeter'], [/^Hood_Rocker/, 'brain', 'Power switch'],
     [/^Hood_Mute/, 'brain', 'Alarm mute'], [/^Antenna/, 'brain', 'Wi-Fi antenna'], [/^Hood_Status/, 'brain', 'Status LEDs'], [/^Hood_USBC/, 'brain', 'USB-C charging'],
-    [/^P-06|^Hood|^Brand_Hood/, 'brain', 'Electronics hood'], [/^S-01|^Deck/, 'drive', 'Plywood deck'], [/^Cable/, 'lift', 'Motor cable'], [/^Fasteners/, 'drive', 'Screws'],
+    [/^P-06|^Hood|^Brand_Hood/, 'brain', 'Electronics hood'], [/^S-01|^Deck/, 'drive', 'Base plate'], [/^Cable/, 'lift', 'Motor cable'], [/^Fasteners/, 'drive', 'Screws'],
   ];
   function partOf(obj) {
     for (let o = obj; o; o = o.parent) {
@@ -414,6 +415,7 @@ function main() {
   loader.load('model/FasalSathi_Rover.glb', (gltf) => {
     model = gltf.scene; scene.add(model);
     model.traverse((o) => {
+      if (o.isMesh && /ref-pir$/.test(o.name)) { o.visible = false; return; }
       if (o.isMesh) {
         o.material = upgrade(o.material);
         o.castShadow = o.material.name !== 'PETG_Clear'; o.receiveShadow = true;
@@ -427,7 +429,7 @@ function main() {
     showSystem('overview');
     lastInput = -1e9;
   }, (xhr) => {
-    const total = xhr.total || 6833596;
+    const total = xhr.total || 7245916;
     const p = Math.min(99, Math.round(xhr.loaded / total * 100));
     $('ldNum').textContent = p; $('ldBar').style.transform = `scaleX(${p / 100})`;
   }, (err) => { $('ldTxt').textContent = 'Could not load the model. Refresh to try again.'; console.error(err); });
