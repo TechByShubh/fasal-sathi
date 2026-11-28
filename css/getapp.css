@@ -4,8 +4,11 @@
 
 /* the trigger in the nav and at the end */
 .getapp { position: relative; overflow: hidden; }
-.pill.getapp { border-color: color-mix(in srgb, var(--leaf) 70%, transparent); color: var(--leaf); }
-.pill.getapp:hover { background: var(--leaf); color: #07080a; }
+/* the nav app button: solid, quiet, the same size as its neighbour - no outline */
+.nav .pill.getapp { font: 700 13px/1 'Manrope', sans-serif; padding: 12px 17px 12px 14px; gap: 8px; border: 1px solid var(--leaf);
+  background: var(--leaf); color: #07080a; height: auto; }
+.nav .pill.getapp:hover { background: #f1eee7; border-color: #f1eee7; color: #07080a; }
+.nav .pill.getapp .ga-ic { width: 14px; height: 14px; overflow: visible; }
 .getapp .ga-ic { width: 15px; height: 15px; flex: none; }
 .getapp .ga-ic path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .getapp .ga-ic .arrow { animation: gaDrop 2.4s var(--ease) infinite; }
@@ -136,8 +139,10 @@
 .ga-tabs button { position: relative; z-index: 1; padding: 8px 0; border: 0; background: none; cursor: pointer; font: 800 12px 'JB', monospace; letter-spacing: .12em; color: rgba(241, 238, 231, .6); transition: color .3s; }
 .ga-tabs[data-mode="abc"] [data-mode="abc"], .ga-tabs[data-mode="123"] [data-mode="123"] { color: #07080a; }
 .ga-pad { display: grid; gap: 8px; }
-.ga-pad.abc { grid-template-columns: repeat(7, 1fr); }
-.ga-pad.abc .sw { grid-column: span 3; } .ga-pad.abc .bs { grid-column: span 2; }
+.ga-pad.abc { display: flex; flex-direction: column; gap: 9px; }
+.ga-row { display: flex; gap: 6px; justify-content: center; }
+.ga-row .key { flex: 1 1 0; min-width: 0; max-width: 40px; padding: 0; }
+.ga-row .key.sw, .ga-row .key.bs { flex: 1.6 1 0; max-width: 64px; }
 .ga-pad.\31 23 { grid-template-columns: repeat(3, 1fr); max-width: 300px; margin: 0 auto; width: 100%; }
 .key { --lip: #2a3a1a; position: relative; height: 48px; border-radius: 12px; border: 0; cursor: pointer; color: #f1eee7;
   font: 800 17px/1 'Syne', sans-serif; background: linear-gradient(#1c2028, #14171d);
@@ -221,8 +226,11 @@ html.ga-open { overflow: hidden; }
 
 /* nav: two pills side by side; on a phone the app pill says just "App" */
 .nav-r { display: flex; gap: 10px; align-items: center; }
-.getapp .gs { display: none; }
+.getapp .ga-short, .nl-short { display: none; }
 @media (max-width: 600px) {
-  .getapp .gl { display: none; } .getapp .gs { display: inline; }
+  .getapp .ga-long, .nl-long { display: none; } .getapp .ga-short, .nl-short { display: inline; }
+  .nav .brand, .nav .pill { white-space: nowrap; }
+  .nav .pill { padding-left: calc(12 * var(--u)); padding-right: calc(12 * var(--u)); gap: 7px; }
+  .nav .pill.getapp { padding: calc(10 * var(--u)) calc(13 * var(--u)) calc(10 * var(--u)) calc(11 * var(--u)); font-size: calc(12 * var(--u)); }
   .nav-r { gap: 6px; }
 }

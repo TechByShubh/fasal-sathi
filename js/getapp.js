@@ -11,7 +11,6 @@
   'use strict';
   const MANIFEST = 'downloads/app.json';
   const COLORS = { arm64: '#b9f26a', armv7: '#e9c47c', x86_64: '#7fb0ff', universal: '#ff9a2e' };
-  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const DIGITS = '1234567890'.split('');
   const PIN_LEN = 4;
   const enc = new TextEncoder();
@@ -148,8 +147,14 @@
       '123456789'.split('').forEach((d) => pad.append(key_(d, 'n', d)));
       pad.append(key_('ABC', 'sw', 'mode', 'Letters'), key_('0', 'n', '0'), key_(bs, 'bs', 'back', 'Delete'));
     } else {
-      LETTERS.forEach((c) => pad.append(key_(c, 'a', c)));
-      pad.append(key_('123', 'sw', 'mode', 'Numbers'), key_(bs, 'bs', 'back', 'Delete'));
+      // QWERTY: the layout every phone keyboard has, so letters are where the thumb expects them
+      ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].forEach((r, i) => {
+        const row = h('div', 'ga-row r' + i);
+        if (i === 2) row.append(key_('123', 'sw', 'mode', 'Numbers'));
+        r.split('').forEach((c) => row.append(key_(c, 'a', c)));
+        if (i === 2) row.append(key_(bs, 'bs', 'back', 'Delete'));
+        pad.append(row);
+      });
     }
     tabs.dataset.mode = mode;
   }
