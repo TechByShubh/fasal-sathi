@@ -75,19 +75,24 @@ const MWAND = track([
   ['problem', .45, 0, {}],
   ['problem', .66, 0, { mx: 2.6, my: 1.8 }],
   ['problem', 1, 0, {}],
-  ['soil', 0, -.3, { ms: .5, mx: 0, my: 0, sy: .55 }],
+  // drops in from above and lands in the soil, instead of hovering on the heading
+  ['soil', 0, -.3, { ms: .5, mx: 0, my: 10, sy: .55 }],
+  ['soil', .1, 0, { my: 7 }],
+  ['soil', .2, 0, { my: 0 }],
   ['soil', .9, 0, {}],
   ['eye', 0, 0, { ms: .6, sy: 1 }],
   ['voice', 0, 0, { ms: .55, my: -1.6 }],
   ['voice', 1, 0, {}],
-  ['brain', 0, -.3, { ms: .6, my: 0 }],
+  // brain/proof: the desktop path parks it just above the frame, which a tall
+  // phone still shows - lift it clear (it hung half-visible at the top)
+  ['brain', 0, -.3, { ms: .6, my: 7 }],
   ['inside', 0, -.62, { mx: 0 }],
-  ['inside', 0, -.6, { ms: .9, mx: -1.75 }],
+  ['inside', 0, -.6, { ms: .9, mx: -1.75, my: 0 }],
   ['inside', 0, 0, { my: -2.4 }],
   ['inside', .4, 0, {}],
   ['inside', .55, 0, { ms: .72, my: -3.6 }],
   ['inside', .97, 0, {}],
-  ['proof', 0, -.35, { ms: .6, mx: 0, my: 0 }],
+  ['proof', 0, -.35, { ms: .6, mx: 0, my: 7 }],
   ['team', 0, -.7, { my: 30 }],
 ]);
 const SET = track([
@@ -129,12 +134,16 @@ function scaleUV(geo, sx, sy) {
   return geo;
 }
 
+const COARSE = matchMedia('(pointer: coarse)').matches;
+
 export async function createWorld(canvas) {
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    // phones: no MSAA (their pixels are already tiny) and fewer of them
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !COARSE, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { return null; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  let pr = Math.min(devicePixelRatio, COARSE ? 1.5 : 1.75);
+  renderer.setPixelRatio(pr);
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
@@ -495,6 +504,7 @@ export async function createWorld(canvas) {
   const cur = { mx: 0, my: 0 };
   function resize() {
     W = innerWidth; H = innerHeight; mobile = W / H < .85;
+    renderer.setPixelRatio(pr);
     // short phones have less room between the stacked lines of copy
     fitK = W < 600 ? clamp(H / W / 2.05, .8, 1) : 1;
     renderer.setSize(W, H, false);
@@ -503,8 +513,18 @@ export async function createWorld(canvas) {
   }
   resize();
 
+  // a phone that cannot hold the frame rate draws fewer pixels, step by step
+  let slowEma = .016, slowFor = 0;
+  function govern(dt) {
+    if (!COARSE || pr <= 1) return;
+    slowEma += (dt - slowEma) * .05;
+    slowFor = slowEma > .024 ? slowFor + dt : 0;
+    if (slowFor > 1.5) { pr = Math.max(1, pr - .25); slowFor = 0; slowEma = .016; resize(); }
+  }
+
   function frame(st) {
     const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; time += dt;
+    govern(dt);
     const y = st.y, P = WAND.get(y), S = SET.get(y), ch = st.ch;
     cur.mx = mix(cur.mx, st.mouse.x, .05); cur.my = mix(cur.my, st.mouse.y, .05);
 

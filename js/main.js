@@ -9,6 +9,7 @@ const band = (p, a, b) => clamp((p - a) / (b - a));
 const ease = (t) => 1 - Math.pow(1 - t, 3);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
+const coarse = matchMedia('(pointer: coarse)').matches;
 
 // ── split headings into words for the reveal
 function split(el) {
@@ -72,11 +73,49 @@ if (!still && fine) {
     target = clamp(target + e.deltaY * (e.deltaMode === 1 ? 36 : 1), 0, maxY);
   }, { passive: false });
 }
+// ── touch: the page is carried, not flung. The finger drags it through a light
+// spring (the same frame moves page, wand and type, so nothing lags or jumps),
+// and a release throws it with weight: the glide is capped near one screen and
+// a hard flick is squeezed (tanh), so it slows into place instead of shooting
+// three chapters past. Native scrolling is left alone inside the app sheet and
+// for pinch-zoom. It also keeps the address bar from sliding in and out, which
+// used to fire a resize - and a full re-layout - many times a swipe.
+let touching = false, tY = 0, tT = 0, tV = 0, tMoved = false;
+const native = (e) => document.documentElement.classList.contains('ga-open') || (e.target.closest && e.target.closest('.ga, input, textarea, select'));
+if (coarse && !still) {
+  document.documentElement.classList.add('carried');
+  addEventListener('touchstart', (e) => {
+    if (loading || e.touches.length !== 1 || native(e)) { touching = false; return; }
+    touching = true; tMoved = false; tY = e.touches[0].clientY; tT = performance.now(); tV = 0;
+    target = cur; // a touch catches a glide
+  }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    if (!touching || e.touches.length !== 1) return;
+    const y = e.touches[0].clientY, now = performance.now(), dy = tY - y;
+    if (!tMoved && Math.abs(dy) < 4) return;   // a tap is still a tap
+    tMoved = true;
+    e.preventDefault();
+    target = clamp(target + dy, 0, maxY);
+    const v = dy / Math.max(8, now - tT);       // px per ms
+    tV = tV * .55 + v * .45;
+    tY = y; tT = now;
+  }, { passive: false });
+  const release = () => {
+    if (!touching) return;
+    touching = false;
+    if (!tMoved || performance.now() - tT > 120) return;   // held still before lifting: no throw
+    const CAP = 2.4;                                         // px/ms, the hardest throw
+    const v = CAP * Math.tanh(tV / CAP);
+    target = clamp(target + v * 330, 0, maxY);
+  };
+  addEventListener('touchend', release, { passive: true });
+  addEventListener('touchcancel', release, { passive: true });
+}
 addEventListener('scroll', () => { if (Math.abs(scrollY - cur) > 3) target = cur = scrollY; }, { passive: true });
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   const t = $(a.getAttribute('href')); if (!t) return;
   e.preventDefault(); const y = t.id === 'top' ? 0 : t.getBoundingClientRect().top + scrollY;
-  if (still || !fine) scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' }); else target = clamp(y, 0, maxY);
+  if (still || (!fine && !coarse)) scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' }); else target = clamp(y, 0, maxY);
 }));
 
 // ── pointer: viewfinder cursor and magnetic buttons
@@ -231,13 +270,22 @@ function fitHero() {
   fw.style.fontSize = (100 * (innerWidth - 2 * parseFloat(getComputedStyle($('.foot')).paddingLeft)) / fw.getBoundingClientRect().width).toFixed(1) + 'px';
 }
 document.fonts.ready.then(fitHero);
-addEventListener('resize', () => { fitHero(); measure(); world?.resize(); world?.layout(pos); });
+let lastW = innerWidth, lastH = innerHeight;
+addEventListener('resize', () => {
+  const onlyBar = coarse && innerWidth === lastW && Math.abs(innerHeight - lastH) < 160;
+  lastW = innerWidth; lastH = innerHeight;
+  world?.resize();
+  if (onlyBar) return;   // the address bar: the canvas follows, the film stays put
+  fitHero(); measure(); world?.layout(pos);
+});
 addEventListener('load', () => { measure(); world?.layout(pos); });
 new ResizeObserver(() => { measure(); world?.layout(pos); }).observe(document.body);
 
 function loop(now) {
   const t = now / 1000;
-  if (Math.abs(target - cur) > .4) { cur += (target - cur) * .085; scrollTo(0, cur); } else if (target !== cur) { cur = target; scrollTo(0, cur); }
+  // under the finger the page stays close (k .42); gliding it eases out (.09)
+  const k = touching ? .42 : (coarse ? .09 : .085);
+  if (Math.abs(target - cur) > .4) { cur += (target - cur) * k; scrollTo(0, cur); } else if (target !== cur) { cur = target; scrollTo(0, cur); }
   const y = window.__forceY ?? scrollY;
   const ch = chState(y);
   dom(y, ch, t);

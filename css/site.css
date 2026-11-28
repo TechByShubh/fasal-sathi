@@ -27,7 +27,7 @@ a { color: inherit; text-decoration: none; }
 .gold { color: var(--gold); }
 
 /* layers */
-#world { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 20; pointer-events: none; }
+#world { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; }
 #labels { position: fixed; inset: 0; z-index: 21; pointer-events: none; }
 .grain { position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -488,3 +488,11 @@ html.no-webgl .hero::after { content: ''; position: absolute; left: 50%; top: 50
 @media (max-aspect-ratio: 17/20) { .rover-cta { position: absolute; right: 0; top: calc(100svh - 296px); margin-top: 0; transform: scale(.92); transform-origin: right center; } }
 @media (max-width: 600px) { .rover-cta { display: none; } }
 @media (prefers-reduced-motion: reduce) { .rover-cta *, .rc-frame { animation: none !important; } .rc-sprouts .st { stroke-dashoffset: 0; } .rc-sprouts .lf, .rc-sprouts .bud, .rc-sprouts .pad, .rc-sprouts .via { transform: none; } }
+
+/* phones: the page is carried by script (main.js), so no rubber-band or
+   pull-to-refresh fighting it, and no full-screen blend layer to composite
+   over the 3D every frame */
+@media (pointer: coarse) {
+  html.carried, html.carried body { overscroll-behavior: none; }
+  .grain { display: none; }
+}
