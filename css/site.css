@@ -298,8 +298,10 @@ html.go .hw { translate: 0 0; }
 .ticks li { display: flex; gap: 10px; align-items: center; }
 .ticks li::before { content: ''; width: 7px; height: 7px; background: #ffd29b; transform: rotate(45deg); }
 .phones { position: relative; height: 78vh; perspective: 1400px; }
-.ph { position: absolute; top: 50%; left: 50%; width: clamp(180px, 15vw, 270px); aspect-ratio: 540 / 1170; padding: 9px; border-radius: 38px; background: #0b0c0f; box-shadow: 0 0 0 1.5px #34363c, 0 40px 80px -20px rgba(0,0,0,.55); will-change: transform; }
-.ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 30px; }
+/* a modern phone: a hairline titanium edge and a 4 px black bezel */
+.ph { position: absolute; top: 50%; left: 50%; width: clamp(180px, 15vw, 270px); aspect-ratio: 9 / 20; padding: 4px; border-radius: 30px; background: #050507; box-shadow: 0 0 0 1px #5a5d66, 0 0 0 2.5px #1b1c20, 0 40px 80px -20px rgba(0,0,0,.55); will-change: transform; }
+.ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; }
+.app-get { margin-top: 30px; }
 .ph.p1 { transform: translate(-135%, -46%) rotateY(18deg) rotateZ(-5deg); }
 .ph.p2 { transform: translate(-50%, -54%); z-index: 2; }
 .ph.p3 { transform: translate(35%, -46%) rotateY(-18deg) rotateZ(5deg); }
@@ -433,8 +435,9 @@ html.go .hw { translate: 0 0; }
   .app { grid-template-columns: 1fr; padding-top: 14svh; gap: 30px; }
   .app-p { font-size: calc(17 * var(--u)); }
   .phones { height: min(62svh, 118vw); }
-  .ph { width: 38vw; border-radius: calc(30 * var(--u)); }
+  .ph { width: 40vw; padding: 3px; border-radius: calc(26 * var(--u)); }
   .ph img { border-radius: calc(23 * var(--u)); }
+  .app-get { margin-top: 22px; }
 
   .win-h { font-size: 14.2vw; }
   .win-sub { font-size: calc(16 * var(--u)); }
@@ -574,4 +577,34 @@ html.no-webgl .hero::after { content: ''; position: absolute; left: 50%; top: 50
   .in-sub { display: none; }   /* as on upright phones: the labels say it */
   .in-h { top: auto; bottom: 22px; }
   .inside .kicker { top: auto; bottom: 82px; }
+}
+
+/* ── the scroll meter (phones): a thin track at the right edge, filling as the
+   film plays, a tick for every chapter that lights as you pass it, and the
+   percentage riding the tip. Bright while you swipe, quiet when you stop. */
+.meter { display: none; }
+@media (pointer: coarse), (max-aspect-ratio: 17/20) {
+  .meter { display: block; position: absolute; right: 9px; top: 28vh; height: 44vh; width: 60px;
+    color: var(--fg); transition: opacity .6s var(--ease); contain: layout style size; }
+  .mt-track { position: absolute; right: 9px; top: 0; bottom: 0; width: 3px; border-radius: 3px;
+    background: color-mix(in srgb, currentColor 16%, transparent); overflow: hidden; }
+  .mt-fill { position: absolute; left: 0; right: 0; top: 0; height: 100%; transform-origin: top; transform: scaleY(0); will-change: transform;
+    background: linear-gradient(var(--leaf), var(--saffron)); border-radius: 3px; }
+  .meter .tk { position: absolute; right: 7px; width: 7px; height: 1.5px; border-radius: 1px; background: color-mix(in srgb, currentColor 35%, transparent);
+    transition: background .4s, transform .4s var(--ease); transform-origin: right; }
+  .meter .tk.past { background: var(--saffron); transform: scaleX(1.3); }
+  .mt-tip { position: absolute; right: 16px; top: 0; transform: translateY(-50%); will-change: transform; white-space: nowrap;
+    font: 700 11px/1 'JB', monospace; letter-spacing: .04em; padding: 4px 6px 4px 7px; border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 72%, transparent); color: currentColor; opacity: .55; transition: opacity .5s; }
+  .mt-tip::after { content: ''; position: absolute; right: -9px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+    background: var(--saffron); box-shadow: 0 0 8px var(--saffron); }
+  .meter.live .mt-tip { opacity: 1; }
+  .meter.done .mt-tip::after { background: var(--leaf); box-shadow: 0 0 10px var(--leaf); }
+  html:not(.go) .meter { opacity: 0; }
+}
+@media (pointer: coarse) and (min-aspect-ratio: 17/20) and (max-height: 500px) {
+  .meter { height: 56vh; }
+}
+@media (max-aspect-ratio: 17/20) and (max-height: 700px) {
+  .idcard { width: calc(176 * var(--u)); padding: 12px 14px; }
 }

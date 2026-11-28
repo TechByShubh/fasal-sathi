@@ -61,6 +61,7 @@ function measure() {
   vh = innerHeight;
   secs.forEach((s) => { const r = s.el.getBoundingClientRect(); s.top = r.top + scrollY; s.h = r.height; });
   maxY = document.documentElement.scrollHeight - vh;
+  if (typeof meterLayout === 'function') meterLayout();
 }
 const pos = (id, f = 0, off = 0) => { const s = byId[id]; return s.top + f * Math.max(s.h - vh, 0) + off * vh; };
 
@@ -211,6 +212,7 @@ function dom(y, ch, t) {
   const secsT = Math.round(clamp(y / maxY) * 60);
   hudT.textContent = `T+00:${String(secsT).padStart(2, '0')} / 01:00`;
   hudBar.style.setProperty('--p', clamp(y / maxY));
+  meterTick(y);
   if (curSec.bg !== curBg) {
     curBg = curSec.bg;
     document.documentElement.style.setProperty('--bg', curSec.bg); document.documentElement.style.setProperty('--fg', curSec.fg);
@@ -253,6 +255,36 @@ function placeLabels(list) {
     if (el._y === undefined) continue;
     el.style.transform = `translate3d(${el._x.toFixed(1)}px, ${el._y.toFixed(1)}px, 0)`;
   }
+}
+
+// ── the phone scroll meter
+const meter = $('#meter'), mtTip = meter && meter.querySelector('.mt-tip b');
+let mtTicks = [], mtLastY = -1, mtStill = 70, mtShown = -1;
+let mtH = 0, mtFill = meter && meter.querySelector('.mt-fill'), mtTipEl = meter && meter.querySelector('.mt-tip'), mtP = -1;
+function meterLayout() {
+  if (!meter) return;
+  mtH = meter.offsetHeight;
+  meter.querySelectorAll('.tk').forEach((t) => t.remove());
+  mtTicks = secs.filter((s) => s.id !== 'hero' && s.id !== 'foot').map((s) => {
+    const f = clamp(s.top / maxY), t = document.createElement('i');
+    t.className = 'tk'; t.style.top = (f * 100).toFixed(2) + '%'; meter.append(t);
+    return { f, t, on: false };
+  });
+}
+function meterTick(y) {
+  if (!meter) return;
+  const p = clamp(y / maxY);
+  const moving = Math.abs(y - mtLastY) > .5;
+  mtLastY = y;
+  if (moving) { if (mtStill >= 70) meter.classList.add('live'); mtStill = 0; } else if (++mtStill === 70) meter.classList.remove('live');
+  if (Math.abs(p - mtP) < .0005) return;           // nothing new to draw
+  mtP = p;
+  // compositor-only: a scale and a translate, never a layout
+  mtFill.style.transform = `scaleY(${p.toFixed(4)})`;
+  mtTipEl.style.transform = `translate3d(0, ${(p * mtH).toFixed(1)}px, 0) translateY(-50%)`;
+  const pct = Math.round(p * 100);
+  if (pct !== mtShown) { mtShown = pct; mtTip.textContent = pct; meter.classList.toggle('done', pct >= 99); }
+  for (const k of mtTicks) { const on = p >= k.f - .002; if (on !== k.on) { k.on = on; k.t.classList.toggle('past', on); } }
 }
 
 // ── boot

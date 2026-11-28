@@ -76,12 +76,13 @@ const MWAND = track([
   ['problem', .66, 0, { mx: 2.6, my: 1.8 }],
   ['problem', 1, 0, {}],
   // drops in from above and lands in the soil, instead of hovering on the heading
+  // the soil block fills the width: the wand grows as it comes down into it
   ['soil', 0, -.3, { ms: .5, mx: 0, my: 10, sy: .55 }],
-  ['soil', .1, 0, { my: 7 }],
-  ['soil', .2, 0, { my: 0 }],
+  ['soil', .1, 0, { ms: .54, my: 7 }],
+  ['soil', .2, 0, { ms: .62, my: 0, sy: .62 }],
   ['soil', .9, 0, {}],
-  ['eye', 0, 0, { ms: .6, sy: 1 }],
-  ['voice', 0, 0, { ms: .55, my: -1.6 }],
+  ['eye', 0, 0, { ms: .74, sy: .62 }],
+  ['voice', 0, 0, { ms: .58, my: -1.15 }],
   ['voice', 1, 0, {}],
   // brain/proof: the desktop path parks it just above the frame, which a tall
   // phone still shows - lift it clear (it hung half-visible at the top)
@@ -90,7 +91,7 @@ const MWAND = track([
   ['inside', 0, -.6, { ms: .9, mx: -1.75, my: 0 }],
   ['inside', 0, 0, { my: -2.4 }],
   ['inside', .4, 0, {}],
-  ['inside', .55, 0, { ms: .72, my: -3.6 }],
+  ['inside', .55, 0, { ms: .8, my: -3.6 }],
   ['inside', .97, 0, {}],
   ['proof', 0, -.35, { ms: .6, mx: 0, my: 7 }],
   ['team', 0, -.7, { my: 30 }],
@@ -142,7 +143,8 @@ export async function createWorld(canvas) {
     // phones: no MSAA (their pixels are already tiny) and fewer of them
     renderer = new THREE.WebGLRenderer({ canvas, antialias: !COARSE, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { return null; }
-  let pr = Math.min(devicePixelRatio, COARSE ? 1.5 : 1.75);
+  // phones start sharp (2x); the governor below steps down only if one cannot keep up
+  let pr = Math.min(devicePixelRatio, COARSE ? 2 : 1.75);
   renderer.setPixelRatio(pr);
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -568,6 +570,7 @@ export async function createWorld(canvas) {
     // soil
     soil.visible = S.soil > -7.9;
     soil.position.y = S.soil;
+    tilt.position.x = mobile ? x : -.7;   // phones: the block centred under the wand
     sway.value = time;
     const tip = new THREE.Vector3(0, -3.62, 0); probe.localToWorld(tip.set(0, -3.95, 0));
     wave.worldToLocal(tip); waveMat.uniforms.uTip.value.set(tip.x, tip.y + .2);
@@ -578,7 +581,7 @@ export async function createWorld(canvas) {
     const eyeP = ch.eye?.p || 0;
     leafG.position.set(mobile ? -.75 : .85, S.leaf + (mobile ? 1.0 : .28), .5);
     leafG.rotation.set(-.15 + cur.my * .1, Math.sin(time * .45) * .28 + eyeP * .5 + cur.mx * .2, -.18);
-    leafG.scale.setScalar(mobile ? .62 : 1.2);
+    leafG.scale.setScalar(mobile ? .74 : 1.2);
     const sweep = band(eyeP, .14, .62), scanY = mix(1.35, -1.35, sweep);
     scanBar.position.y = scanY; scanGlow.position.y = scanY + .25;
     const scanOn = sweep > 0 && sweep < 1 ? 1 : 0;
