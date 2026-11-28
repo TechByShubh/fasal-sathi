@@ -236,8 +236,22 @@ function placeLabels(list) {
     if (!a.on && !el.classList.contains('on')) { if (el.style.opacity === '0') continue; }
     if (!el._w || el._side !== a.left) { el._w = el.offsetWidth; el._h = el.offsetHeight; el._side = a.left; }
     if (a.mobile) { const lw = Math.max(14, innerWidth * .5 - a.x); el.style.setProperty('--lw', lw + 'px'); el._w = 0; }
-    const x = a.left ? a.x - el._w + 4.5 : a.x - 4.5;
-    el.style.transform = `translate3d(${x.toFixed(1)}px, ${(a.y - el._h / 2).toFixed(1)}px, 0)`;
+    el._x = a.left ? a.x - el._w + 4.5 : a.x - 4.5;
+    el._y = a.y - el._h / 2;
+    el._on = a.on; el._left = a.left;
+  }
+  // on a small screen two parts can sit closer than two labels are tall:
+  // labels on the same side push apart instead of printing over each other
+  for (const side of [true, false]) {
+    const col = [...labs.values()].filter((e) => e._on && e._left === side && e._y !== undefined).sort((p, q) => p._y - q._y);
+    for (let i = 1; i < col.length; i++) {
+      const min = col[i - 1]._y + col[i - 1]._h + 3;
+      if (col[i]._y < min) col[i]._y = min;
+    }
+  }
+  for (const el of labs.values()) {
+    if (el._y === undefined) continue;
+    el.style.transform = `translate3d(${el._x.toFixed(1)}px, ${el._y.toFixed(1)}px, 0)`;
   }
 }
 

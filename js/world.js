@@ -534,7 +534,10 @@ export async function createWorld(canvas) {
     let { x, s } = P, py = P.y;
     const M = mobile ? MWAND.get(y) : null;
     if (mobile) { x = M.mx + x * .12; py += M.my; }
-    stage.scale.setScalar(mobile ? M.ms * fitK : 1); stage.position.y = mobile ? M.sy : 0;
+    // phones on their side: the same scene a little smaller and lower, so the
+    // teardown labels clear the top bar
+    const shortK = !mobile && H < 520 ? .84 : 1;
+    stage.scale.setScalar(mobile ? M.ms * fitK : shortK); stage.position.y = mobile ? M.sy : (shortK < 1 ? -.28 : 0);
     const intro = ease(clamp(st.intro ?? 1));
     py -= (1 - intro) * 5.5;
     const bob = Math.sin(time * 1.1) * .06 * (1 - (ch.soil?.vis || 0));

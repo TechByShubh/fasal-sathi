@@ -496,3 +496,82 @@ html.no-webgl .hero::after { content: ''; position: absolute; left: 50%; top: 50
   html.carried, html.carried body { overscroll-behavior: none; }
   .grain { display: none; }
 }
+
+/* ── phones, 29 Nov: shorter chapters, readable small type, bigger taps ──
+   The pinned chapters keep every animation; on a phone they simply play over
+   about two-thirds of the swiping, so nothing sits still under a thumb. */
+@media (pointer: coarse) {
+  .pin { height: calc(var(--len, 300vh) * .75); }
+  .kicker, .eyebrow, .hud-r span, .step .no, .ladder > p.mono, .mq span, .ticks li,
+  .foot-row span, .awards span, .people p.mono, figcaption.mono, figcaption.mono b,
+  .idrow span, .idrow b, .idrow i, ul.mono li, .mono > li, li em, .rd .mono, .rd .mono em, .win span.mono {
+    font-size: max(12.5px, calc(12.5 * var(--u))) !important;
+    letter-spacing: .05em;
+  }
+  .nav .pill { min-height: 44px; }
+  .nav .brand { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* short upright phones (≈640 tall): Voice's tabs and lines sit lower, in the
+   room above the waveform, so the wand has space between them and the heading */
+@media (max-aspect-ratio: 17/20) and (max-height: 700px) {
+  .say { bottom: 2.5svh; }
+  .lines { height: calc(126 * var(--u)); }
+  .wave { height: 32px; }
+}
+/* upright phones: the corner timer is decoration and printed over content */
+@media (pointer: coarse) and (max-aspect-ratio: 17/20) {
+  .hud-r { display: none; }
+}
+
+/* phones on their side (≈360-430 tall) */
+@media (min-aspect-ratio: 17/20) and (max-height: 500px) {
+  .nav { padding-top: 10px; padding-bottom: 10px; }
+  .problem .kicker, .soil-head, .voice .kicker, .inside .kicker { top: 62px; }
+  .voice-h, .in-h { top: 82px; font-size: 26px; max-width: 22ch; }
+  .say { left: var(--pad); right: auto; width: 48vw; bottom: 12px; }
+  .tabs { margin-bottom: 8px; }
+  .tabs span { font-size: 12.5px; padding: 5px 10px; }
+  .lines { height: 92px; }
+  .dev { font-size: 18px; }
+  .gl { font-size: 12.5px; }
+  .wave { height: 24px; }
+  .real-head { top: 58px; }
+  .track { top: auto; bottom: 14px; }
+  .track figure { width: calc(48vh * 9 / 16); }
+  .timer { top: 62px; font-size: 36px; }
+  .reads { bottom: 12px; }
+  .soil-note { bottom: 12px; }
+}
+
+/* touch screens: frosted glass over a moving 3D scene is re-blurred every frame
+   on a phone's GPU - a slightly darker solid glass looks the same and costs nothing */
+@media (pointer: coarse) {
+  .rd, .idcard, .badge, .rover-cta { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .rd { background: color-mix(in srgb, #000 62%, transparent); }
+  .idcard { background: rgba(8, 10, 12, .86); }
+  .badge { background: rgba(12, 14, 18, .78); }
+}
+
+/* phones on their side, part two: Inside, Real and Soil */
+@media (min-aspect-ratio: 17/20) and (max-height: 500px) {
+  .in-h { font-size: 22px; max-width: 11ch; }
+  .real-head .h2 { font-size: 22px; max-width: 26ch; }
+  .track figure { width: calc(36vh * 9 / 16); }
+  .track figure:nth-child(even) { transform: translateY(2vh); }
+  .track figcaption { display: none; }
+  .reads { top: 58px; bottom: auto; transform: none; grid-template-columns: 1fr 1fr; width: min(300px, 34vw); gap: 6px; }
+  .rd { padding: 6px 10px; border-radius: 10px; }
+  .rd b { font-size: 18px; }
+  .rd small { font-size: 11px; }
+  .rd.est { grid-column: span 2; }
+  .soil-note { display: none; }
+}
+@media (min-aspect-ratio: 17/20) and (max-height: 500px) {
+  .timer { top: auto; bottom: 16px; left: var(--pad); right: auto; font-size: 30px; }
+  .reads { top: 54px; right: 8px; width: 33vw; }
+  .rd { padding: 4px 9px; }
+  .in-sub { display: none; }   /* as on upright phones: the labels say it */
+  .in-h { top: auto; bottom: 22px; }
+  .inside .kicker { top: auto; bottom: 82px; }
+}
