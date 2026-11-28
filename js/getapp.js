@@ -68,26 +68,12 @@
   root.innerHTML = `
     <div class="ga-scrim" data-close></div>
     <div class="ga-card">
-      <i class="ga-vf tl"></i><i class="ga-vf tr"></i><i class="ga-vf bl"></i><i class="ga-vf br"></i>
       <i class="ga-scan"></i>
       <button class="ga-x" data-close aria-label="Close"><span></span><span></span></button>
-      <section class="ga-l">
-        <p class="ga-k mono"><i></i><span id="gaVer">Fasal Sathi app</span></p>
-        <h2 id="gaTitle">Get the <em>app</em><span class="hi">ऐप पाएँ</span></h2>
-        <div class="ga-dev">
-          <svg class="ga-phone" viewBox="0 0 40 64" aria-hidden="true">
-            <rect x="2" y="2" width="36" height="60" rx="7"/><rect class="scr" x="6" y="9" width="28" height="44" rx="2"/>
-            <rect class="chip" x="12" y="22" width="16" height="16" rx="2"/>
-            <path class="pins" d="M15 19v3M20 19v3M25 19v3M15 38v3M20 38v3M25 38v3M9 25h3M9 30h3M9 35h3M28 25h3M28 30h3M28 35h3"/>
-          </svg>
-          <div><p class="mono dim">This device</p><p class="ga-devt" id="gaDev">Looking…</p><p class="ga-devs mono" id="gaDevS"></p></div>
-        </div>
+      <section class="ga-one">
+        <h2 id="gaTitle">Get the <em>app</em></h2>
         <div class="ga-files" id="gaFiles" role="radiogroup" aria-label="APK file"></div>
-      </section>
-      <section class="ga-r">
-        <div class="ga-pinhead">
-          <p class="mono dim">Plant the PIN</p><p class="hi">पिन बोइए</p>
-        </div>
+        <p class="ga-devs" id="gaDevS"></p><span id="gaDev" hidden></span><span id="gaVer" hidden></span>
         <div class="ga-beds" id="gaBeds" aria-live="polite"></div>
         <p class="ga-msg" id="gaMsg">&nbsp;</p>
         <div class="ga-padwrap" id="gaPadWrap">
@@ -164,39 +150,36 @@
   function drawFiles() {
     const box = $('#gaFiles', root);
     box.innerHTML = '';
+    // the chosen file only; "change" opens the other three, one line each
     let order = [...man.files].sort((a, b) => (a.id === dev.id ? -1 : b.id === dev.id ? 1 : 0));
-    // a phone shows the chosen file and folds the rest, so the pad fits
-    const fold = narrow.matches && !showAll;
-    if (fold) order = order.filter((f) => f === sel);
+    if (!showAll) order = order.filter((f) => f === sel);
+    box.classList.toggle('open', showAll);
     order.forEach((f) => {
-      const best = f.id === dev.id;
-      const row = h('button', 'ga-file' + (sel === f ? ' on' : '') + (best ? ' best' : ''), `
+      const row = h('button', 'ga-file' + (sel === f ? ' on' : ''), `
         <span class="arch">${f.arch}</span>
-        <span class="fn"><b>${f.name.replace(f.arch, `<em>${f.arch}</em>`)}</b><small>${f.note}</small></span>
+        <span class="fn" title="${f.name}">Fasal Sathi ${man.version}</span>
         <span class="sz mono">${mb(f.size)}</span>
-        ${best ? `<span class="tag mono">${dev.sure ? 'Best for this device' : dev.kind === 'android' ? 'Best guess' : 'Most phones'}</span>` : ''}`);
+        ${!showAll ? '<span class="chg mono">change</span>' : ''}`);
       row.type = 'button';
       row.style.setProperty('--c', COLORS[f.id] || '#fff');
       row.setAttribute('role', 'radio');
       row.setAttribute('aria-checked', sel === f ? 'true' : 'false');
-      row.addEventListener('click', () => { if (busy) return; sel = f; showAll = false; buzz(8); drawFiles(); });
+      row.addEventListener('click', () => {
+        if (busy) return;
+        if (!showAll) { showAll = true; } else { sel = f; showAll = false; }
+        buzz(8); drawFiles();
+      });
       box.append(row);
     });
-    if (fold) {
-      const more = h('button', 'ga-more mono', `Other files · ${man.files.length - 1} <i>▾</i>`);
-      more.type = 'button';
-      more.addEventListener('click', () => { showAll = true; buzz(6); drawFiles(); });
-      box.append(more);
-    }
   }
   narrow.addEventListener && narrow.addEventListener('change', () => man && drawFiles());
 
   function showDevice() {
-    const t = $('#gaDev', root), s = $('#gaDevS', root);
-    if (dev.kind === 'ios') { t.textContent = dev.os; s.textContent = 'The app is for Android phones'; root.classList.add('ios'); return; }
-    if (dev.kind === 'desktop') { t.textContent = dev.os; s.textContent = 'Pick the file for the phone, then copy it across'; return; }
-    t.textContent = (dev.model ? dev.model + ' · ' : '') + dev.os;
-    s.textContent = dev.chip + (dev.sure ? '' : ' · best guess');
+    // one quiet line: why this file
+    const s = $('#gaDevS', root);
+    if (dev.kind === 'ios') { s.textContent = 'The app is for Android phones'; root.classList.add('ios'); return; }
+    if (dev.kind === 'desktop') { s.textContent = 'Fits most phones. Copy it to the phone to install.'; return; }
+    s.textContent = dev.sure ? 'Picked for this phone' : 'Best guess for this phone';
   }
 
   // ── PIN ───────────────────────────────────────────────────────────────────
