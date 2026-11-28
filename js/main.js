@@ -67,7 +67,7 @@ const pos = (id, f = 0, off = 0) => { const s = byId[id]; return s.top + f * Mat
 let target = scrollY, cur = scrollY;
 if (!still && fine) {
   addEventListener('wheel', (e) => {
-    if (e.ctrlKey || loading) return;
+    if (e.ctrlKey || loading || document.documentElement.classList.contains('ga-open')) return;
     e.preventDefault();
     target = clamp(target + e.deltaY * (e.deltaMode === 1 ? 36 : 1), 0, maxY);
   }, { passive: false });

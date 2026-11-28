@@ -1,0 +1,228 @@
+/* Get the app — the seed vault. Instrument black, the wand's cobalt, saffron,
+   the leaf green of a good reading. Keys are the wand's own keycaps: a dark
+   cap, a lit top edge, a coloured lip that sinks when pressed. */
+
+/* the trigger in the nav and at the end */
+.getapp { position: relative; overflow: hidden; }
+.pill.getapp { border-color: color-mix(in srgb, var(--leaf) 70%, transparent); color: var(--leaf); }
+.pill.getapp:hover { background: var(--leaf); color: #07080a; }
+.getapp .ga-ic { width: 15px; height: 15px; flex: none; }
+.getapp .ga-ic path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.getapp .ga-ic .arrow { animation: gaDrop 2.4s var(--ease) infinite; }
+@keyframes gaDrop { 0%, 55% { transform: translateY(0); } 70% { transform: translateY(3px); } 85% { transform: translateY(-1px); } 100% { transform: translateY(0); } }
+.btn.getapp { background: var(--leaf); border-color: var(--leaf); color: #0d0f12; }
+.btn.getapp:hover { background: #0d0f12; color: var(--leaf); border-color: #0d0f12; }
+
+/* sheet */
+.ga { position: fixed; inset: 0; z-index: 85; display: grid; place-items: center; color: #f1eee7; font: 400 15px/1.5 'Manrope', system-ui, sans-serif; }
+.ga[hidden] { display: none; }
+.ga .mono { font-family: 'JB', ui-monospace, monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.ga .dim { color: rgba(241, 238, 231, .55); }
+.ga-scrim { position: absolute; inset: 0; background: radial-gradient(120% 90% at 70% 10%, rgba(47, 111, 228, .22), transparent 60%), rgba(4, 5, 7, .78);
+  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); opacity: 0; transition: opacity .45s var(--ease); }
+.ga.in .ga-scrim { opacity: 1; }
+.ga-card { position: relative; width: min(1040px, 94vw); max-height: min(92svh, 760px); overflow: auto; overscroll-behavior: contain;
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 0;
+  background: linear-gradient(160deg, #10131a 0%, #0a0c10 55%, #08090b 100%);
+  border: 1px solid rgba(241, 238, 231, .1); border-radius: 30px; box-shadow: 0 40px 120px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .05);
+  transform: translateY(26px) scale(.965); opacity: 0; clip-path: inset(0 0 100% 0 round 30px);
+  transition: transform .7s var(--ease), opacity .4s, clip-path .75s cubic-bezier(.77, 0, .18, 1); scrollbar-width: thin; }
+.ga.in .ga-card { transform: none; opacity: 1; clip-path: inset(0 0 0 0 round 30px); }
+/* viewfinder corners, like the wand's camera screen */
+.ga-vf { position: absolute; width: 18px; height: 18px; border: 0 solid var(--saffron); z-index: 2; pointer-events: none; }
+.ga-vf.tl { left: 14px; top: 14px; border-top-width: 2px; border-left-width: 2px; }
+.ga-vf.tr { right: 14px; top: 14px; border-top-width: 2px; border-right-width: 2px; }
+.ga-vf.bl { left: 14px; bottom: 14px; border-bottom-width: 2px; border-left-width: 2px; }
+.ga-vf.br { right: 14px; bottom: 14px; border-bottom-width: 2px; border-right-width: 2px; }
+/* one scan line on opening: the sheet "reads" the device */
+.ga-scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 3; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--leaf), transparent); box-shadow: 0 0 24px 4px rgba(185, 242, 106, .35); }
+.ga.in .ga-scan { animation: gaScan 1.6s .35s var(--ease) both; }
+@keyframes gaScan { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.ga-x { position: absolute; right: 22px; top: 22px; z-index: 4; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(241, 238, 231, .18);
+  background: rgba(255, 255, 255, .03); cursor: pointer; transition: transform .4s var(--ease), background .3s; }
+.ga-x span { position: absolute; left: 12px; right: 12px; top: 20px; height: 2px; background: #f1eee7; border-radius: 2px; transform: rotate(45deg); }
+.ga-x span + span { transform: rotate(-45deg); }
+.ga-x:hover { transform: rotate(90deg); background: rgba(255, 255, 255, .08); }
+
+/* left: device and files */
+.ga-l { padding: 44px 40px 40px; border-right: 1px solid rgba(241, 238, 231, .08); display: flex; flex-direction: column; gap: 22px; }
+.ga-k { display: flex; align-items: center; gap: 10px; color: var(--leaf); margin: 0; }
+.ga-k i { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 12px var(--leaf); animation: gaPulse 1.8s infinite; }
+@keyframes gaPulse { 50% { opacity: .35; } }
+.ga h2 { margin: -6px 0 0; font: 800 clamp(36px, 4.3vw, 56px)/.95 'Syne', sans-serif; letter-spacing: -.02em; white-space: nowrap; }
+.ga h2 em { font: italic 400 1.05em 'Serif', serif; color: var(--saffron); letter-spacing: 0; }
+.ga h2 .hi, .ga .hi { display: block; font: 400 20px/1.3 'Tiro', serif; color: rgba(241, 238, 231, .5); letter-spacing: 0; margin-top: 8px; }
+.ga-dev { display: flex; gap: 16px; align-items: center; padding: 14px 16px; border-radius: 18px; background: rgba(255, 255, 255, .025); border: 1px solid rgba(241, 238, 231, .08); }
+.ga-dev p { margin: 0; }
+.ga-phone { width: 34px; flex: none; }
+.ga-phone rect { fill: none; stroke: rgba(241, 238, 231, .5); stroke-width: 2; }
+.ga-phone .scr { fill: rgba(47, 111, 228, .12); stroke: none; }
+.ga-phone .chip { fill: rgba(185, 242, 106, .18); stroke: var(--leaf); stroke-width: 1.6; animation: gaChip 2.2s infinite; }
+.ga-phone .pins { stroke: var(--leaf); stroke-width: 1.4; fill: none; opacity: .8; }
+@keyframes gaChip { 50% { fill: rgba(185, 242, 106, .45); } }
+.ga-devt { font: 700 17px/1.25 'Manrope'; margin-top: 2px !important; }
+.ga-devs { color: var(--leaf); margin-top: 4px !important; }
+.ga.ios .ga-devs { color: var(--saffron); }
+.ga-files { display: flex; flex-direction: column; gap: 10px; }
+.ga-file { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; text-align: left; cursor: pointer;
+  padding: 14px 16px; border-radius: 18px; border: 1px solid rgba(241, 238, 231, .09); background: rgba(255, 255, 255, .02); color: inherit; font: inherit;
+  transition: border-color .3s, background .3s, transform .3s var(--ease); }
+.ga-file:hover { background: rgba(255, 255, 255, .045); transform: translateX(3px); }
+.ga-file.on { border-color: color-mix(in srgb, var(--c, var(--leaf)) 70%, transparent); background: rgba(185, 242, 106, .05); box-shadow: inset 0 0 0 1px rgba(185, 242, 106, .25); }
+.ga-file { --c: #fff; }
+.ga-file .arch { --c: inherit; min-width: 86px; text-align: center; padding: 8px 10px; border-radius: 10px; font: 800 13px/1 'JB', monospace; letter-spacing: .04em;
+  color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.ga-file .fn { min-width: 0; }
+.ga-file .fn b { display: block; font: 600 14px/1.3 'JB', monospace; letter-spacing: 0; overflow-wrap: anywhere; }
+.ga-file .fn b em { font-style: normal; color: var(--c, #fff); }
+.ga-more { align-self: flex-start; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(241, 238, 231, .14); background: none; color: rgba(241, 238, 231, .75); cursor: pointer; }
+.ga-more i { font-style: normal; margin-left: 4px; }
+.ga-file .fn small { display: block; color: rgba(241, 238, 231, .5); font-size: 12.5px; margin-top: 2px; }
+.ga-file .sz { color: rgba(241, 238, 231, .6); }
+.ga-file .tag { position: absolute; right: 14px; top: -9px; padding: 3px 8px; border-radius: 999px; background: var(--leaf); color: #07080a; font-size: 9.5px; font-weight: 800; }
+.ga-file:not(.on) .tag { background: #2a2f22; color: var(--leaf); }
+
+/* right: the PIN */
+.ga-r { padding: 44px 40px 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: radial-gradient(90% 60% at 50% 0%, rgba(185, 242, 106, .06), transparent 70%); }
+.ga-pinhead { text-align: center; }
+.ga-pinhead p { margin: 0; }
+.ga-pinhead .hi { font-size: 16px; margin-top: 2px; }
+.ga-beds { display: flex; gap: 14px; margin-top: 6px; }
+.bed { position: relative; width: 64px; height: 84px; }
+.bed .soil { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; border-radius: 14px 14px 10px 10px;
+  background: radial-gradient(60% 80% at 50% 0%, #6b4628, #3a2414 70%, #24160c); box-shadow: inset 0 2px 0 rgba(255, 200, 150, .12), 0 8px 18px rgba(0, 0, 0, .5); }
+.bed::before { content: ''; position: absolute; left: 8px; right: 8px; bottom: 22px; height: 46px; border-radius: 12px;
+  border: 1px dashed rgba(241, 238, 231, .14); transition: border-color .3s; }
+.bed.cur::before { border-color: var(--leaf); border-style: solid; box-shadow: 0 0 18px rgba(185, 242, 106, .25); animation: gaCur 1.2s infinite; }
+@keyframes gaCur { 50% { box-shadow: 0 0 4px rgba(185, 242, 106, .1); } }
+.bed .ch { position: absolute; left: 0; right: 0; top: 10px; text-align: center; font: 800 34px/1 'Syne', sans-serif; color: #f1eee7;
+  transform: translateY(-18px); opacity: 0; }
+/* each character shows for a moment, then sinks into the soil as a seed:
+   nobody reads the PIN over a shoulder */
+.bed.full .ch { animation: gaChar 1.15s var(--ease) forwards; }
+@keyframes gaChar { 0% { transform: translateY(-18px); opacity: 0; } 18% { transform: none; opacity: 1; } 62% { transform: none; opacity: 1; } 100% { transform: translateY(30px) scale(.3); opacity: 0; } }
+.bed .seed { position: absolute; left: 50%; bottom: 18px; width: 10px; height: 13px; margin-left: -5px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 35% 30%, #fff6c8, var(--gold) 45%, #8a6a2a); box-shadow: 0 0 12px rgba(233, 196, 124, .7);
+  transform: translateY(-60px) scale(.4); opacity: 0; }
+.bed.full .seed { animation: gaSeed .55s var(--ease) forwards; }
+@keyframes gaSeed { 0% { transform: translateY(-60px) scale(.4); opacity: 0; } 60% { opacity: 1; } 80% { transform: translateY(2px) scale(1.05, .9); } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+.bed .sprout { position: absolute; left: 50%; bottom: 20px; width: 44px; height: 44px; margin-left: -22px; overflow: visible; pointer-events: none; }
+.bed .sprout .st { stroke: var(--leaf); stroke-width: 3; stroke-linecap: round; fill: none; stroke-dasharray: 24; stroke-dashoffset: 24; }
+.bed .sprout .lf { fill: var(--leaf); transform-box: fill-box; transform: scale(0); }
+.bed .sprout .lf.l { transform-origin: 100% 100%; } .bed .sprout .lf.r { transform-origin: 0% 100%; }
+.ga-beds.sprout .bed .ch, .ga-beds.wilt .bed .ch { animation: none; opacity: 0; }
+.ga-beds.sprout .bed .seed { opacity: 0; transition: opacity .2s; }
+.ga-beds.sprout .bed .sprout .st { animation: gaStem .5s calc(var(--i) * 110ms) var(--ease) forwards; }
+.ga-beds.sprout .bed .sprout .lf { animation: gaLeaf .5s calc(var(--i) * 110ms + 260ms) cubic-bezier(.16, 1, .3, 1) forwards; }
+@keyframes gaStem { to { stroke-dashoffset: 0; } }
+@keyframes gaLeaf { to { transform: scale(1); } }
+.ga-beds.thinking .bed .seed { animation: gaThink .7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 120ms); opacity: 1; transform: none; }
+@keyframes gaThink { to { box-shadow: 0 0 22px 4px rgba(233, 196, 124, .9); transform: translateY(-4px); } }
+.ga-beds.wilt { animation: gaShake .5s cubic-bezier(.36, .07, .19, .97); }
+.ga-beds.wilt .bed .seed { background: #5a2a24; box-shadow: none; }
+@keyframes gaShake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-8px); } 40%, 60% { transform: translateX(8px); } }
+.ga-msg { min-height: 1.5em; margin: 2px 0 0; font-size: 13.5px; color: rgba(241, 238, 231, .6); text-align: center; }
+.ga-msg.bad { color: #ff7a6e; } .ga-msg.good { color: var(--leaf); }
+
+/* the pad */
+.ga-padwrap { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
+.ga-padwrap[hidden] { display: none; }
+.ga-tabs { position: relative; align-self: center; display: grid; grid-template-columns: 1fr 1fr; width: 200px; padding: 4px; border-radius: 999px;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(241, 238, 231, .1); }
+.ga-tabs i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: #f1eee7; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+.ga-tabs[data-mode="123"] i { transform: translateX(100%); }
+.ga-tabs button { position: relative; z-index: 1; padding: 8px 0; border: 0; background: none; cursor: pointer; font: 800 12px 'JB', monospace; letter-spacing: .12em; color: rgba(241, 238, 231, .6); transition: color .3s; }
+.ga-tabs[data-mode="abc"] [data-mode="abc"], .ga-tabs[data-mode="123"] [data-mode="123"] { color: #07080a; }
+.ga-pad { display: grid; gap: 8px; }
+.ga-pad.abc { grid-template-columns: repeat(7, 1fr); }
+.ga-pad.abc .sw { grid-column: span 3; } .ga-pad.abc .bs { grid-column: span 2; }
+.ga-pad.\31 23 { grid-template-columns: repeat(3, 1fr); max-width: 300px; margin: 0 auto; width: 100%; }
+.key { --lip: #2a3a1a; position: relative; height: 48px; border-radius: 12px; border: 0; cursor: pointer; color: #f1eee7;
+  font: 800 17px/1 'Syne', sans-serif; background: linear-gradient(#1c2028, #14171d);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 4px 0 var(--lip), 0 8px 14px rgba(0, 0, 0, .45);
+  transition: transform .09s, box-shadow .09s, background .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.key.a { --lip: #3d5a1a; } .key.n { --lip: #1d3f8a; height: 56px; font-size: 22px; }
+.key.sw, .key.bs { --lip: #7a4a14; font: 800 12px 'JB', monospace; letter-spacing: .1em; color: var(--saffron); }
+.key.bs svg { width: 22px; height: 22px; fill: none; stroke: var(--saffron); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.key:hover { background: linear-gradient(#232833, #181b22); }
+.key:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 1px 0 var(--lip), 0 2px 6px rgba(0, 0, 0, .4); }
+.key.hit::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 2px var(--leaf), 0 0 22px rgba(185, 242, 106, .45); animation: gaHit .45s ease-out forwards; }
+@keyframes gaHit { to { opacity: 0; transform: scale(1.12); } }
+.ga.locked .key { opacity: .35; pointer-events: none; }
+
+/* growing: the download */
+.ga-grow { --p: 0; display: flex; gap: 26px; align-items: center; width: 100%; max-width: 440px; padding: 6px 0; }
+.ga-grow[hidden] { display: none; }
+.ga-plant { width: 120px; flex: none; overflow: visible; }
+.ga-plant .roots { stroke: #8a5a34; stroke-width: 2; fill: none; opacity: .6; stroke-dasharray: 40; stroke-dashoffset: calc(40 - 40 * var(--p)); }
+.ga-plant .stem { stroke: var(--leaf); stroke-width: 4; stroke-linecap: round; fill: none; stroke-dasharray: 100; stroke-dashoffset: calc(100 - 100 * var(--p)); transition: stroke-dashoffset .3s; filter: drop-shadow(0 0 6px rgba(185, 242, 106, .5)); }
+.ga-plant .leaf { fill: var(--leaf); transform-box: fill-box; transform: scale(0); transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+.ga-plant .leaf.a { transform-origin: 100% 100%; } .ga-plant .leaf.b { transform-origin: 0% 50%; }
+.ga-plant .leaf.c { transform-origin: 100% 100%; } .ga-plant .leaf.d { transform-origin: 0% 50%; }
+.ga-plant .bloom { fill: var(--saffron); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .7s cubic-bezier(.16, 1, .3, 1); filter: drop-shadow(0 0 10px rgba(255, 154, 46, .8)); }
+.ga-grow[style*="--p: 0.2"] .leaf.a, .ga-grow[style*="--p: 0.3"] .leaf.a, .ga-grow[style*="--p: 0.4"] .leaf.a, .ga-grow[style*="--p: 0.5"] .leaf.a,
+.ga-grow[style*="--p: 0.6"] .leaf.a, .ga-grow[style*="--p: 0.7"] .leaf.a, .ga-grow[style*="--p: 0.8"] .leaf.a, .ga-grow[style*="--p: 0.9"] .leaf.a,
+.ga-grow[style*="--p: 1"] .leaf.a, .ga-grow.done .leaf.a { transform: scale(1); }
+.ga-grow[style*="--p: 0.4"] .leaf.b, .ga-grow[style*="--p: 0.5"] .leaf.b, .ga-grow[style*="--p: 0.6"] .leaf.b, .ga-grow[style*="--p: 0.7"] .leaf.b,
+.ga-grow[style*="--p: 0.8"] .leaf.b, .ga-grow[style*="--p: 0.9"] .leaf.b, .ga-grow[style*="--p: 1"] .leaf.b, .ga-grow.done .leaf.b { transform: scale(1); }
+.ga-grow[style*="--p: 0.6"] .leaf.c, .ga-grow[style*="--p: 0.7"] .leaf.c, .ga-grow[style*="--p: 0.8"] .leaf.c, .ga-grow[style*="--p: 0.9"] .leaf.c,
+.ga-grow[style*="--p: 1"] .leaf.c, .ga-grow.done .leaf.c { transform: scale(1); }
+.ga-grow[style*="--p: 0.8"] .leaf.d, .ga-grow[style*="--p: 0.9"] .leaf.d, .ga-grow[style*="--p: 1"] .leaf.d, .ga-grow.done .leaf.d { transform: scale(1); }
+.ga-grow.done .bloom { transform: scale(1); }
+.ga-grow.fail .stem { stroke: #ff5a4e; filter: none; }
+.ga-growt { flex: 1; min-width: 0; }
+.ga-growt p { margin: 0; }
+.ga-pct { font: 800 64px/1 'Syne', sans-serif; margin: 6px 0 4px !important; letter-spacing: -.03em; }
+.ga-pct span { font-size: .4em; color: rgba(241, 238, 231, .5); margin-left: 4px; }
+.ga-grow.done .ga-pct { color: var(--leaf); }
+.ga-done[hidden], .ga-btn[hidden] { display: none; }
+.ga-saved { margin-top: 14px !important; font-size: 14px; }
+.ga-saved b { font-family: 'JB', monospace; font-size: 12.5px; color: var(--leaf); word-break: break-all; }
+.ga-tip { margin-top: 8px !important; font-size: 13px; color: rgba(241, 238, 231, .6); }
+.ga-tip b { color: #f1eee7; font-weight: 600; }
+.ga-acts { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.ga-btn { padding: 12px 18px; border-radius: 999px; border: 1px solid var(--leaf); background: var(--leaf); color: #07080a; font: 700 13px 'Manrope'; cursor: pointer; transition: background .3s, color .3s; }
+.ga-btn.ghost { background: transparent; color: var(--leaf); }
+.ga-btn:hover { background: #f1eee7; border-color: #f1eee7; color: #07080a; }
+
+/* phones and portrait */
+@media (max-width: 820px), (max-aspect-ratio: 17/20) {
+  .ga { place-items: end center; }
+  .ga-card { width: 100vw; max-height: 94svh; grid-template-columns: 1fr; border-radius: 28px 28px 0 0; transform: translateY(60px); }
+  .ga.in .ga-card { clip-path: inset(0 0 0 0 round 28px 28px 0 0); }
+  .ga-vf.bl, .ga-vf.br { display: none; }
+  .ga-l { padding: 30px 20px 18px; border-right: 0; border-bottom: 1px solid rgba(241, 238, 231, .08); gap: 16px; }
+  .ga h2 { font-size: 38px; }
+  .ga h2 .hi { display: inline; font-size: 16px; margin: 0 0 0 10px; }
+  .ga-dev { padding: 10px 12px; gap: 12px; } .ga-phone { width: 26px; } .ga-devt { font-size: 15px; }
+  .ga-pinhead { display: flex; gap: 10px; align-items: baseline; } .ga-pinhead .hi { margin: 0; }
+  .ga-x { right: 16px; top: 16px; }
+  .ga-file { padding: 12px; gap: 10px; }
+  .ga-file .arch { min-width: 74px; font-size: 12px; padding: 7px 8px; }
+  .ga-file .fn b { font-size: 12.5px; }
+  .ga-file .fn small { font-size: 11.5px; }
+  .ga-r { padding: 22px 16px calc(22px + env(safe-area-inset-bottom)); }
+  .bed { width: 58px; height: 78px; }
+  .key { height: 46px; font-size: 16px; } .key.n { height: 54px; }
+  .ga-pad { gap: 7px; }
+  .ga-grow { gap: 16px; } .ga-plant { width: 96px; } .ga-pct { font-size: 52px; }
+}
+/* a phone: the files list folds to the best one and a "more" */
+@media (max-width: 520px) {
+  .ga-file:not(.on):not(.best) .fn small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ga *, .ga-card, .ga-scrim { animation: none !important; transition: none !important; }
+  .ga-card { clip-path: none; transform: none; }
+}
+html.ga-open { overflow: hidden; }
+
+/* nav: two pills side by side; on a phone the app pill says just "App" */
+.nav-r { display: flex; gap: 10px; align-items: center; }
+.getapp .gs { display: none; }
+@media (max-width: 600px) {
+  .getapp .gl { display: none; } .getapp .gs { display: inline; }
+  .nav-r { gap: 6px; }
+}
