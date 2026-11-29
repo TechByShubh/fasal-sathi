@@ -1,36 +1,36 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.4",
+ "version": "2.5.5",
  "packed": "2026-11-29",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "qqcmeN0QyKAiRQvN9WbdUQ=="
+  "salt": "cQ6AEuuaGT/nNql+u1yaKA=="
  },
  "check": {
-  "iv": "JEZcVdk+ll6ZUIKU",
-  "data": "MNmbd1uTl1ztQRD2Gl1WrhMnjQhKyCTTYFht6c2GWIeg4A=="
+  "iv": "QEWzf1/tMiN4P1D1",
+  "data": "SKpb8qr72L+oUdoLOpsoccpOxp78WS6Fcjw3YhTQIYI+1g=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "The camera has a new Warli-painted frame",
-   "Only the window shows the camera, and the photo is exactly what you framed",
-   "Works for any plant or flower: no leaf outline in the way",
-   "The camera now opens properly the very first time"
+   "A new About page, in 3D",
+   "Choose the app language and the voice language separately, from many more languages",
+   "The wand speaks with fewer pauses and no swallowed first word",
+   "A new look for Check for update"
   ],
   "hi": [
-   "कैमरे का नया वारली चित्रों वाला फ़्रेम",
-   "कैमरा सिर्फ़ खिड़की में दिखता है, और फ़ोटो ठीक वही जो आपने फ़्रेम किया",
-   "किसी भी पौधे या फूल के लिए: बीच में पत्ते की आकृति नहीं",
-   "पहली बार में भी कैमरा ठीक से खुलता है"
+   "नया About पेज, 3D में",
+   "ऐप की भाषा और आवाज़ की भाषा अलग-अलग चुनें, कई और भाषाओं में से",
+   "छड़ी कम रुककर बोलती है, पहला शब्द भी साफ़",
+   "अपडेट जाँचने का नया रूप"
   ],
   "mr": [
-   "कॅमेऱ्याची नवीन वारली चित्रांची चौकट",
-   "कॅमेरा फक्त खिडकीत दिसतो, आणि फोटो नेमका तुम्ही चौकटीत घेतलेला",
-   "कोणत्याही झाडासाठी किंवा फुलासाठी: मध्ये पानाची आकृती नाही",
-   "पहिल्यांदाही कॅमेरा नीट उघडतो"
+   "नवीन About पान, 3D मध्ये",
+   "ॲपची भाषा आणि आवाजाची भाषा वेगवेगळी निवडा, आणखी अनेक भाषांमधून",
+   "कांडी कमी थांबत बोलते, पहिला शब्दही स्पष्ट",
+   "अपडेट तपासण्याचे नवीन रूप"
   ]
  },
  "files": [
@@ -38,49 +38,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.4-ARM64.apk",
+   "name": "FasalSathi-2.5.5-ARM64.apk",
    "url": "arm64.bin",
-   "size": 34457494,
-   "encSize": 34457638,
+   "size": 35690683,
+   "encSize": 35690827,
    "chunks": 9,
-   "iv": "yki3JzQm+T7bFlBQ",
-   "sha256": "41d650cee3e6256552a49118f2466ab906a4360f6ef008590bff6d6a7fee7e33"
+   "iv": "Q4j/6Jnik/Z+SPqw",
+   "sha256": "5f2043794b16ef608cb97f23a0edf0df8cefbe534a3b54696fee6d443dbccd32"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.4-ARMv7.apk",
+   "name": "FasalSathi-2.5.5-ARMv7.apk",
    "url": "armv7.bin",
-   "size": 32588294,
-   "encSize": 32588422,
-   "chunks": 8,
-   "iv": "FMSU3YvnjqRiWEz4",
-   "sha256": "9f9153d79d4bafc7765746600c6eca44a81d8feab431a775cdb39874ddaa3a84"
+   "size": 34067243,
+   "encSize": 34067387,
+   "chunks": 9,
+   "iv": "YqU+n7SVSh9dJlx8",
+   "sha256": "083b5f28c7369d4783594d04777773146d1f9aaeea47d0565ca18f4d44b7cb10"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.4-x86_64.apk",
+   "name": "FasalSathi-2.5.5-x86_64.apk",
    "url": "x86_64.bin",
-   "size": 35981204,
-   "encSize": 35981348,
+   "size": 37214393,
+   "encSize": 37214537,
    "chunks": 9,
-   "iv": "WhrJdfSgx5e6C5JO",
-   "sha256": "7eef1b1131b0e3977cfc34bd23e4daccf003180838ecbb4ac4902e74c4360ee7"
+   "iv": "BJqn/uEdFPdmN69K",
+   "sha256": "e7497d31563d20ac6dc1e23f3af20b620b0a9359397f645d7a6d30180db90955"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.4-Universal.apk",
+   "name": "FasalSathi-2.5.5-Universal.apk",
    "url": "universal.bin",
-   "size": 75041628,
-   "encSize": 75041916,
-   "chunks": 18,
-   "iv": "XwXx8rXCrqFgEYxr",
-   "sha256": "588b766fd16f10ae143834888a99d804b1c37735437215fbf2f2105f30cc78e0"
+   "size": 78879873,
+   "encSize": 78880177,
+   "chunks": 19,
+   "iv": "+78SgW2YzGp8ggHm",
+   "sha256": "426c73b703429961d6371fed709a88d8d354b8c72fe94bd9fb745b8ab9536ca2"
   }
  ]
 }
