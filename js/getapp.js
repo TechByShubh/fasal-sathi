@@ -289,7 +289,7 @@
     };
     try {
       // versioned URL: the browser may cache it (a retry or "save again" is instant)
-      const r = await fetch(f.url + '?v=' + encodeURIComponent(man.version + '-' + f.sha256.slice(0, 8)));
+      const r = await fetch(new URL(f.url, new URL(MANIFEST, location.href)).href + '?v=' + encodeURIComponent(man.version + '-' + f.sha256.slice(0, 8)));
       if (!r.ok) throw new Error('http ' + r.status);
       // network pieces are kept as a list and joined once per sealed block -
       // never re-copying everything received so far on every piece
