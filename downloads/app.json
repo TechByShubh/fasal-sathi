@@ -1,33 +1,36 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.3",
+ "version": "2.5.4",
  "packed": "2026-11-29",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "trQV3iWiKe5ppa0gZGv7fQ=="
+  "salt": "qqcmeN0QyKAiRQvN9WbdUQ=="
  },
  "check": {
-  "iv": "vx9nlwOLMvXDOk2c",
-  "data": "4ybE21WHyBkbpuECvtgaML5EQHNN4N3XhXhMp3Fzs6ccQQ=="
+  "iv": "JEZcVdk+ll6ZUIKU",
+  "data": "MNmbd1uTl1ztQRD2Gl1WrhMnjQhKyCTTYFht6c2GWIeg4A=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "A new camera for plant photos: wheat frame, light hint and a sunflower shutter",
-   "Tap to focus, torch and zoom inside the app",
-   "Typing the wand address is easier: the box comes up above the keyboard"
+   "The camera has a new Warli-painted frame",
+   "Only the window shows the camera, and the photo is exactly what you framed",
+   "Works for any plant or flower: no leaf outline in the way",
+   "The camera now opens properly the very first time"
   ],
   "hi": [
-   "पौधे की फ़ोटो के लिए नया कैमरा: गेहूँ का फ़्रेम, रोशनी का संकेत और सूरजमुखी बटन",
-   "ऐप के अंदर ही फ़ोकस, टॉर्च और ज़ूम",
-   "वैंड का पता लिखना आसान: बॉक्स कीबोर्ड के ऊपर आता है"
+   "कैमरे का नया वारली चित्रों वाला फ़्रेम",
+   "कैमरा सिर्फ़ खिड़की में दिखता है, और फ़ोटो ठीक वही जो आपने फ़्रेम किया",
+   "किसी भी पौधे या फूल के लिए: बीच में पत्ते की आकृति नहीं",
+   "पहली बार में भी कैमरा ठीक से खुलता है"
   ],
   "mr": [
-   "झाडाच्या फोटोसाठी नवीन कॅमेरा: गव्हाची चौकट, प्रकाशाचा इशारा आणि सूर्यफूल बटण",
-   "ॲपमध्येच फोकस, टॉर्च आणि झूम",
-   "वँडचा पत्ता लिहिणे सोपे: बॉक्स कीबोर्डच्या वर येतो"
+   "कॅमेऱ्याची नवीन वारली चित्रांची चौकट",
+   "कॅमेरा फक्त खिडकीत दिसतो, आणि फोटो नेमका तुम्ही चौकटीत घेतलेला",
+   "कोणत्याही झाडासाठी किंवा फुलासाठी: मध्ये पानाची आकृती नाही",
+   "पहिल्यांदाही कॅमेरा नीट उघडतो"
   ]
  },
  "files": [
@@ -35,49 +38,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.3-ARM64.apk",
+   "name": "FasalSathi-2.5.4-ARM64.apk",
    "url": "arm64.bin",
-   "size": 33342870,
-   "encSize": 33342998,
-   "chunks": 8,
-   "iv": "FgXVw5Di3z48xyFW",
-   "sha256": "fe0e63f7dc2f360a7d7494b04f1825ee9279faab8a4800d55841e8f423f842ed"
+   "size": 34457494,
+   "encSize": 34457638,
+   "chunks": 9,
+   "iv": "yki3JzQm+T7bFlBQ",
+   "sha256": "41d650cee3e6256552a49118f2466ab906a4360f6ef008590bff6d6a7fee7e33"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.3-ARMv7.apk",
+   "name": "FasalSathi-2.5.4-ARMv7.apk",
    "url": "armv7.bin",
-   "size": 31162374,
-   "encSize": 31162502,
+   "size": 32588294,
+   "encSize": 32588422,
    "chunks": 8,
-   "iv": "2s+2TNFlPN9XlIy4",
-   "sha256": "af651f0ac85edd914bc71bdfd97eb3b712319c16aa954fa7bcab8fa204a68eb0"
+   "iv": "FMSU3YvnjqRiWEz4",
+   "sha256": "9f9153d79d4bafc7765746600c6eca44a81d8feab431a775cdb39874ddaa3a84"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.3-x86_64.apk",
+   "name": "FasalSathi-2.5.4-x86_64.apk",
    "url": "x86_64.bin",
-   "size": 34866580,
-   "encSize": 34866724,
+   "size": 35981204,
+   "encSize": 35981348,
    "chunks": 9,
-   "iv": "7RZIDhyiDwmFcP+K",
-   "sha256": "1e05f5d1781b1d7fd97ecf0b315f02a860f54f03bd65e5bdc5ca2e7ae4b8014f"
+   "iv": "WhrJdfSgx5e6C5JO",
+   "sha256": "7eef1b1131b0e3977cfc34bd23e4daccf003180838ecbb4ac4902e74c4360ee7"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.3-Universal.apk",
+   "name": "FasalSathi-2.5.4-Universal.apk",
    "url": "universal.bin",
-   "size": 71387480,
-   "encSize": 71387768,
+   "size": 75041628,
+   "encSize": 75041916,
    "chunks": 18,
-   "iv": "oW4yaVhdB+MvjqRI",
-   "sha256": "2a07157cca3308e0b9737a2e67333f7e1f33dfc187455e1de454130dfadc1b11"
+   "iv": "XwXx8rXCrqFgEYxr",
+   "sha256": "588b766fd16f10ae143834888a99d804b1c37735437215fbf2f2105f30cc78e0"
   }
  ]
 }
