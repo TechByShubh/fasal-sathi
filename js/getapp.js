@@ -279,7 +279,7 @@
     grow.classList.remove('done', 'fail');
     setProgress(0, f.encSize, 'Fetching the sealed file');
     const base = b64(f.iv), CH = man.chunk, parts = [];
-    let i = 0, got = 0, pending = new Uint8Array(0);
+    let i = 0, got = 0;
     const need = (j) => Math.min(CH, f.size - j * CH) + 16;
     const open = async (bytes) => {
       const plain = await crypto.subtle.decrypt(
@@ -288,17 +288,27 @@
       i++;
     };
     try {
-      const r = await fetch(f.url + '?v=' + encodeURIComponent(man.version), { cache: 'no-store' });
+      // versioned URL: the browser may cache it (a retry or "save again" is instant)
+      const r = await fetch(f.url + '?v=' + encodeURIComponent(man.version + '-' + f.sha256.slice(0, 8)));
       if (!r.ok) throw new Error('http ' + r.status);
-      const feed = async (chunk) => {
-        const merged = new Uint8Array(pending.length + chunk.length);
-        merged.set(pending); merged.set(chunk, pending.length);
-        pending = merged;
-        while (i < f.chunks && pending.length >= need(i)) {
-          const n = need(i);
-          await open(pending.slice(0, n));
-          pending = pending.slice(n);
+      // network pieces are kept as a list and joined once per sealed block -
+      // never re-copying everything received so far on every piece
+      let parts_ = [], have = 0;
+      const take = (n) => {
+        const out = new Uint8Array(n);
+        let o = 0;
+        while (o < n) {
+          const p0 = parts_[0], k = Math.min(p0.length, n - o);
+          out.set(k === p0.length ? p0 : p0.subarray(0, k), o);
+          o += k;
+          if (k === p0.length) parts_.shift(); else parts_[0] = p0.subarray(k);
         }
+        have -= n;
+        return out;
+      };
+      const feed = async (chunk) => {
+        parts_.push(chunk); have += chunk.length;
+        while (i < f.chunks && have >= need(i)) await open(take(need(i)));
       };
       if (r.body && r.body.getReader) {
         const rd = r.body.getReader();
@@ -315,7 +325,7 @@
         setProgress(got, f.encSize);
         await feed(all);
       }
-      if (i !== f.chunks || pending.length) throw new Error('incomplete');
+      if (i !== f.chunks || have) throw new Error('incomplete');
       setProgress(f.encSize, f.encSize, 'Unsealed · saving');
       const blob = new Blob(parts, { type: 'application/vnd.android.package-archive' });
       last = { blob, name: f.name };
