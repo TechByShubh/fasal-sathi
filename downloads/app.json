@@ -1,36 +1,36 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.0",
+ "version": "2.5.1",
  "packed": "2026-11-29",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "R5LeNbzWSB7Vkj+56yFWWA=="
+  "salt": "LFcwut56e5MSaycZOXW3KQ=="
  },
  "check": {
-  "iv": "HRStyRQ7Yzs+5zsN",
-  "data": "XV2YQlSj6ZmK4+ot5zDWWXck0Ov0PhhtYDRERCDR/sNuaA=="
+  "iv": "5PTaRT1KmQ8j9Lu+",
+  "data": "D178u13l+zwd0NHR3vX1RmviBLQMg6S5HOqDuVXsE9TEFw=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Updates arrive inside the app: one tap and it installs",
-   "Field and Profile tabs, with harvest and diary on top",
-   "Delete or move a scan, and a photo for every farmer",
-   "Each farmer can keep their own language"
+   "Save sits at the top of the farmer page, Remove at the bottom",
+   "The app asks before you lose unsaved changes",
+   "Delete a scan from the bottom of its report, away from Share",
+   "Removing a crop or diary line asks first"
   ],
   "hi": [
-   "अपडेट अब ऐप के अंदर ही आते हैं: एक टैप और इंस्टॉल",
-   "खेत और प्रोफ़ाइल टैब, ऊपर फ़सल और डायरी",
-   "जाँच हटाएँ या दूसरे किसान को दें, हर किसान की फ़ोटो",
-   "हर किसान अपनी भाषा रख सकता है"
+   "किसान पेज पर सेव ऊपर, हटाएँ सबसे नीचे",
+   "बिना सेव किए बदलाव खोने से पहले ऐप पूछता है",
+   "जाँच हटाने का बटन अब रिपोर्ट के नीचे, शेयर से दूर",
+   "फ़सल या डायरी हटाने से पहले ऐप पूछता है"
   ],
   "mr": [
-   "अपडेट आता ॲपमध्येच येतात: एक टॅप आणि इन्स्टॉल",
-   "शेत आणि प्रोफाइल टॅब, वर पीक आणि डायरी",
-   "तपासणी काढा किंवा दुसऱ्या शेतकऱ्याला द्या, प्रत्येक शेतकऱ्याचा फोटो",
-   "प्रत्येक शेतकरी स्वतःची भाषा ठेवू शकतो"
+   "शेतकरी पानावर सेव्ह वर, काढा सर्वात खाली",
+   "सेव्ह न केलेले बदल गमावण्यापूर्वी ॲप विचारते",
+   "तपासणी काढण्याचे बटण आता अहवालाच्या खाली, शेअरपासून दूर",
+   "पीक किंवा डायरी काढण्यापूर्वी ॲप विचारते"
   ]
  },
  "files": [
@@ -38,49 +38,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.0-ARM64.apk",
+   "name": "FasalSathi-2.5.1-ARM64.apk",
    "url": "downloads/arm64.bin",
    "size": 32355872,
    "encSize": 32356000,
    "chunks": 8,
-   "iv": "RV9SNs582048A/Ja",
-   "sha256": "44601cdd3a6a97cece46b394087bd20cf30bbcea9a25084149baf408ea3a1e3c"
+   "iv": "aniU0pu2fuJVyO0o",
+   "sha256": "ef031a0fb5791d49d69400b46ef0ba6a6fcdd4545a48496f1c0e74cbe7c94a62"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.0-ARMv7.apk",
+   "name": "FasalSathi-2.5.1-ARMv7.apk",
    "url": "downloads/armv7.bin",
-   "size": 30117308,
-   "encSize": 30117436,
+   "size": 30133692,
+   "encSize": 30133820,
    "chunks": 8,
-   "iv": "KSwSW+b+KgtkhT4S",
-   "sha256": "32c1aadebbd6701e6b75a2712a5b167b019a185788d686e52b012516b8279e4c"
+   "iv": "J/qpj9gfonQ35GFp",
+   "sha256": "3521f58cca3876aa8600c3c8d9c8a18d027fa4178530f080a6384530f79d0a16"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.0-x86_64.apk",
+   "name": "FasalSathi-2.5.1-x86_64.apk",
    "url": "downloads/x86_64.bin",
    "size": 33848724,
    "encSize": 33848868,
    "chunks": 9,
-   "iv": "b1DyDsgIXwn7D7TP",
-   "sha256": "570456f3ef162e5e749661492d0ad4b75d5be165c26e51f880d0fa77abcc1ec3"
+   "iv": "9V6IjV5JGgvGO1fP",
+   "sha256": "f1dcfce58246eb1504c455344b6fef1f9f40e025f07ae744a2542626ac21d403"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.0-Universal.apk",
+   "name": "FasalSathi-2.5.1-Universal.apk",
    "url": "downloads/universal.bin",
-   "size": 69435390,
-   "encSize": 69435662,
+   "size": 69451774,
+   "encSize": 69452046,
    "chunks": 17,
-   "iv": "I8l6UBsUOLYeHFFh",
-   "sha256": "d6e4e2f5686c252da779de357fe9b694ddc496eb251a4d2de7b45ff490a2a0a2"
+   "iv": "2YIzbLoerVqS9MLQ",
+   "sha256": "5d9fdb7be86d59726d233c031180f1ae156e41a6c22e8e4b778791e890e98071"
   }
  ]
 }
