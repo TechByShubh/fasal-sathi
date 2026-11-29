@@ -1,30 +1,33 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.2",
+ "version": "2.5.3",
  "packed": "2026-11-29",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "s+2djKr28flAqJMkI/W3fw=="
+  "salt": "trQV3iWiKe5ppa0gZGv7fQ=="
  },
  "check": {
-  "iv": "BS+17Yt1vLj+D4R6",
-  "data": "NP9L6vOM6p2mVO2w3nJfGNfwugnyQD9Jv5AV1RxGeUkBZQ=="
+  "iv": "vx9nlwOLMvXDOk2c",
+  "data": "4ybE21WHyBkbpuECvtgaML5EQHNN4N3XhXhMp3Fzs6ccQQ=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Updates now download properly from the website",
-   "Clearer messages when an update cannot download"
+   "A new camera for plant photos: wheat frame, light hint and a sunflower shutter",
+   "Tap to focus, torch and zoom inside the app",
+   "Typing the wand address is easier: the box comes up above the keyboard"
   ],
   "hi": [
-   "अपडेट अब वेबसाइट से ठीक से डाउनलोड होते हैं",
-   "अपडेट डाउनलोड न हो पाए तो साफ़ संदेश"
+   "पौधे की फ़ोटो के लिए नया कैमरा: गेहूँ का फ़्रेम, रोशनी का संकेत और सूरजमुखी बटन",
+   "ऐप के अंदर ही फ़ोकस, टॉर्च और ज़ूम",
+   "वैंड का पता लिखना आसान: बॉक्स कीबोर्ड के ऊपर आता है"
   ],
   "mr": [
-   "अपडेट आता वेबसाइटवरून नीट डाउनलोड होतात",
-   "अपडेट डाउनलोड न झाल्यास स्पष्ट संदेश"
+   "झाडाच्या फोटोसाठी नवीन कॅमेरा: गव्हाची चौकट, प्रकाशाचा इशारा आणि सूर्यफूल बटण",
+   "ॲपमध्येच फोकस, टॉर्च आणि झूम",
+   "वँडचा पत्ता लिहिणे सोपे: बॉक्स कीबोर्डच्या वर येतो"
   ]
  },
  "files": [
@@ -32,49 +35,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.2-ARM64.apk",
+   "name": "FasalSathi-2.5.3-ARM64.apk",
    "url": "arm64.bin",
-   "size": 32355872,
-   "encSize": 32356000,
+   "size": 33342870,
+   "encSize": 33342998,
    "chunks": 8,
-   "iv": "SQFbiT5C3BVMNIqI",
-   "sha256": "e6269f3c7a91fb808defc0734eebf96b5b0674eb4d5163bb4ce17d6e8c2ce1e8"
+   "iv": "FgXVw5Di3z48xyFW",
+   "sha256": "fe0e63f7dc2f360a7d7494b04f1825ee9279faab8a4800d55841e8f423f842ed"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.2-ARMv7.apk",
+   "name": "FasalSathi-2.5.3-ARMv7.apk",
    "url": "armv7.bin",
-   "size": 30133692,
-   "encSize": 30133820,
+   "size": 31162374,
+   "encSize": 31162502,
    "chunks": 8,
-   "iv": "V/eXVNV2gKfXLhii",
-   "sha256": "904cbbc13e3dcf0c1347bfb163f6f3300422362ecd84a8bb727c83414f72bd1f"
+   "iv": "2s+2TNFlPN9XlIy4",
+   "sha256": "af651f0ac85edd914bc71bdfd97eb3b712319c16aa954fa7bcab8fa204a68eb0"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.2-x86_64.apk",
+   "name": "FasalSathi-2.5.3-x86_64.apk",
    "url": "x86_64.bin",
-   "size": 33848724,
-   "encSize": 33848868,
+   "size": 34866580,
+   "encSize": 34866724,
    "chunks": 9,
-   "iv": "7CS+gkZWO1Ult8A1",
-   "sha256": "4ba89b5552ae9447d39bd8aeb41ffc00510bdd40f73749c2bb20de468d89c0da"
+   "iv": "7RZIDhyiDwmFcP+K",
+   "sha256": "1e05f5d1781b1d7fd97ecf0b315f02a860f54f03bd65e5bdc5ca2e7ae4b8014f"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.2-Universal.apk",
+   "name": "FasalSathi-2.5.3-Universal.apk",
    "url": "universal.bin",
-   "size": 69451774,
-   "encSize": 69452046,
-   "chunks": 17,
-   "iv": "+A5qVFOJIAun7h4V",
-   "sha256": "f2b42b3345fe3200252006bf606531b41e3051d223547ddec2f7bf57511edc20"
+   "size": 71387480,
+   "encSize": 71387768,
+   "chunks": 18,
+   "iv": "oW4yaVhdB+MvjqRI",
+   "sha256": "2a07157cca3308e0b9737a2e67333f7e1f33dfc187455e1de454130dfadc1b11"
   }
  ]
 }
