@@ -1,36 +1,36 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.5",
- "packed": "2026-11-29",
+ "version": "2.5.6",
+ "packed": "2026-11-30",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "cQ6AEuuaGT/nNql+u1yaKA=="
+  "salt": "3zJzEexbemg+Tk6ll7B4ZQ=="
  },
  "check": {
-  "iv": "QEWzf1/tMiN4P1D1",
-  "data": "SKpb8qr72L+oUdoLOpsoccpOxp78WS6Fcjw3YhTQIYI+1g=="
+  "iv": "pkeyeZe7bs4tOGW6",
+  "data": "dTWTWTRD673dfHswUc2GuhErSaB5oaud/wumlBLSJdpstw=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "A new About page, in 3D",
-   "Choose the app language and the voice language separately, from many more languages",
-   "The wand speaks with fewer pauses and no swallowed first word",
-   "A new look for Check for update"
+   "Every language is ready: 41 languages for the app, 35 voices for the wand",
+   "Chinese, Russian, Japanese, Korean, Arabic, Spanish, French, German, Urdu, Punjabi, Odia and many more",
+   "142 crops, fruits, flowers and spices to pick from, named in your language; typing slips are understood",
+   "Settings shows Plant.id photo checks left, the AI model in use and today's AI use"
   ],
   "hi": [
-   "नया About पेज, 3D में",
-   "ऐप की भाषा और आवाज़ की भाषा अलग-अलग चुनें, कई और भाषाओं में से",
-   "छड़ी कम रुककर बोलती है, पहला शब्द भी साफ़",
-   "अपडेट जाँचने का नया रूप"
+   "हर भाषा तैयार: ऐप के लिए 41 भाषाएँ, छड़ी के लिए 35 आवाज़ें",
+   "चीनी, रूसी, जापानी, कोरियाई, अरबी, स्पेनिश, फ़्रेंच, जर्मन, उर्दू, पंजाबी, ओड़िया और कई और",
+   "142 फ़सलें, फल, फूल और मसाले चुनने को, आपकी भाषा में; टाइप की गलती भी समझ आती है",
+   "सेटिंग में Plant.id की बची फ़ोटो जाँच, चल रहा AI मॉडल और आज का AI इस्तेमाल"
   ],
   "mr": [
-   "नवीन About पान, 3D मध्ये",
-   "ॲपची भाषा आणि आवाजाची भाषा वेगवेगळी निवडा, आणखी अनेक भाषांमधून",
-   "कांडी कमी थांबत बोलते, पहिला शब्दही स्पष्ट",
-   "अपडेट तपासण्याचे नवीन रूप"
+   "प्रत्येक भाषा तयार: ॲपसाठी 41 भाषा, कांडीसाठी 35 आवाज",
+   "चिनी, रशियन, जपानी, कोरियन, अरबी, स्पॅनिश, फ्रेंच, जर्मन, उर्दू, पंजाबी, ओडिया आणि बरेच काही",
+   "142 पिके, फळे, फुले आणि मसाले निवडण्यासाठी, तुमच्या भाषेत; टायपिंगमधील चूकही समजते",
+   "सेटिंगमध्ये Plant.id च्या उरलेल्या फोटो तपासण्या, वापरातील AI मॉडेल आणि आजचा AI वापर"
   ]
  },
  "files": [
@@ -38,49 +38,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.5-ARM64.apk",
+   "name": "FasalSathi-2.5.6-ARM64.apk",
    "url": "arm64.bin",
-   "size": 35690683,
-   "encSize": 35690827,
+   "size": 36739487,
+   "encSize": 36739631,
    "chunks": 9,
-   "iv": "Q4j/6Jnik/Z+SPqw",
-   "sha256": "5f2043794b16ef608cb97f23a0edf0df8cefbe534a3b54696fee6d443dbccd32"
+   "iv": "ZgSSxXIR3X8jElwn",
+   "sha256": "33d2fab8c5aab2972e56e36a94523898737aa1074d64317eff83f1f77f2dddc3"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.5-ARMv7.apk",
+   "name": "FasalSathi-2.5.6-ARMv7.apk",
    "url": "armv7.bin",
-   "size": 34067243,
-   "encSize": 34067387,
+   "size": 35394575,
+   "encSize": 35394719,
    "chunks": 9,
-   "iv": "YqU+n7SVSh9dJlx8",
-   "sha256": "083b5f28c7369d4783594d04777773146d1f9aaeea47d0565ca18f4d44b7cb10"
+   "iv": "E7cuGZJ2h09+btZG",
+   "sha256": "110e525a10ea547944def2c7419107faaeb71478d73a62748dc2098a72f0a79a"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.5-x86_64.apk",
+   "name": "FasalSathi-2.5.6-x86_64.apk",
    "url": "x86_64.bin",
-   "size": 37214393,
-   "encSize": 37214537,
-   "chunks": 9,
-   "iv": "BJqn/uEdFPdmN69K",
-   "sha256": "e7497d31563d20ac6dc1e23f3af20b620b0a9359397f645d7a6d30180db90955"
+   "size": 38263197,
+   "encSize": 38263357,
+   "chunks": 10,
+   "iv": "GmdX4xAj4kvX7tBj",
+   "sha256": "72a35afee0be39efe8973053f8b7aff8e163e5fd240f1cdf1c2cfc2f9b705a71"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.5-Universal.apk",
+   "name": "FasalSathi-2.5.6-Universal.apk",
    "url": "universal.bin",
-   "size": 78879873,
-   "encSize": 78880177,
-   "chunks": 19,
-   "iv": "+78SgW2YzGp8ggHm",
-   "sha256": "426c73b703429961d6371fed709a88d8d354b8c72fe94bd9fb745b8ab9536ca2"
+   "size": 82304357,
+   "encSize": 82304677,
+   "chunks": 20,
+   "iv": "oQzlORPUFWhNlqcB",
+   "sha256": "19b50601680cb89eb62e01534cc79ea61c38da65c1a16ae0e64dd9dee17eac9a"
   }
  ]
 }

@@ -109,5 +109,25 @@
    "कांडी कमी थांबत बोलते, पहिला शब्दही स्पष्ट",
    "अपडेट तपासण्याचे नवीन रूप"
   ]
+ },
+ "2.5.6": {
+  "en": [
+   "Every language is ready: 41 languages for the app, 35 voices for the wand",
+   "Chinese, Russian, Japanese, Korean, Arabic, Spanish, French, German, Urdu, Punjabi, Odia and many more",
+   "142 crops, fruits, flowers and spices to pick from, named in your language; typing slips are understood",
+   "Settings shows Plant.id photo checks left, the AI model in use and today's AI use"
+  ],
+  "hi": [
+   "हर भाषा तैयार: ऐप के लिए 41 भाषाएँ, छड़ी के लिए 35 आवाज़ें",
+   "चीनी, रूसी, जापानी, कोरियाई, अरबी, स्पेनिश, फ़्रेंच, जर्मन, उर्दू, पंजाबी, ओड़िया और कई और",
+   "142 फ़सलें, फल, फूल और मसाले चुनने को, आपकी भाषा में; टाइप की गलती भी समझ आती है",
+   "सेटिंग में Plant.id की बची फ़ोटो जाँच, चल रहा AI मॉडल और आज का AI इस्तेमाल"
+  ],
+  "mr": [
+   "प्रत्येक भाषा तयार: ॲपसाठी 41 भाषा, कांडीसाठी 35 आवाज",
+   "चिनी, रशियन, जपानी, कोरियन, अरबी, स्पॅनिश, फ्रेंच, जर्मन, उर्दू, पंजाबी, ओडिया आणि बरेच काही",
+   "142 पिके, फळे, फुले आणि मसाले निवडण्यासाठी, तुमच्या भाषेत; टायपिंगमधील चूकही समजते",
+   "सेटिंगमध्ये Plant.id च्या उरलेल्या फोटो तपासण्या, वापरातील AI मॉडेल आणि आजचा AI वापर"
+  ]
  }
 }
