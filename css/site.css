@@ -507,6 +507,17 @@ html.no-webgl .hero::after { content: ''; position: absolute; left: 50%; top: 50
   .rc-foot .rc-sprouts { width: 110px; height: 34px; right: 6px; }
 }
 @media (max-width: 380px) { .rc-foot .rc-t { font-size: 13px; } }
+/* upright tablets: the same card under the tagline, a size up (the corner one was too small to notice) */
+@media (min-width: 601px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero-r .rover-cta { display: none; }
+  .hero-foot .rc-foot { display: flex; position: relative; left: auto; right: auto; top: auto; transform: none; margin: 0;
+    width: auto; max-width: 440px; padding: 8px 18px 8px 8px; gap: 14px; border-radius: 16px; align-items: center; }
+  .rc-foot .rc-frame { border-radius: 17px; }
+  .rc-foot .rc-rover { width: 64px; height: 42px; border-radius: 10px; flex: none; }
+  .rc-foot .rc-txt { gap: 2px; }
+  .rc-foot .rc-t { font-size: 18px; } .rc-foot .rc-k { font-size: 9.5px; } .rc-foot .rc-h { font-size: 13.5px; }
+  .rc-foot .rc-sprouts { width: 150px; height: 46px; right: 8px; }
+}
 @media (prefers-reduced-motion: reduce) { .rover-cta *, .rc-frame { animation: none !important; } .rc-sprouts .st { stroke-dashoffset: 0; } .rc-sprouts .lf, .rc-sprouts .bud, .rc-sprouts .pad, .rc-sprouts .via { transform: none; } }
 
 /* phones: the page is carried by script (main.js), so no rubber-band or

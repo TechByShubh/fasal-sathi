@@ -122,7 +122,33 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
 // ── pointer: viewfinder cursor and magnetic buttons
 const mouse = { x: 0, y: 0, px: innerWidth / 2, py: innerHeight / 2 };
 const cursor = $('#cursor'); let cx = mouse.px, cy = mouse.py;
-addEventListener('pointermove', (e) => { mouse.px = e.clientX; mouse.py = e.clientY; mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; });
+addEventListener('pointermove', (e) => {
+  mouse.px = e.clientX; mouse.py = e.clientY;
+  if (e.pointerType === 'touch') return;   // a finger is not a mouse: a tap used to jerk the scene
+  mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1;
+});
+// Touch screens have no mouse, so tilting the device stands in for it: the scene leans the way the mouse
+// moves it on a PC. Only the change counts: a slow-moving baseline follows how the device is held, so it
+// re-centres within a few seconds. Android browsers give orientation freely; iOS would ask every visitor
+// for permission, so there it stays off.
+function deviceTilt(onTilt) {
+  if (!('DeviceOrientationEvent' in window) || typeof DeviceOrientationEvent.requestPermission === 'function') return;
+  let bx = null, by = null;
+  addEventListener('deviceorientation', (e) => {
+    if (e.beta == null || e.gamma == null) return;
+    const ang = (screen.orientation && screen.orientation.angle) || 0;
+    let x = e.gamma, y = e.beta;                          // upright: left-right, front-back
+    if (ang === 90) { x = e.beta; y = -e.gamma; }
+    else if (ang === 270) { x = -e.beta; y = e.gamma; }
+    else if (ang === 180) { x = -e.gamma; y = -e.beta; }
+    if (bx === null) { bx = x; by = y; }
+    bx += (x - bx) * 0.006; by += (y - by) * 0.006;      // the baseline drifts to the new hold
+    const k = (v) => Math.max(-1, Math.min(1, v / 16));   // 16 degrees = full lean
+    onTilt(k(x - bx), k(y - by));
+  });
+}
+if (coarse && !still) deviceTilt((x, y) => { mouse.x = x * 0.8; mouse.y = y * 0.6; });
+
 $$('a, [data-magnet]').forEach((el) => {
   el.addEventListener('pointerenter', () => cursor.classList.add('big'));
   el.addEventListener('pointerleave', () => { cursor.classList.remove('big'); if (el.dataset.magnet !== undefined) el.style.transform = ''; });

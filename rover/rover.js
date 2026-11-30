@@ -16,6 +16,30 @@ const TOUCH = !!window.__TOUCH__;
 // the card keeps its corner and close-ups move the rover left, clear of it
 const TABLET = !PHONE && !!window.__TOUCH__ && Math.max(screen.width, screen.height) <= 1400;
 if (TABLET) document.documentElement.classList.add('is-tablet');
+
+// Touch screens have no mouse, so tilting the device stands in for it: the scene leans the way the mouse
+// moves it on a PC. Only the change counts: a slow-moving baseline follows how the device is held, so it
+// re-centres within a few seconds. Android browsers give orientation freely; iOS would ask every visitor
+// for permission, so there it stays off.
+function deviceTilt(onTilt) {
+  if (!('DeviceOrientationEvent' in window) || typeof DeviceOrientationEvent.requestPermission === 'function') return;
+  let bx = null, by = null;
+  addEventListener('deviceorientation', (e) => {
+    if (e.beta == null || e.gamma == null) return;
+    const ang = (screen.orientation && screen.orientation.angle) || 0;
+    let x = e.gamma, y = e.beta;                          // upright: left-right, front-back
+    if (ang === 90) { x = e.beta; y = -e.gamma; }
+    else if (ang === 270) { x = -e.beta; y = e.gamma; }
+    else if (ang === 180) { x = -e.gamma; y = -e.beta; }
+    if (bx === null) { bx = x; by = y; }
+    bx += (x - bx) * 0.006; by += (y - by) * 0.006;      // the baseline drifts to the new hold
+    const k = (v) => Math.max(-1, Math.min(1, v / 16));   // 16 degrees = full lean
+    onTilt(k(x - bx), k(y - by));
+  });
+}
+const tilt = { x: 0, y: 0, gx: 0, gy: 0 };
+if (TOUCH && !matchMedia('(prefers-reduced-motion: reduce)').matches) deviceTilt((x, y) => { tilt.gx = x; tilt.gy = y; });
+
 const LOW = PHONE || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 main();
 
@@ -512,7 +536,9 @@ function main() {
     for (const [, , cl] of hl) cl.emissiveIntensity = 0.16 + 0.12 * Math.sin(time * 6.5);
 
     const d = cam.dist;
-    camera.position.set(cam.t.x + d * Math.cos(cam.pitch) * Math.cos(cam.yaw), cam.t.y + d * Math.sin(cam.pitch), cam.t.z + d * Math.cos(cam.pitch) * Math.sin(cam.yaw));
+    tilt.x += (tilt.gx - tilt.x) * Math.min(1, dt * 4); tilt.y += (tilt.gy - tilt.y) * Math.min(1, dt * 4);
+    const yawT = cam.yaw + tilt.x * 0.14, pitchT = THREE.MathUtils.clamp(cam.pitch + tilt.y * 0.05, 0.02, 1.35);   // the device's lean sways the view
+    camera.position.set(cam.t.x + d * Math.cos(pitchT) * Math.cos(yawT), cam.t.y + d * Math.sin(pitchT), cam.t.z + d * Math.cos(pitchT) * Math.sin(yawT));
     camera.lookAt(cam.t);
     if (innerWidth / innerHeight >= 1) camera.setViewOffset(innerWidth, innerHeight, -(cam.cx - 0.5) * innerWidth, 0, innerWidth, innerHeight);
     else {
