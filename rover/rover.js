@@ -6,11 +6,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const $ = (id) => document.getElementById(id);
 
-if (window.__PHONE__) {
-  $('gateUrl').textContent = location.href.replace(/^https?:\/\//, '');
-} else {
-  main();
-}
+// Phones and modest devices draw the same model, lighter: a lower pixel ratio, a smaller shadow
+// map and floor texture, no glass transmission pass. The frame rate is then watched, and if it is
+// still low the pixel ratio steps down and the real-time shadow is switched off (the soft contact
+// shadow under the rover stays).
+const PHONE = !!window.__PHONE__;
+const TOUCH = !!window.__TOUCH__;
+const LOW = PHONE || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+main();
 
 // a small photo studio, baked into an environment map, so glossy parts have something to reflect
 function studioEnvironment(renderer) {
@@ -37,13 +40,14 @@ function main() {
   // ---------------------------------------------------------------- renderer, scene, light
   const canvas = $('stage');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  let dpr = Math.min(devicePixelRatio, LOW ? 1.5 : 2);
+  renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x07080a, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = LOW ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   scene.environment = studioEnvironment(renderer);
@@ -53,7 +57,7 @@ function main() {
   key.position.set(1.5, 2.6, 1.3); key.target.position.set(0, 0.22, 0); scene.add(key, key.target);
   key.castShadow = true;
   Object.assign(key.shadow.camera, { left: -0.6, right: 0.6, top: 0.75, bottom: -0.6, near: 0.5, far: 6 });
-  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.0025;
+  key.shadow.mapSize.set(LOW ? 1024 : 2048, LOW ? 1024 : 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.0025;
   const rim = new THREE.DirectionalLight(0x9cc2ff, 1.5); rim.position.set(-2.4, 1.8, -1.8); scene.add(rim);
   scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x0b0c0f, 0.22));
 
@@ -63,7 +67,7 @@ function main() {
     draw(c.getContext('2d'), size);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
-  const rings = canvasTex(2048, (g, s) => {
+  const rings = canvasTex(LOW ? 1024 : 2048, (g, s) => {
     const c = s / 2;
     const fade = g.createRadialGradient(c, c, 0, c, c, c);
     fade.addColorStop(0, 'rgba(24,30,40,0.95)'); fade.addColorStop(0.45, 'rgba(14,17,23,0.7)'); fade.addColorStop(1, 'rgba(7,8,10,0)');
@@ -71,16 +75,17 @@ function main() {
     for (let i = 1; i <= 9; i++) {
       const r = c * i / 9.4;
       g.strokeStyle = i === 3 ? 'rgba(127,176,255,0.55)' : `rgba(241,238,231,${0.10 - i * 0.008})`;
-      g.lineWidth = i === 3 ? 3 : 2;
+      g.lineWidth = (i === 3 ? 3 : 2) * s / 2048;
       g.beginPath(); g.arc(c, c, r, 0, Math.PI * 2); g.stroke();
     }
-    g.strokeStyle = 'rgba(241,238,231,0.06)'; g.lineWidth = 2;
+    g.strokeStyle = 'rgba(241,238,231,0.06)'; g.lineWidth = 2 * s / 2048;
     for (let a = 0; a < 24; a++) {
       const t = a / 24 * Math.PI * 2;
       g.beginPath(); g.moveTo(c + Math.cos(t) * c * 0.33, c + Math.sin(t) * c * 0.33); g.lineTo(c + Math.cos(t) * c * 0.98, c + Math.sin(t) * c * 0.98); g.stroke();
     }
     g.fillStyle = 'rgba(255,154,46,0.85)';
-    for (let a = 0; a < 4; a++) { const t = a * Math.PI / 2; g.fillRect(c + Math.cos(t) * c * 0.319 - 6, c + Math.sin(t) * c * 0.319 - 6, 12, 12); }
+    const q = 12 * s / 2048;
+    for (let a = 0; a < 4; a++) { const t = a * Math.PI / 2; g.fillRect(c + Math.cos(t) * c * 0.319 - q / 2, c + Math.sin(t) * c * 0.319 - q / 2, q, q); }
   });
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 4.4), new THREE.MeshBasicMaterial({ map: rings, transparent: true, depthWrite: false }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.001; scene.add(ground);
@@ -93,6 +98,8 @@ function main() {
   });
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.62), new THREE.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.set(-0.01, 0.0002, 0); scene.add(shadow);
+
+  if (TOUCH) $('hint').textContent = 'Drag to turn · pinch to zoom · tap a part';
 
   // ---------------------------------------------------------------- systems: words and camera framings
   const SYS = {
@@ -159,16 +166,20 @@ function main() {
   // ---------------------------------------------------------------- camera rig: every value on its own spring
   const SPRING = { glide: [30, 11], bounce: [58, 6.6] };   // [stiffness, damping]; glide is critically damped, bounce overshoots
   const v0 = SYS.overview.view;
-  const cam = { yaw: v0.yaw, pitch: v0.pitch, dist: v0.dist, t: new THREE.Vector3(...v0.t), cx: 0.53 };
+  const cam = { yaw: v0.yaw, pitch: v0.pitch, dist: v0.dist * (PHONE && innerWidth < innerHeight ? (innerHeight < 720 ? 1.2 : 1.06) : 1), t: new THREE.Vector3(...v0.t), cx: 0.53 };
   const vel = { yaw: 0, pitch: 0, dist: 0, t: new THREE.Vector3(), cx: 0 };
   const goal = { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, t: cam.t.clone(), cx: cam.cx };
   let mode = 'glide', flying = false, current = 'overview', hold = null;
   let dragging = false, lastInput = -1e9, autoSpin = true;
 
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  // a phone held upright sees a narrow slice: the framings were made for wide screens, so step back
+  const narrow = () => PHONE && innerWidth < innerHeight;
+  const homeBack = () => (innerHeight < 720 ? 1.2 : 1.06);   // short phones: the card takes more of the screen
   function viewOf(name) {
     const v = SYS[name].view;
-    return { yaw: v.yaw, pitch: v.pitch, dist: v.dist, t: new THREE.Vector3(...v.t), cx: name === 'overview' ? 0.53 : 0.45 };
+    const back = narrow() ? (name === 'overview' ? homeBack() : 1.3) : 1;
+    return { yaw: v.yaw, pitch: v.pitch, dist: v.dist * back, t: new THREE.Vector3(...v.t), cx: name === 'overview' ? 0.53 : 0.45 };
   }
   function flyTo(v, m) {
     goal.yaw = cam.yaw + wrap(v.yaw - cam.yaw); goal.pitch = v.pitch; goal.dist = v.dist; goal.t.copy(v.t); goal.cx = v.cx;
@@ -269,6 +280,9 @@ function main() {
   let hoverTimer = 0;
   function showLabel(info, x, y, ms) {
     hover.textContent = `${SYS[info.sys].kick.split(' · ')[0]} · ${info.label}`;
+    // keep the label on screen: it sits below-right of the point, so near an edge it moves in
+    const lw = hover.offsetWidth + 14, lh = hover.offsetHeight + 14;
+    x = Math.max(8, Math.min(x, innerWidth - lw - 8)); y = Math.max(8, Math.min(y, innerHeight - lh - 8));
     hover.style.left = x + 'px'; hover.style.top = y + 'px'; hover.classList.add('on');
     clearTimeout(hoverTimer); hoverTimer = 0;
     if (ms) hoverTimer = setTimeout(() => { hover.classList.remove('on'); hoverTimer = 0; }, ms);
@@ -288,7 +302,7 @@ function main() {
     if (!hit) { if (hold) endHold(true); return; }
     const f = partFocus(hit); if (!f) return;
     startHold(2600);
-    goal.t.copy(f.c); goal.dist = THREE.MathUtils.clamp(f.s * 3.4 + 0.1, 0.2, 1.05); mode = 'glide';
+    goal.t.copy(f.c); goal.dist = THREE.MathUtils.clamp(f.s * 3.4 + 0.1, 0.2, 1.05) * (narrow() ? 1.25 : 1); mode = 'glide';
     highlight(f.meshes);
     showLabel(f.info, x, y, 1800);
     const s = SYS[f.info.sys];
@@ -402,7 +416,9 @@ function main() {
     else if (/^Voltmeter$/.test(name)) n = physical(m, { roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.015, emissiveIntensity: 1.35, envMapIntensity: 1.9 });
     else if (name === 'Wand_Cobalt') n = physical(m, { roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.06, envMapIntensity: 1.25 });
     else if (/^(GlossBlack|LensGlass|Solar)$/.test(name)) n = physical(m, { roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.7 });
-    else if (name === 'PETG_Clear') n = physical(m, { transmission: 0.95, thickness: 0.002, roughness: 0.07, ior: 1.5, envMapIntensity: 1.5 });
+    else if (name === 'PETG_Clear') n = LOW
+      ? physical(m, { transparent: true, opacity: 0.32, roughness: 0.07, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6, depthWrite: false })
+      : physical(m, { transmission: 0.95, thickness: 0.002, roughness: 0.07, ior: 1.5, envMapIntensity: 1.5 });
     else if (/^(PLA_|Hub_|Wand_Collar|EStop|RockerRed)/.test(name)) n = physical(m, { clearcoat: 0.25, clearcoatRoughness: 0.35, envMapIntensity: 1.05 });
     else n.envMapIntensity = /Aluminium|Steel|Brass|Gearbox|BlackOxide/.test(name) ? 1.5 : 1.0;
     if (name === 'Plywood') { n.color.setRGB(0.50, 0.35, 0.20); n.roughness = 0.66; }
@@ -438,14 +454,28 @@ function main() {
   function resize() {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.fov = w / h < 1 ? 38 : 28; camera.updateProjectionMatrix();
+    camera.fov = w / h < 1 ? (PHONE ? 44 : 38) : (h < 520 ? 34 : 28); camera.updateProjectionMatrix();
   }
   addEventListener('resize', resize); resize();
 
   function spring(o, v, key, target, k, c, dt) {
     const a = -k * (o[key] - target) - c * v[key]; v[key] += a * dt; o[key] += v[key] * dt;
   }
-  const clock = new THREE.Clock(); let fpsAcc = 0, fpsN = 0, fpsT = 0, time = 0;
+  const clock = new THREE.Clock(); let fpsAcc = 0, fpsN = 0, fpsT = 0, time = 0, viewY = PHONE ? 0.02 : -0.10;
+  // after the model is in, watch 2.5 s windows; below 40 fps, step down (at most three times)
+  const tune = { t: 0, n: 0, steps: 0, from: 0 };
+  function adapt(dt) {
+    if (!model || tune.steps >= 3) return;
+    if (!tune.from) { tune.from = performance.now() + 1200; return; }   // let the loader fade out first
+    if (performance.now() < tune.from) return;
+    tune.t += dt; tune.n++;
+    if (tune.t < 2.5) return;
+    const fps = tune.n / tune.t; tune.t = 0; tune.n = 0;
+    if (fps >= 40) { tune.steps = 3; return; }                         // good: stop watching
+    tune.steps++;
+    if (dpr > 1.01) { dpr = Math.max(1, dpr - 0.5); renderer.setPixelRatio(dpr); resize(); }
+    else if (renderer.shadowMap.enabled) { renderer.shadowMap.enabled = false; key.castShadow = false; catcher.visible = false; }
+  }
   function frame() {
     const dt = Math.min(clock.getDelta(), 1 / 30); time += dt;
     const now = performance.now();
@@ -477,7 +507,12 @@ function main() {
     camera.position.set(cam.t.x + d * Math.cos(cam.pitch) * Math.cos(cam.yaw), cam.t.y + d * Math.sin(cam.pitch), cam.t.z + d * Math.cos(cam.pitch) * Math.sin(cam.yaw));
     camera.lookAt(cam.t);
     if (innerWidth / innerHeight >= 1) camera.setViewOffset(innerWidth, innerHeight, -(cam.cx - 0.5) * innerWidth, 0, innerWidth, innerHeight);
-    else camera.setViewOffset(innerWidth, innerHeight, 0, -0.10 * innerHeight, innerWidth, innerHeight);
+    else {
+      // on a phone the subject rises into the space the title leaves when a system is shown
+      const goalY = PHONE ? (document.body.classList.contains('focused') ? 0.15 : 0.02) : -0.10;
+      viewY += (goalY - viewY) * Math.min(1, dt * 5);
+      camera.setViewOffset(innerWidth, innerHeight, 0, viewY * innerHeight, innerWidth, innerHeight);
+    }
     camera.updateMatrixWorld();
 
     if (lift.t0 >= 0) {
@@ -502,7 +537,7 @@ function main() {
     const deg = ((cam.yaw * 180 / Math.PI) % 360 + 360) % 360;
     $('hYaw').textContent = String(Math.round(deg)).padStart(3, '0');
     $('hPitch').textContent = String(Math.round(cam.pitch * 180 / Math.PI)).padStart(2, '0');
-    $('hZoom').textContent = Math.round(100 * SYS[current].view.dist / cam.dist);
+    $('hZoom').textContent = Math.round(100 * SYS[current].view.dist * (narrow() ? (current === 'overview' ? homeBack() : 1.3) : 1) / cam.dist);
     $('hLift').textContent = lift.t0 >= 0 ? 'MOVING' : (liftDown ? 'READING' : 'UP');
     // the lift button mirrors the real lift
     const lp = -lift.y / TRAVEL, moving = lift.t0 >= 0;
@@ -513,6 +548,7 @@ function main() {
       bLift.classList.toggle('moving', moving); bLift.classList.toggle('down', liftDown); bLift.classList.toggle('up', !liftDown);
       bLift.classList.toggle('reading', liftDown && !moving);
     }
+    adapt(dt);
     fpsAcc += dt; fpsN++; fpsT += dt;
     if (fpsT > 0.5) { $('fps').textContent = Math.round(fpsN / fpsAcc); fpsAcc = fpsN = fpsT = 0; }
     requestAnimationFrame(frame);

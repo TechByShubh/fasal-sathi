@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fasal Sathi Rover</title>
 <meta name="description" content="The Fasal Sathi soil wand on wheels. An interactive 3D model by Team Sanketra.">
 <meta name="theme-color" content="#07080a">
@@ -10,28 +10,21 @@
 <link rel="preload" href="../fonts/Syne.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="rover.css">
 <script>
-  // phones are not supported: the model is heavy and the layout needs a big screen
+  // phones get the same rover, drawn lighter and laid out for a small screen
   (function () {
     var ua = navigator.userAgent || '';
     var shortSide = Math.min(screen.width, screen.height);
     var phoneUA = /iPhone|iPod|Windows Phone|Android.+Mobile|Mobile.+Firefox|BlackBerry|Opera Mini/i.test(ua);
     var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     window.__PHONE__ = phoneUA || (coarse && shortSide < 600);
+    window.__TOUCH__ = coarse;
     if (window.__PHONE__) document.documentElement.classList.add('is-phone');
+    if (coarse) document.documentElement.classList.add('is-touch');
   })();
 </script>
 <script type="importmap">{ "imports": { "three": "../vendor/three/three.module.min.js", "three/addons/": "../vendor/three/addons/" } }</script>
 </head>
 <body>
-
-<div id="gate">
-  <div class="gate-in">
-    <div class="mono dim">Fasal Sathi Rover · फसल साथी</div>
-    <h1>Open this on a<br><em>laptop or tablet.</em></h1>
-    <p>The rover is a full 3D model you can turn and zoom. It needs a bigger screen than a phone to run smoothly and to show properly.</p>
-    <div class="mono gate-url" id="gateUrl"></div>
-  </div>
-</div>
 
 <div id="loader">
   <div class="ld-in">
@@ -110,7 +103,7 @@
     </button>
     <button id="bReset">Reset view</button>
   </div>
-  <div class="hint dim">Drag to turn · scroll in to zoom, back to reset · tap a part</div>
+  <div class="hint dim" id="hint">Drag to turn · scroll in to zoom, back to reset · tap a part</div>
 </footer>
 
 <div class="note mono dim">Design model. The built rover may differ in detail.</div>
