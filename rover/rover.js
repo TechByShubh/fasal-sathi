@@ -166,7 +166,7 @@ function main() {
   // ---------------------------------------------------------------- camera rig: every value on its own spring
   const SPRING = { glide: [30, 11], bounce: [58, 6.6] };   // [stiffness, damping]; glide is critically damped, bounce overshoots
   const v0 = SYS.overview.view;
-  const cam = { yaw: v0.yaw, pitch: v0.pitch, dist: v0.dist * (PHONE && innerWidth < innerHeight ? (innerHeight < 720 ? 1.2 : 1.06) : 1), t: new THREE.Vector3(...v0.t), cx: 0.53 };
+  const cam = { yaw: v0.yaw, pitch: v0.pitch, dist: v0.dist * (PHONE && innerWidth < innerHeight ? (innerHeight < 720 ? 1.12 : 0.96) : 1), t: new THREE.Vector3(...v0.t), cx: 0.53 };
   const vel = { yaw: 0, pitch: 0, dist: 0, t: new THREE.Vector3(), cx: 0 };
   const goal = { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, t: cam.t.clone(), cx: cam.cx };
   let mode = 'glide', flying = false, current = 'overview', hold = null;
@@ -175,7 +175,7 @@ function main() {
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   // a phone held upright sees a narrow slice: the framings were made for wide screens, so step back
   const narrow = () => PHONE && innerWidth < innerHeight;
-  const homeBack = () => (innerHeight < 720 ? 1.2 : 1.06);   // short phones: the card takes more of the screen
+  const homeBack = () => (innerHeight < 720 ? 1.12 : 0.96);   // short phones: the card takes more of the screen
   function viewOf(name) {
     const v = SYS[name].view;
     const back = narrow() ? (name === 'overview' ? homeBack() : 1.3) : 1;
@@ -197,10 +197,12 @@ function main() {
     setCard.t = setTimeout(() => {
       $('cardKick').textContent = kick; $('cardTitle').textContent = title; $('cardText').textContent = text;
       $('cardSpec').innerHTML = (spec || []).map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('');
-      card.classList.remove('swap');
+      card.classList.remove('swap', 'open');
     }, 220);
   }
   function showSystem(name) { const s = SYS[name]; setCard(s.kick, s.title, s.text, s.spec); }
+  // phones: the card is short by default; a tap opens the full text and the specs
+  card.addEventListener('click', () => { if (PHONE) card.classList.toggle('open'); });
 
   function focus(name) {
     endHold(false);

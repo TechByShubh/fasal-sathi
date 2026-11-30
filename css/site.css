@@ -489,18 +489,26 @@ html.no-webgl .hero::after { content: ''; position: absolute; left: 50%; top: 50
 .rc-txt { gap: 2px; }
 .rc-sprouts { width: 250px; height: 76px; }
 @media (max-aspect-ratio: 17/20) { .rover-cta { position: absolute; right: 0; top: calc(100svh - 296px); margin-top: 0; transform: scale(.92); transform-origin: right center; } }
-/* phones: a compact pill in the gap between the title and the wand (the full button would sit on the tagline) */
+/* phones: the full card, across the band under the header (the first thing seen after the name);
+   below the title it would sit on the tagline or under the 3D wand */
 @media (max-width: 600px) {
-  .rover-cta { position: absolute; left: 50%; right: auto; top: 4px; transform: translateX(-50%); margin: 0;
-    padding: 7px 14px 7px 8px; gap: 9px; border-radius: 999px; white-space: nowrap; z-index: 5; }
-  .rover-cta .rc-rover, .rover-cta .rc-sprouts, .rover-cta .rc-h { display: none; }
-  .rover-cta .rc-frame { border-radius: 999px; }
-  .rover-cta .rc-t { font-size: 13px; }
+  .rover-cta { position: absolute; left: 50%; right: auto; top: 0; transform: translateX(-50%); margin: 0;
+    width: calc(100vw - 36px); max-width: 420px; padding: 5px 14px 5px 5px; gap: 11px; border-radius: 15px; z-index: 5; }
+  .rover-cta .rc-sprouts { display: none; }
+  .rover-cta .rc-frame { border-radius: 17px; }
+  .rover-cta .rc-rover { width: 52px; height: 34px; border-radius: 9px; flex: none; }
+  .rover-cta .rc-txt { flex: 1; }
+  .rover-cta .rc-t { font-size: 15px; }
+  .rover-cta .rc-txt { gap: 1px; }
   .rover-cta .rc-k { font-size: 8.5px; }
+  .rover-cta .rc-h { font-size: 12.5px; }
 }
+/* short phones: one line, no drawing */
 @media (max-width: 600px) and (max-height: 720px) {
-  .rover-cta { top: -2px; padding: 6px 13px; }
-  .rover-cta .rc-k { display: none; }
+  .rover-cta { top: -4px; padding: 6px 14px; gap: 8px; border-radius: 999px; width: auto; }
+  .rover-cta .rc-frame { border-radius: 999px; }
+  .rover-cta .rc-rover, .rover-cta .rc-k, .rover-cta .rc-h { display: none; }
+  .rover-cta .rc-t::after { content: '  →'; color: var(--saffron); }
 }
 @media (prefers-reduced-motion: reduce) { .rover-cta *, .rc-frame { animation: none !important; } .rc-sprouts .st { stroke-dashoffset: 0; } .rc-sprouts .lf, .rc-sprouts .bud, .rc-sprouts .pad, .rc-sprouts .via { transform: none; } }
 

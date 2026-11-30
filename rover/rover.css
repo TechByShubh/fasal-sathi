@@ -229,6 +229,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .card h2 { font-size: 17px; margin: 6px 0 6px; }
   .card p { font-size: 13px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .spec { margin-top: 10px; grid-template-columns: auto 1fr auto 1fr; gap: 4px 10px; font-size: 9.5px; }
+  /* overview: just the heading, so the rover has the screen; a system's card opens fully on a tap */
+  body:not(.focused) .card p, body:not(.focused) .card .spec { display: none; }
+  body:not(.focused) .card h2 { margin-bottom: 0; }
+  .focused .card:not(.open) .spec { display: none; }
+  .card.open p { -webkit-line-clamp: unset; }
+  .focused .card::after { content: 'Tap for more'; position: absolute; right: 12px; top: 13px;
+    font: 500 9px 'JB', monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--mut); }
+  .focused .card.open::after { content: 'Tap to close'; }
 
   /* systems: a row of chips to swipe */
   .systems { left: 0; right: 0; bottom: calc(var(--sa-b) + 78px); flex-direction: row; gap: 7px;
@@ -255,7 +263,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hi { display: none; }
   .title { font-size: clamp(30px, 9.5vw, 38px); }
   .card p { -webkit-line-clamp: 2; }
-  .spec { display: none; }
+  .card.open .spec { display: none; }
 }
 
 /* phones on their side */
