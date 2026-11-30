@@ -354,6 +354,8 @@ addEventListener('load', () => { measure(); world?.layout(pos); });
 new ResizeObserver(() => { measure(); world?.layout(pos); }).observe(document.body);
 
 function loop(now) {
+  // the demo video is open (js/watch.js): the page and its 3D scene hold still, so the GPU is the video's
+  if (document.documentElement.classList.contains('wt-open')) { requestAnimationFrame(loop); return; }
   const t = now / 1000;
   // under the finger the page stays close (k .42); gliding it eases out (.09)
   const k = touching ? .42 : (coarse ? .09 : .085);

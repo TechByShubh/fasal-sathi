@@ -3,12 +3,15 @@
    the film starts at once, and its own colours light the space around the card (an ambient glow
    drawn from tiny copies of the current frame). One close button, Esc or a tap outside closes it,
    and the card flies back into the button. Four controls (play, progress, sound, full screen) hide
-   while the film plays. Captions come from video/demo.vtt; it remembers where you stopped.
+   while the film plays. Captions (off by default, CC button) come from video/demo.vtt; it remembers where you stopped.
    The links keep a plain href to the video file, so without this script the film still opens. */
 (() => {
   const links = document.querySelectorAll('[data-watch]');
   if (!links.length) return;
   const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // phones and tablets: the glow comes from the poster once (copying video frames into a canvas can stall
+  // Android's hardware decoder) and the border ring holds still
+  const TOUCH = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
   const CHAPTERS = [0, 16.3, 27.4, 40.2, 56.4, 67.1, 81];       // where the film changes subject: small gaps on the bar
   const KEY = 'fs.demo.t';
   const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -28,7 +31,7 @@
   function build() {
     if (built) return; built = true;
     d = document.createElement('dialog');
-    d.className = 'wv'; d.setAttribute('aria-label', 'Fasal Sathi: watch it work');
+    d.className = 'wv' + (TOUCH ? ' touch' : ''); d.setAttribute('aria-label', 'Fasal Sathi: watch it work');
     d.innerHTML = `
       <div class="wv-glow" aria-hidden="true"><canvas width="32" height="18"></canvas></div>
       <div class="wv-card">
@@ -36,7 +39,9 @@
         <div class="wv-screen">
           <video playsinline preload="none" poster="video/demo-poster.jpg"><track kind="captions" srclang="en" label="English" src="video/demo.vtt"></video>
           <div class="wv-cap" aria-hidden="true"></div>
-          <button class="wv-cc" type="button" aria-label="Captions" aria-pressed="true">
+          <i class="wv-wait" aria-hidden="true"></i>
+          <div class="wv-slow" role="status"><span>The connection is slow.</span><a href="video/demo-720.mp4" target="_blank" rel="noopener">Open the video</a></div>
+          <button class="wv-cc" type="button" aria-label="Captions" aria-pressed="false">
             <svg viewBox="0 0 30 20" aria-hidden="true">
               <defs><mask id="wvccHole"><rect width="30" height="20" rx="4.5" fill="#fff"/>
                 <path d="M13.3 7.3A4.1 4.1 0 1 0 13.3 12.7M23.3 7.3A4.1 4.1 0 1 0 23.3 12.7" stroke="#000" stroke-width="2.3" fill="none" stroke-linecap="round"/></mask></defs>
@@ -68,14 +73,14 @@
     // captions, drawn by us from the track
     const tt = v.textTracks[0]; tt.mode = 'hidden';
     const cap = $('.wv-cap'), ccBtn = $('.wv-cc');
-    let ccOn = localStorage.getItem('fs.demo.cc') !== '0';
+    let ccOn = localStorage.getItem('fs.demo.cc2') === '1';   // off by default everywhere; on only if chosen (new key, so earlier saved 'on' resets)
     const drawCap = () => {
       const c = tt.activeCues && tt.activeCues[0]; cap.innerHTML = '';
       if (ccOn && c) { const s = document.createElement('span'); s.textContent = c.text; cap.append(s); }
     };
     tt.addEventListener('cuechange', drawCap);
     const showCC = () => { ccBtn.setAttribute('aria-pressed', ccOn); ccBtn.setAttribute('aria-label', ccOn ? 'Turn captions off' : 'Turn captions on'); drawCap(); };
-    ccBtn.onclick = (e) => { e.stopPropagation(); ccOn = !ccOn; localStorage.setItem('fs.demo.cc', ccOn ? '1' : '0'); showCC(); wake(); };
+    ccBtn.onclick = (e) => { e.stopPropagation(); ccOn = !ccOn; localStorage.setItem('fs.demo.cc2', ccOn ? '1' : '0'); showCC(); wake(); };
     showCC();
 
     const toggle = () => (v.paused || v.ended ? play() : v.pause());
@@ -93,6 +98,18 @@
     v.addEventListener('pause', () => { d.classList.remove('playing', 'idle'); setPP(); save(); });
     v.addEventListener('ended', () => { d.classList.remove('playing', 'idle'); d.classList.add('ended'); localStorage.removeItem(KEY); setPP(); });
     v.addEventListener('loadedmetadata', () => { if (v.duration) dur = v.duration; });
+    // waiting: spinner after a moment; no progress for 8 s while it should play: offer the file itself
+    let waitT = 0, lastT = -1, stuckSince = 0;
+    v.addEventListener('waiting', () => { clearTimeout(waitT); waitT = setTimeout(() => d.classList.add('waiting'), 500); });
+    ['playing', 'pause', 'seeked', 'ended'].forEach((t) => v.addEventListener(t, () => { clearTimeout(waitT); d.classList.remove('waiting'); }));
+    setInterval(() => {
+      if (!d.open || v.paused || v.ended) { stuckSince = 0; d.classList.remove('slow'); return; }
+      if (v.currentTime !== lastT) { lastT = v.currentTime; stuckSince = 0; d.classList.remove('slow'); return; }
+      stuckSince = stuckSince || performance.now();
+      if (performance.now() - stuckSince > 8000) d.classList.add('slow');
+    }, 1000);
+    // the glow on touch screens: the poster, drawn once
+    if (TOUCH) { const im = new Image(); im.onload = () => gctx.drawImage(im, 0, 0, 32, 18); im.src = 'video/demo-poster.jpg'; }
     $('.wv-again').onclick = () => { seek(0); play(); };
     $('.wv-app').onclick = (e) => { e.preventDefault(); close(() => { const g = document.querySelector('[data-getapp]'); g && g.click(); }); };
     $('.wv-toast button').onclick = () => { seek(0); $('.wv-toast').classList.remove('on'); };
@@ -147,7 +164,7 @@
   }
   // the glow: the current frame shrunk to 32 x 18 pixels, blown up and blurred behind the card
   function glowFrame(now) {
-    if (now - lastGlow < 140 || v.readyState < 2) return;
+    if (TOUCH || now - lastGlow < 500 || v.readyState < 2 || v.paused) return;
     lastGlow = now;
     try { gctx.drawImage(v, 0, 0, 32, 18); } catch (e) { /* not ready */ }
   }

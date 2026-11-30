@@ -10,7 +10,7 @@ html.wt-open { overflow: hidden; }
 .wv[open] { display: grid; }
 .wv, .wv * { cursor: auto; }                         /* the site hides the pointer for its own cursor; not in here */
 .wv button, .wv a, .wv .wv-bar { cursor: pointer; }
-.wv::backdrop { background: rgba(5, 6, 8, .62); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15); }
+.wv::backdrop { background: rgba(4, 5, 7, .84); }   /* no blur: blurring the page under a playing video cost frames */
 .wv.in::backdrop { animation: wvFade .5s ease both; }
 .wv.out::backdrop { animation: wvFade .38s ease reverse both; }
 @keyframes wvFade { from { opacity: 0; } }
@@ -112,6 +112,19 @@ html.wt-open { overflow: hidden; }
 .wv-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 12px 16px; }
 .wv-meta b { font: 700 17px 'Syne', sans-serif; letter-spacing: -.01em; }
 .wv-meta span { font: 500 12px 'Manrope', sans-serif; color: rgba(241, 238, 231, .62); }
+
+/* touch screens: the ring holds still (the video gets the GPU) */
+.wv.touch .wv-card::before { animation: none; --wv-a: 40deg; }
+
+/* waiting for the film: a small spinner, and after a long stall a plain way out */
+.wv-wait { position: absolute; z-index: 2; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, .25); border-top-color: #ff9a2e; opacity: 0; transition: opacity .2s; animation: wvTurn .8s linear infinite; pointer-events: none; }
+.wv.waiting .wv-wait { opacity: 1; }
+@keyframes wvTurn { to { transform: rotate(360deg); } }
+.wv-slow { position: absolute; z-index: 3; left: 50%; bottom: 70px; transform: translateX(-50%); display: none; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 999px;
+  background: rgba(0, 0, 0, .8); font: 600 13px 'Manrope', sans-serif; white-space: nowrap; }
+.wv.slow .wv-slow { display: flex; }
+.wv-slow a { padding: 7px 12px; border-radius: 999px; background: #f1eee7; color: #000; text-decoration: none; }
 
 /* phones and upright tablets: nearly full width; close sits above the card */
 @media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
