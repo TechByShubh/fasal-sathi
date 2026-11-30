@@ -494,6 +494,8 @@ html.no-webgl .hero::after { content: ''; position: absolute; left: 50%; top: 50
 .rc-foot { display: none; }
 @media (max-width: 600px) {
   .hero-r .rover-cta, .hero-foot .badge { display: none; }
+  .hero-foot { align-items: center; }
+  .hero-foot .lead { text-align: center; margin-inline: auto; }
   .hero-foot .rc-foot { display: flex; position: relative; left: auto; right: auto; top: auto; transform: none; margin: 0;
     width: auto; max-width: 340px; padding: 6px 14px 6px 6px; gap: 10px; border-radius: 16px; align-items: center; }
   .rc-foot .rc-frame { border-radius: 17px; }
