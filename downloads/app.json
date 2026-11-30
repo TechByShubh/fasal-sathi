@@ -1,30 +1,30 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.7",
+ "version": "2.5.8",
  "packed": "2026-11-30",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "ouhPI9Bj+Yb41Ogoey6PRw=="
+  "salt": "nr2OeoIbvDPULHoS1ZOh8g=="
  },
  "check": {
-  "iv": "m7tJfuH6lU1aWzux",
-  "data": "kKvPp65iTksCI/eLTy8Jus3qfu9AXNVyOreDiumxWHtTFg=="
+  "iv": "wDIFortV2h/ZxakU",
+  "data": "fYLqif3qJjg9JuCHexPkknhVLe0dmfEZCFn6dwhePOKwFA=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "About page: the real Instagram logo on the Instagram button",
-   "The feature cards on the About page now turn by themselves, slowly"
+   "A cleaner welcome screen",
+   "Small fixes"
   ],
   "hi": [
-   "ऐप के बारे में: Instagram बटन पर असली Instagram लोगो",
-   "ऐप के बारे में पेज के कार्ड अब अपने-आप धीरे-धीरे घूमते हैं"
+   "साफ़-सुथरी स्वागत स्क्रीन",
+   "छोटे सुधार"
   ],
   "mr": [
-   "ॲपबद्दल: Instagram बटणावर खरा Instagram लोगो",
-   "ॲपबद्दल पानावरील कार्डे आता आपोआप हळूहळू फिरतात"
+   "अधिक स्वच्छ स्वागत स्क्रीन",
+   "छोटे सुधार"
   ]
  },
  "files": [
@@ -32,49 +32,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.7-ARM64.apk",
+   "name": "FasalSathi-2.5.8-ARM64.apk",
    "url": "arm64.bin",
-   "size": 36739487,
-   "encSize": 36739631,
+   "size": 36739367,
+   "encSize": 36739511,
    "chunks": 9,
-   "iv": "rESbheZijO6C0hk3",
-   "sha256": "ff85661b1b22fbd0bd6ea0cd7034c58a8daf2756da42cfb3273f1ab9651243c6"
+   "iv": "8yTPZ5KtJPD8n2MM",
+   "sha256": "167b2cf42a7ab93da27961a2b93f22039282e9ccbb8e4c17f589d1c6bbfc5271"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.7-ARMv7.apk",
+   "name": "FasalSathi-2.5.8-ARMv7.apk",
    "url": "armv7.bin",
-   "size": 35394575,
-   "encSize": 35394719,
+   "size": 35394455,
+   "encSize": 35394599,
    "chunks": 9,
-   "iv": "Z771clmu13qbaOiK",
-   "sha256": "142a30a9dc48b8d84d58f15bc6c2a8480796a13c63edae355b317e00cdfb0476"
+   "iv": "yuQXKEqEy714nAO1",
+   "sha256": "b60db0d0bc573b635b67303492086cf3282a0f7eea49a8cbb5dd93d0e8028993"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.7-x86_64.apk",
+   "name": "FasalSathi-2.5.8-x86_64.apk",
    "url": "x86_64.bin",
-   "size": 38263197,
-   "encSize": 38263357,
+   "size": 38263081,
+   "encSize": 38263241,
    "chunks": 10,
-   "iv": "lYQ3BtQKdtQj9NK+",
-   "sha256": "1b498f862e4040ef244f52b21f165c86ddf065b3fa1eb370c9ce2b9246d7ee51"
+   "iv": "+KjcW+AL0w8j5MTL",
+   "sha256": "979ac54ec60fd8a4cb227cc21097812782c74aa465a6593f851a2a9ba4aa2785"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.7-Universal.apk",
+   "name": "FasalSathi-2.5.8-Universal.apk",
    "url": "universal.bin",
-   "size": 82304357,
-   "encSize": 82304677,
+   "size": 82304237,
+   "encSize": 82304557,
    "chunks": 20,
-   "iv": "x9Uvjb+Em9w/hFE4",
-   "sha256": "b55ee43222103802c5800427f611dd14a2a7a7a0c7d1b7727e21dfa35a3de253"
+   "iv": "QZ375JLRY93gw3U5",
+   "sha256": "488ba949f70d2e6358f6cb28f749ef8f6d94e3964b40c61c19c0d7aae04a38ff"
   }
  ]
 }
