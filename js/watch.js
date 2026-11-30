@@ -36,6 +36,14 @@
         <div class="wv-screen">
           <video playsinline preload="none" poster="video/demo-poster.jpg"><track kind="captions" srclang="en" label="English" src="video/demo.vtt"></video>
           <div class="wv-cap" aria-hidden="true"></div>
+          <button class="wv-cc" type="button" aria-label="Captions" aria-pressed="true">
+            <svg viewBox="0 0 30 20" aria-hidden="true">
+              <defs><mask id="wvccHole"><rect width="30" height="20" rx="4.5" fill="#fff"/>
+                <path d="M13.3 7.3A4.1 4.1 0 1 0 13.3 12.7M23.3 7.3A4.1 4.1 0 1 0 23.3 12.7" stroke="#000" stroke-width="2.3" fill="none" stroke-linecap="round"/></mask></defs>
+              <rect class="on" width="30" height="20" rx="4.5" fill="#fff" mask="url(#wvccHole)"/>
+              <g class="off" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><rect x=".8" y=".8" width="28.4" height="18.4" rx="4"/>
+                <path d="M13.3 7.3A4.1 4.1 0 1 0 13.3 12.7M23.3 7.3A4.1 4.1 0 1 0 23.3 12.7" stroke-width="2"/></g>
+            </svg></button>
           <button class="wv-big" type="button" aria-label="Play">${I.play}</button>
           <div class="wv-toast"><span></span><button type="button">Start over</button></div>
           <div class="wv-end"><b>Helping hands that <em>feed India.</em></b>
@@ -59,11 +67,16 @@
 
     // captions, drawn by us from the track
     const tt = v.textTracks[0]; tt.mode = 'hidden';
-    const cap = $('.wv-cap');
-    tt.addEventListener('cuechange', () => {
+    const cap = $('.wv-cap'), ccBtn = $('.wv-cc');
+    let ccOn = localStorage.getItem('fs.demo.cc') !== '0';
+    const drawCap = () => {
       const c = tt.activeCues && tt.activeCues[0]; cap.innerHTML = '';
-      if (c) { const s = document.createElement('span'); s.textContent = c.text; cap.append(s); }
-    });
+      if (ccOn && c) { const s = document.createElement('span'); s.textContent = c.text; cap.append(s); }
+    };
+    tt.addEventListener('cuechange', drawCap);
+    const showCC = () => { ccBtn.setAttribute('aria-pressed', ccOn); ccBtn.setAttribute('aria-label', ccOn ? 'Turn captions off' : 'Turn captions on'); drawCap(); };
+    ccBtn.onclick = (e) => { e.stopPropagation(); ccOn = !ccOn; localStorage.setItem('fs.demo.cc', ccOn ? '1' : '0'); showCC(); wake(); };
+    showCC();
 
     const toggle = () => (v.paused || v.ended ? play() : v.pause());
     $('.wv-pp').onclick = toggle; $('.wv-big').onclick = toggle;
@@ -105,6 +118,7 @@
       else if (k === 'arrowleft' || k === 'j') { e.preventDefault(); seek(v.currentTime - 5); }
       else if (k === 'm') v.muted = !v.muted;
       else if (k === 'f') $('.wv-fs').click();
+      else if (k === 'c') $('.wv-cc').click();
     });
     d.addEventListener('cancel', (e) => { e.preventDefault(); close(); });              // Esc
     d.addEventListener('click', (e) => { if (e.target === d || e.target === glow) close(); });   // a tap outside the card
