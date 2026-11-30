@@ -12,6 +12,10 @@ const $ = (id) => document.getElementById(id);
 // shadow under the rover stays).
 const PHONE = !!window.__PHONE__;
 const TOUCH = !!window.__TOUCH__;
+// tablets (touch, not a phone, screen up to 1400px): upright they take the phone's bottom card; on their side
+// the card keeps its corner and close-ups move the rover left, clear of it
+const TABLET = !PHONE && !!window.__TOUCH__ && Math.max(screen.width, screen.height) <= 1400;
+if (TABLET) document.documentElement.classList.add('is-tablet');
 const LOW = PHONE || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 main();
 
@@ -166,7 +170,7 @@ function main() {
   // ---------------------------------------------------------------- camera rig: every value on its own spring
   const SPRING = { glide: [30, 11], bounce: [58, 6.6] };   // [stiffness, damping]; glide is critically damped, bounce overshoots
   const v0 = SYS.overview.view;
-  const cam = { yaw: v0.yaw, pitch: v0.pitch, dist: v0.dist * (PHONE && innerWidth < innerHeight ? (innerHeight < 720 ? 1.0 : 0.96) : 1), t: new THREE.Vector3(...v0.t), cx: 0.53 };
+  const cam = { yaw: v0.yaw, pitch: v0.pitch, dist: v0.dist * ((PHONE || TABLET) && innerWidth < innerHeight ? (TABLET ? 1.0 : innerHeight < 720 ? 1.0 : 0.96) : 1), t: new THREE.Vector3(...v0.t), cx: 0.53 };
   const vel = { yaw: 0, pitch: 0, dist: 0, t: new THREE.Vector3(), cx: 0 };
   const goal = { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, t: cam.t.clone(), cx: cam.cx };
   let mode = 'glide', flying = false, current = 'overview', hold = null;
@@ -174,12 +178,13 @@ function main() {
 
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   // a phone held upright sees a narrow slice: the framings were made for wide screens, so step back
-  const narrow = () => PHONE && innerWidth < innerHeight;
-  const homeBack = () => (innerHeight < 720 ? 1.0 : 0.96);   // short phones: the card takes more of the screen
+  const narrow = () => (PHONE || TABLET) && innerWidth < innerHeight;
+  const homeBack = () => (TABLET ? 1.0 : innerHeight < 720 ? 1.0 : 0.96);
+  const sideTablet = () => TABLET && innerWidth >= innerHeight;   // card on the right: close-ups sit left of it   // short phones: the card takes more of the screen
   function viewOf(name) {
     const v = SYS[name].view;
-    const back = narrow() ? (name === 'overview' ? homeBack() : 1.3) : 1;
-    return { yaw: v.yaw, pitch: v.pitch, dist: v.dist * back, t: new THREE.Vector3(...v.t), cx: name === 'overview' ? 0.53 : 0.45 };
+    const back = narrow() ? (name === 'overview' ? homeBack() : 1.3) : sideTablet() && name !== 'overview' ? 1.2 : 1;
+    return { yaw: v.yaw, pitch: v.pitch, dist: v.dist * back, t: new THREE.Vector3(...v.t), cx: name === 'overview' ? 0.53 : sideTablet() ? 0.36 : 0.45 };
   }
   function flyTo(v, m) {
     goal.yaw = cam.yaw + wrap(v.yaw - cam.yaw); goal.pitch = v.pitch; goal.dist = v.dist; goal.t.copy(v.t); goal.cx = v.cx;
@@ -202,7 +207,7 @@ function main() {
   }
   function showSystem(name) { const s = SYS[name]; setCard(s.kick, s.title, s.text, s.spec); }
   // phones: the card is short by default; a tap opens the full text and the specs
-  card.addEventListener('click', () => { if (PHONE) card.classList.toggle('open'); });
+  card.addEventListener('click', () => { if (PHONE || narrow()) card.classList.toggle('open'); });
 
   function focus(name) {
     endHold(false);
@@ -304,7 +309,8 @@ function main() {
     if (!hit) { if (hold) endHold(true); return; }
     const f = partFocus(hit); if (!f) return;
     startHold(2600);
-    goal.t.copy(f.c); goal.dist = THREE.MathUtils.clamp(f.s * 3.4 + 0.1, 0.2, 1.05) * (narrow() ? 1.25 : 1); mode = 'glide';
+    goal.t.copy(f.c); goal.dist = THREE.MathUtils.clamp(f.s * 3.4 + 0.1, 0.2, 1.05) * (narrow() ? 1.25 : sideTablet() ? 1.2 : 1); mode = 'glide';
+    if (sideTablet()) goal.cx = 0.36;
     highlight(f.meshes);
     showLabel(f.info, x, y, 1800);
     const s = SYS[f.info.sys];
@@ -463,7 +469,7 @@ function main() {
   function spring(o, v, key, target, k, c, dt) {
     const a = -k * (o[key] - target) - c * v[key]; v[key] += a * dt; o[key] += v[key] * dt;
   }
-  const clock = new THREE.Clock(); let fpsAcc = 0, fpsN = 0, fpsT = 0, time = 0, viewY = PHONE ? 0.02 : -0.10;
+  const clock = new THREE.Clock(); let fpsAcc = 0, fpsN = 0, fpsT = 0, time = 0, viewY = PHONE || TABLET ? 0.02 : -0.10;
   // after the model is in, watch 2.5 s windows; below 40 fps, step down (at most three times)
   const tune = { t: 0, n: 0, steps: 0, from: 0 };
   function adapt(dt) {
@@ -511,7 +517,8 @@ function main() {
     if (innerWidth / innerHeight >= 1) camera.setViewOffset(innerWidth, innerHeight, -(cam.cx - 0.5) * innerWidth, 0, innerWidth, innerHeight);
     else {
       // on a phone the subject rises into the space the title leaves when a system is shown
-      const goalY = PHONE ? (document.body.classList.contains('focused') ? 0.15 : 0.02) : -0.10;
+      const focusedNow = document.body.classList.contains('focused');
+      const goalY = PHONE ? (focusedNow ? 0.15 : 0.02) : TABLET ? (focusedNow ? -0.04 : 0.02) : -0.10;   // tablets: the strip is slim, close-ups stay centred
       viewY += (goalY - viewY) * Math.min(1, dt * 5);
       camera.setViewOffset(innerWidth, innerHeight, 0, viewY * innerHeight, innerWidth, innerHeight);
     }
@@ -539,7 +546,7 @@ function main() {
     const deg = ((cam.yaw * 180 / Math.PI) % 360 + 360) % 360;
     $('hYaw').textContent = String(Math.round(deg)).padStart(3, '0');
     $('hPitch').textContent = String(Math.round(cam.pitch * 180 / Math.PI)).padStart(2, '0');
-    $('hZoom').textContent = Math.round(100 * SYS[current].view.dist * (narrow() ? (current === 'overview' ? homeBack() : 1.3) : 1) / cam.dist);
+    $('hZoom').textContent = Math.round(100 * SYS[current].view.dist * (narrow() ? (current === 'overview' ? homeBack() : 1.3) : sideTablet() && current !== 'overview' ? 1.2 : 1) / cam.dist);
     $('hLift').textContent = lift.t0 >= 0 ? 'MOVING' : (liftDown ? 'READING' : 'UP');
     // the lift button mirrors the real lift
     const lp = -lift.y / TRAVEL, moving = lift.t0 >= 0;
