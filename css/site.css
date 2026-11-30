@@ -489,27 +489,22 @@ html.no-webgl .hero::after { content: ''; position: absolute; left: 50%; top: 50
 .rc-txt { gap: 2px; }
 .rc-sprouts { width: 250px; height: 76px; }
 @media (max-aspect-ratio: 17/20) { .rover-cta { position: absolute; right: 0; top: calc(100svh - 296px); margin-top: 0; transform: scale(.92); transform-origin: right center; } }
-/* phones: the full card, across the band under the header (the first thing seen after the name);
-   below the title it would sit on the tagline or under the 3D wand */
+/* phones: the rover card stands where the winner badge is on a laptop, under the tagline
+   (a second copy in .hero-foot; the one beside the title and the badge are hidden) */
+.rc-foot { display: none; }
 @media (max-width: 600px) {
-  .rover-cta { position: absolute; left: 50%; right: auto; top: 0; transform: translateX(-50%); margin: 0;
-    width: calc(100vw - 36px); max-width: 420px; padding: 5px 14px 5px 5px; gap: 11px; border-radius: 15px; z-index: 5; }
-  .rover-cta .rc-sprouts { display: none; }
-  .rover-cta .rc-frame { border-radius: 17px; }
-  .rover-cta .rc-rover { width: 52px; height: 34px; border-radius: 9px; flex: none; }
-  .rover-cta .rc-txt { flex: 1; }
-  .rover-cta .rc-t { font-size: 15px; }
-  .rover-cta .rc-txt { gap: 1px; }
-  .rover-cta .rc-k { font-size: 8.5px; }
-  .rover-cta .rc-h { font-size: 12.5px; }
+  .hero-r .rover-cta, .hero-foot .badge { display: none; }
+  .hero-foot .rc-foot { display: flex; position: relative; left: auto; right: auto; top: auto; transform: none; margin: 0;
+    width: 100%; max-width: 440px; padding: 9px 16px 9px 9px; gap: 13px; border-radius: 16px; align-items: center; }
+  .rc-foot .rc-frame { border-radius: 17px; }
+  .rc-foot .rc-rover { width: 64px; height: 42px; border-radius: 10px; flex: none; }
+  .rc-foot .rc-txt { flex: 1; gap: 2px; }
+  .rc-foot .rc-t { font-size: 17px; }
+  .rc-foot .rc-k { font-size: 9px; }
+  .rc-foot .rc-h { font-size: 13px; }
+  .rc-foot .rc-sprouts { width: 150px; height: 46px; right: 8px; }
 }
-/* short phones: one line, no drawing */
-@media (max-width: 600px) and (max-height: 720px) {
-  .rover-cta { top: -4px; padding: 6px 14px; gap: 8px; border-radius: 999px; width: auto; }
-  .rover-cta .rc-frame { border-radius: 999px; }
-  .rover-cta .rc-rover, .rover-cta .rc-k, .rover-cta .rc-h { display: none; }
-  .rover-cta .rc-t::after { content: '  →'; color: var(--saffron); }
-}
+@media (max-width: 380px) { .rc-foot .rc-t { font-size: 15px; } .rc-foot .rc-rover { width: 54px; height: 36px; } .hero-foot .rc-foot { gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .rover-cta *, .rc-frame { animation: none !important; } .rc-sprouts .st { stroke-dashoffset: 0; } .rc-sprouts .lf, .rc-sprouts .bud, .rc-sprouts .pad, .rc-sprouts .via { transform: none; } }
 
 /* phones: the page is carried by script (main.js), so no rubber-band or
