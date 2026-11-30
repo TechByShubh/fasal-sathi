@@ -636,3 +636,9 @@ html.no-webgl .hero::after { content: ''; position: absolute; left: 50%; top: 50
 @media (max-aspect-ratio: 17/20) and (max-height: 700px) {
   .idcard { width: calc(176 * var(--u)); padding: 12px 14px; }
 }
+
+/* Sanketra: the parent brand's signature (files from the Sanketra brand kit) */
+.by-sk { display: inline-flex; align-items: center; gap: 8px; }
+.by-sk img { height: 18px; width: auto; display: block; }
+.sk-logo { display: block; height: 44px; width: auto; margin: 4px 0 26px; }
+@media (max-width: 600px) { .sk-logo { height: 34px; margin-bottom: 18px; } .by-sk img { height: 15px; } }
