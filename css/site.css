@@ -495,16 +495,16 @@ html.no-webgl .hero::after { content: ''; position: absolute; left: 50%; top: 50
 @media (max-width: 600px) {
   .hero-r .rover-cta, .hero-foot .badge { display: none; }
   .hero-foot .rc-foot { display: flex; position: relative; left: auto; right: auto; top: auto; transform: none; margin: 0;
-    width: 100%; max-width: 440px; padding: 9px 16px 9px 9px; gap: 13px; border-radius: 16px; align-items: center; }
+    width: auto; max-width: 340px; padding: 6px 14px 6px 6px; gap: 10px; border-radius: 16px; align-items: center; }
   .rc-foot .rc-frame { border-radius: 17px; }
-  .rc-foot .rc-rover { width: 64px; height: 42px; border-radius: 10px; flex: none; }
+  .rc-foot .rc-rover { width: 50px; height: 33px; border-radius: 8px; flex: none; }
   .rc-foot .rc-txt { flex: 1; gap: 2px; }
-  .rc-foot .rc-t { font-size: 17px; }
-  .rc-foot .rc-k { font-size: 9px; }
-  .rc-foot .rc-h { font-size: 13px; }
-  .rc-foot .rc-sprouts { width: 150px; height: 46px; right: 8px; }
+  .rc-foot .rc-t { font-size: 14px; }
+  .rc-foot .rc-k { font-size: 8px; }
+  .rc-foot .rc-h { font-size: 11.5px; }
+  .rc-foot .rc-sprouts { width: 110px; height: 34px; right: 6px; }
 }
-@media (max-width: 380px) { .rc-foot .rc-t { font-size: 15px; } .rc-foot .rc-rover { width: 54px; height: 36px; } .hero-foot .rc-foot { gap: 10px; } }
+@media (max-width: 380px) { .rc-foot .rc-t { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .rover-cta *, .rc-frame { animation: none !important; } .rc-sprouts .st { stroke-dashoffset: 0; } .rc-sprouts .lf, .rc-sprouts .bud, .rc-sprouts .pad, .rc-sprouts .via { transform: none; } }
 
 /* phones: the page is carried by script (main.js), so no rubber-band or
