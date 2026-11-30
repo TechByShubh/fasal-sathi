@@ -1,27 +1,27 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.10",
+ "version": "2.5.11",
  "packed": "2026-11-30",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "MJzYR6rC4AI6KbVRSP+tHQ=="
+  "salt": "03AOVPtVkc+qoSHmCsZz3A=="
  },
  "check": {
-  "iv": "UjoaAJxjuZrwmcZy",
-  "data": "8swufxljX6azNg160OwcDuB2J3vjN3Lbm/ukQTIw/HB71A=="
+  "iv": "jO9vdsyztN7cq0KI",
+  "data": "0KNcb3rTtDZyT97NY8eSPxK0lmwVgtSzZzliinEV5RzU3A=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Updates download more reliably and carry on properly after a break"
+   "The About page now carries the Sanketra signature"
   ],
   "hi": [
-   "अपडेट अब और भरोसे से डाउनलोड होते हैं, रुकने पर ठीक से आगे चलते हैं"
+   "ऐप के बारे में पेज पर अब संकेत्र की पहचान"
   ],
   "mr": [
-   "अपडेट आता अधिक खात्रीने डाउनलोड होतात, थांबल्यावर नीट पुढे चालतात"
+   "ॲपबद्दल पानावर आता संकेत्रची ओळख"
   ]
  },
  "files": [
@@ -29,49 +29,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.10-ARM64.apk",
+   "name": "FasalSathi-2.5.11-ARM64.apk",
    "url": "arm64.zip",
-   "size": 37198303,
-   "encSize": 37198447,
+   "size": 37212469,
+   "encSize": 37212613,
    "chunks": 9,
-   "iv": "ifISu1Dzzq9ggqcy",
-   "sha256": "17fd769ceb49afd22141b687620d01f601a3100233296566726d5913a85c7a44"
+   "iv": "g2akoEOpPg+DKsi0",
+   "sha256": "b4bb123481fee13c7147a85766e18083af15e01c4ee5aff36a0e20bf91f02f1f"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.10-ARMv7.apk",
+   "name": "FasalSathi-2.5.11-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 35968079,
-   "encSize": 35968223,
+   "size": 35982241,
+   "encSize": 35982385,
    "chunks": 9,
-   "iv": "uAKf7+Ex87aUf0El",
-   "sha256": "f22a63a5ecda3c2772d9c40c6be48939d66828b69a110ec4ccc8b5a6adcbd1f5"
+   "iv": "1IGW5hsEx1IwAeFp",
+   "sha256": "8f62d1c937e3200d22f13499a68f95a0186cfe36b5ed2242fdbd039539a0a7c1"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.10-x86_64.apk",
+   "name": "FasalSathi-2.5.11-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 38722013,
-   "encSize": 38722173,
+   "size": 38736179,
+   "encSize": 38736339,
    "chunks": 10,
-   "iv": "D2WZVQLSm3pcGCXG",
-   "sha256": "a241137bde3d7a8b6fa89fb98534ddf78b1006c3001e817d7a5ad390ed961fd0"
+   "iv": "yoS2P5rtje5j4HzI",
+   "sha256": "00dcaf56cee2710e66d6ffa3393c160fdef8c4ba33bdea8b080ed0d516e2810f"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.10-Universal.apk",
+   "name": "FasalSathi-2.5.11-Universal.apk",
    "url": "universal.zip",
-   "size": 83795361,
-   "encSize": 83795681,
+   "size": 83809523,
+   "encSize": 83809843,
    "chunks": 20,
-   "iv": "UQNkb4PCf5cIIiFQ",
-   "sha256": "8608c4263b905c9cc690cce77fff8a6a6c191667eace0436d78a096d6d9ddd21"
+   "iv": "YD/2vntwvhpoGpsG",
+   "sha256": "0a15c766bff5c6d1f8e41403e5b455898d976be6c7ca96f5a6797f9b55e1263d"
   }
  ]
 }
