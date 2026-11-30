@@ -572,7 +572,8 @@ export async function createWorld(canvas) {
     // teardown
     const ex = ease(clamp(P.ex || 0));
     // the lid lifts and tips toward the viewer (about its own middle) to show the solar panel and fan
-    cap.rotation.set(.42 * ex, ex * .5, 0);
+    // yaw first undoes the wand's own turn, so the lid faces the viewer squarely and the fan points forward
+    cap.rotation.set(.42 * ex, -wand.rotation.y * ex, 0, 'YXZ');
     capV.copy(CAP_C).applyEuler(cap.rotation);
     cap.position.set(CAP_C.x - capV.x, CAP_C.y - capV.y + ex * 3.0, CAP_C.z - capV.z);
     upper.position.y = ex * 1.65;
