@@ -12,7 +12,7 @@
   // phones and tablets: the glow comes from the poster once (copying video frames into a canvas can stall
   // Android's hardware decoder) and the border ring holds still
   const TOUCH = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
-  const CHAPTERS = [0, 16.3, 27.4, 40.2, 56.4, 67.1, 81];       // where the film changes subject: small gaps on the bar
+  const CHAPTERS = [0, 17.1, 28.2, 41.0, 57.2, 67.9, 81.8];   // speech times + 0.81 s (the voice starts 0.81 s into the film)       // where the film changes subject: small gaps on the bar
   const KEY = 'fs.demo.t';
   const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const I = {
