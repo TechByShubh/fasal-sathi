@@ -1,36 +1,30 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.6",
+ "version": "2.5.7",
  "packed": "2026-11-30",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "3zJzEexbemg+Tk6ll7B4ZQ=="
+  "salt": "ouhPI9Bj+Yb41Ogoey6PRw=="
  },
  "check": {
-  "iv": "pkeyeZe7bs4tOGW6",
-  "data": "dTWTWTRD673dfHswUc2GuhErSaB5oaud/wumlBLSJdpstw=="
+  "iv": "m7tJfuH6lU1aWzux",
+  "data": "kKvPp65iTksCI/eLTy8Jus3qfu9AXNVyOreDiumxWHtTFg=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Every language is ready: 41 languages for the app, 35 voices for the wand",
-   "Chinese, Russian, Japanese, Korean, Arabic, Spanish, French, German, Urdu, Punjabi, Odia and many more",
-   "142 crops, fruits, flowers and spices to pick from, named in your language; typing slips are understood",
-   "Settings shows Plant.id photo checks left, the AI model in use and today's AI use"
+   "About page: the real Instagram logo on the Instagram button",
+   "The feature cards on the About page now turn by themselves, slowly"
   ],
   "hi": [
-   "हर भाषा तैयार: ऐप के लिए 41 भाषाएँ, छड़ी के लिए 35 आवाज़ें",
-   "चीनी, रूसी, जापानी, कोरियाई, अरबी, स्पेनिश, फ़्रेंच, जर्मन, उर्दू, पंजाबी, ओड़िया और कई और",
-   "142 फ़सलें, फल, फूल और मसाले चुनने को, आपकी भाषा में; टाइप की गलती भी समझ आती है",
-   "सेटिंग में Plant.id की बची फ़ोटो जाँच, चल रहा AI मॉडल और आज का AI इस्तेमाल"
+   "ऐप के बारे में: Instagram बटन पर असली Instagram लोगो",
+   "ऐप के बारे में पेज के कार्ड अब अपने-आप धीरे-धीरे घूमते हैं"
   ],
   "mr": [
-   "प्रत्येक भाषा तयार: ॲपसाठी 41 भाषा, कांडीसाठी 35 आवाज",
-   "चिनी, रशियन, जपानी, कोरियन, अरबी, स्पॅनिश, फ्रेंच, जर्मन, उर्दू, पंजाबी, ओडिया आणि बरेच काही",
-   "142 पिके, फळे, फुले आणि मसाले निवडण्यासाठी, तुमच्या भाषेत; टायपिंगमधील चूकही समजते",
-   "सेटिंगमध्ये Plant.id च्या उरलेल्या फोटो तपासण्या, वापरातील AI मॉडेल आणि आजचा AI वापर"
+   "ॲपबद्दल: Instagram बटणावर खरा Instagram लोगो",
+   "ॲपबद्दल पानावरील कार्डे आता आपोआप हळूहळू फिरतात"
   ]
  },
  "files": [
@@ -38,49 +32,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.6-ARM64.apk",
+   "name": "FasalSathi-2.5.7-ARM64.apk",
    "url": "arm64.bin",
    "size": 36739487,
    "encSize": 36739631,
    "chunks": 9,
-   "iv": "ZgSSxXIR3X8jElwn",
-   "sha256": "33d2fab8c5aab2972e56e36a94523898737aa1074d64317eff83f1f77f2dddc3"
+   "iv": "rESbheZijO6C0hk3",
+   "sha256": "ff85661b1b22fbd0bd6ea0cd7034c58a8daf2756da42cfb3273f1ab9651243c6"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.6-ARMv7.apk",
+   "name": "FasalSathi-2.5.7-ARMv7.apk",
    "url": "armv7.bin",
    "size": 35394575,
    "encSize": 35394719,
    "chunks": 9,
-   "iv": "E7cuGZJ2h09+btZG",
-   "sha256": "110e525a10ea547944def2c7419107faaeb71478d73a62748dc2098a72f0a79a"
+   "iv": "Z771clmu13qbaOiK",
+   "sha256": "142a30a9dc48b8d84d58f15bc6c2a8480796a13c63edae355b317e00cdfb0476"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.6-x86_64.apk",
+   "name": "FasalSathi-2.5.7-x86_64.apk",
    "url": "x86_64.bin",
    "size": 38263197,
    "encSize": 38263357,
    "chunks": 10,
-   "iv": "GmdX4xAj4kvX7tBj",
-   "sha256": "72a35afee0be39efe8973053f8b7aff8e163e5fd240f1cdf1c2cfc2f9b705a71"
+   "iv": "lYQ3BtQKdtQj9NK+",
+   "sha256": "1b498f862e4040ef244f52b21f165c86ddf065b3fa1eb370c9ce2b9246d7ee51"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.6-Universal.apk",
+   "name": "FasalSathi-2.5.7-Universal.apk",
    "url": "universal.bin",
    "size": 82304357,
    "encSize": 82304677,
    "chunks": 20,
-   "iv": "oQzlORPUFWhNlqcB",
-   "sha256": "19b50601680cb89eb62e01534cc79ea61c38da65c1a16ae0e64dd9dee17eac9a"
+   "iv": "x9Uvjb+Em9w/hFE4",
+   "sha256": "b55ee43222103802c5800427f611dd14a2a7a7a0c7d1b7727e21dfa35a3de253"
   }
  ]
 }

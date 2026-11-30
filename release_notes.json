@@ -129,5 +129,19 @@
    "142 पिके, फळे, फुले आणि मसाले निवडण्यासाठी, तुमच्या भाषेत; टायपिंगमधील चूकही समजते",
    "सेटिंगमध्ये Plant.id च्या उरलेल्या फोटो तपासण्या, वापरातील AI मॉडेल आणि आजचा AI वापर"
   ]
+ },
+ "2.5.7": {
+  "en": [
+   "About page: the real Instagram logo on the Instagram button",
+   "The feature cards on the About page now turn by themselves, slowly"
+  ],
+  "hi": [
+   "ऐप के बारे में: Instagram बटन पर असली Instagram लोगो",
+   "ऐप के बारे में पेज के कार्ड अब अपने-आप धीरे-धीरे घूमते हैं"
+  ],
+  "mr": [
+   "ॲपबद्दल: Instagram बटणावर खरा Instagram लोगो",
+   "ॲपबद्दल पानावरील कार्डे आता आपोआप हळूहळू फिरतात"
+  ]
  }
 }
