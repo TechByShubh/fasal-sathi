@@ -23,8 +23,17 @@
     full: '<svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
     x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
   };
-  const source = () => (Math.min(screen.width, screen.height) < 900 || (navigator.connection && navigator.connection.saveData)
-    ? 'video/demo-720.mp4' : 'video/demo-1080.mp4');
+  // The film is served in 4-second pieces (HLS, video/hls/): a 720p and a 1080p set and an index.
+  // GitHub Pages stalled for 40 s on the single 33 MB file after each site update; small pieces don't.
+  // hls.js (vendor/hls, Apache-2.0) plays them in Chrome, Edge, Firefox and Android; Safari and iPhones
+  // play the index natively; anything else gets the one 720p file.
+  const MASTER = 'video/hls/master.m3u8', FALLBACK = 'video/demo-720.mp4';
+  let hlsLib = null, hls = null, attached = false;
+  const loadHls = () => hlsLib || (hlsLib = new Promise((res) => {
+    if (window.Hls) { res(window.Hls); return; }
+    const s = document.createElement('script'); s.src = 'vendor/hls/hls.light.min.js';
+    s.onload = () => res(window.Hls || null); s.onerror = () => res(null); document.head.append(s);
+  }));
 
   let d, v, card, glow, gctx, bar, fill, buf, knob, tip, dur = 94.7, opener = null, raf = 0, built = false, closing = false, dragging = false, idleT = 0, lastGlow = 0;
 
@@ -185,19 +194,31 @@
     a.onfinish = () => { done(); if (back) a.cancel(); };
   }
 
+  async function attach() {
+    if (attached) return; attached = true; v.preload = 'auto';
+    const H = await loadHls();
+    if (H && H.isSupported()) {
+      hls = new H({ capLevelToPlayerSize: true, maxBufferLength: 24 });   // picks 720p or 1080p by screen and speed
+      hls.on(H.Events.ERROR, (e, data) => { if (data.fatal) { hls.destroy(); hls = null; v.src = FALLBACK; play(); } });
+      hls.loadSource(MASTER); hls.attachMedia(v);
+    } else if (v.canPlayType('application/vnd.apple.mpegurl')) v.src = MASTER;
+    else v.src = FALLBACK;
+  }
+
   function open(btn) {
     build(); opener = btn; closing = false;
-    if (!v.src) { v.src = source(); v.preload = 'auto'; }
     d.classList.remove('out', 'ended', 'idle', 'live'); d.classList.add('in');
     d.showModal(); document.documentElement.classList.add('wt-open');
     const cr = card.getBoundingClientRect(); glow.style.width = (cr.width + 160) + 'px'; glow.style.aspectRatio = `${cr.width + 160} / ${cr.height + 140}`;
-    const resumeAt = +(localStorage.getItem(KEY) || 0);
-    if (resumeAt > 3 && resumeAt < dur - 4) {
+    const resumeAt = +(localStorage.getItem(KEY) || 0), resume = resumeAt > 3 && resumeAt < dur - 4;
+    const atStart = () => {
+      if (!resume) return;
       seek(resumeAt);
       const t = d.querySelector('.wv-toast'); t.querySelector('span').textContent = 'Resumed at ' + fmt(resumeAt);
       t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 4500);
-    }
-    play();                                     // inside the click, so it may start with sound
+    };
+    // the click still counts as the viewer's go-ahead for sound when play() runs a moment later
+    attach().then(() => { if (v.readyState >= 1) atStart(); else v.addEventListener('loadedmetadata', atStart, { once: true }); play(); });
     raf = requestAnimationFrame(loop);
     pop(false, () => d.classList.add('live'));
     setTimeout(() => d.classList.add('live'), 200);
@@ -217,6 +238,6 @@
 
   links.forEach((a) => {
     a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); open(a); });
-    a.addEventListener('pointerenter', build, { once: true });   // build ahead on hover so the click is instant
+    a.addEventListener('pointerenter', () => { build(); loadHls(); }, { once: true });   // ready ahead on hover so the click is instant
   });
 })();
