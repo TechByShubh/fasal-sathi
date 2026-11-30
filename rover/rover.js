@@ -107,7 +107,7 @@ function main() {
       text: 'The rover drives a grid over the field, stops at each point, lowers the Fasal Sathi wand to read the soil, and spreads lime or gypsum only where the reading says the soil needs it.',
       spec: [], view: { t: [0.0, 0.27, 0], yaw: 0.62, pitch: 0.28, dist: 2.45 } },
     wand: { kick: 'Wand · Arduino Uno Q', title: 'The Fasal Sathi wand rides in front.',
-      text: 'The same wand that won Season 1. It reads the soil, photographs the crop, and speaks the advice in Hindi. Unstrap it and it still works by hand.',
+      text: 'The same handheld Fasal Sathi wand. It reads the soil, photographs the crop, and speaks the advice in Hindi. Unstrap it and it still works by hand.',
       spec: [['Reads', 'moisture · temp · pH · EC'], ['Sees', 'webcam + crop ID'], ['Speaks', 'Hindi, out loud'], ['Body', 'Ø150 head · 527 mm']],
       view: { t: [0.13, 0.47, 0], yaw: 0.30, pitch: 0.10, dist: 1.62 } },
     lift: { kick: 'Lift · twin NEMA17', title: 'Two columns lower the wand to the ground.',

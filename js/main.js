@@ -203,7 +203,7 @@ function dom(y, ch, t) {
   phones[0].style.transform = `translate(-135%, ${-46 + aq * 18}%) rotateY(${18 - aq * 20}deg) rotateZ(-5deg)`;
   phones[1].style.transform = `translate(-50%, ${-54 - aq * 10}%)`;
   phones[2].style.transform = `translate(35%, ${-46 + aq * 26}%) rotateY(${-18 + aq * 20}deg) rotateZ(5deg)`;
-  const wq = ch.win.q; winImgs.forEach((im, i) => { im.style.transform = `scale(1.12) translateY(${(wq - .5) * (i + 1) * -6}%)`; });
+  if (ch.win) { const wq = ch.win.q; winImgs.forEach((im, i) => { im.style.transform = `scale(1.12) translateY(${(wq - .5) * (i + 1) * -6}%)`; }); }
 
   // HUD: the whole page is about a minute long, like a scan
   let curSec = secs[0], idx = 0;
