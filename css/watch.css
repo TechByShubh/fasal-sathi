@@ -1,0 +1,126 @@
+/* Watch it work: the demo plays on the site, in a film frame that grows out of the Watch button.
+   Deep black, hard edges, saffron for the one live thing (progress, corners); the REC dot only
+   blinks while the film runs. js/watch.js builds the dialog. */
+html.wt-open { overflow: hidden; }
+.wt { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: transparent; color: #f1eee7; display: none; place-items: center; overflow: hidden; }
+.wt[open] { display: grid; }
+.wt, .wt * { cursor: auto; }                       /* the site hides the pointer for its own cursor; not in here */
+.wt button, .wt a, .wt .wt-track { cursor: pointer; }
+.wt::backdrop { background: rgba(4, 5, 6, .94); }
+.wt.in::backdrop { animation: wtFade .45s ease both; }
+.wt.out::backdrop { animation: wtFade .35s ease reverse both; }
+@keyframes wtFade { from { opacity: 0; } }
+
+/* the black box that flies from the button to the frame (and back) */
+.wt-ghost { position: fixed; z-index: 1; background: #000; pointer-events: none; }
+
+.wt-stage { --w: min(1180px, 92vw, calc((100dvh - 190px) * 16 / 9)); position: relative; z-index: 2; width: var(--w); background: #000; opacity: 0; }
+.wt.live .wt-stage { opacity: 1; transition: opacity .18s ease; }
+
+/* viewfinder corners, outside the frame, snapping in */
+.wt-c { position: absolute; width: 26px; height: 26px; border: 0 solid #ff9a2e; pointer-events: none; transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity .3s; opacity: 0; }
+.wt-c.tl { left: -14px; top: -14px; border-width: 2px 0 0 2px; transform: translate(-18px, -18px); }
+.wt-c.tr { right: -14px; top: -14px; border-width: 2px 2px 0 0; transform: translate(18px, -18px); }
+.wt-c.bl { left: -14px; bottom: -14px; border-width: 0 0 2px 2px; transform: translate(-18px, 18px); }
+.wt-c.br { right: -14px; bottom: -14px; border-width: 0 2px 2px 0; transform: translate(18px, 18px); }
+.wt.live .wt-c { opacity: 1; transform: none; }
+.wt.live .wt-c.tr { transition-delay: .05s; } .wt.live .wt-c.bl { transition-delay: .1s; } .wt.live .wt-c.br { transition-delay: .15s; }
+
+/* top strip: REC, title, timecode, close */
+.wt-top { display: flex; align-items: center; gap: 18px; height: 46px; padding: 0 6px 0 16px; font: 500 11px/1 'JB', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #a9a59d; }
+.wt-rec { display: flex; align-items: center; gap: 8px; color: #f1eee7; }
+.wt-rec i { width: 8px; height: 8px; border-radius: 50%; background: #5a1a14; }
+.wt.playing .wt-rec i { background: #ff4b3a; animation: wtBlink 1.2s steps(2) infinite; }
+@keyframes wtBlink { 50% { opacity: .15; } }
+.wt-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wt-tc { color: #f1eee7; font-variant-numeric: tabular-nums; }
+.wt-x { height: 34px; padding: 0 12px; border: 0; background: none; color: #f1eee7; font: inherit; letter-spacing: inherit; display: flex; align-items: center; gap: 8px; }
+.wt-x:hover { background: #f1eee7; color: #000; }
+
+/* the screen */
+.wt-screen { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.wt-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+.wt-cap { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); width: max-content; max-width: 82%; text-align: center; pointer-events: none; }
+.wt-cap span { display: inline; background: rgba(0, 0, 0, .8); padding: 4px 10px; font: 600 clamp(14px, 1.55vw, 21px)/1.65 'Manrope', sans-serif;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.wt-cap:empty { display: none; }
+
+/* the slate: a title card wiped away to start the film */
+.wt-slate { position: absolute; inset: 0; z-index: 3; background: #0b0c0e; display: grid; align-content: center; justify-items: start; gap: 18px; padding: 0 8%;
+  clip-path: inset(0 0 0 0); }
+.wt-slate b { font: 800 clamp(34px, 7.2vw, 96px)/.9 'Syne', sans-serif; letter-spacing: -.02em; }
+.wt-slate b em { font-style: normal; -webkit-text-stroke: 1.5px #f1eee7; color: transparent; }
+.wt-slate small { font: 500 clamp(10px, 1vw, 12px)/1 'JB', monospace; letter-spacing: .14em; text-transform: uppercase; color: #a9a59d; display: flex; gap: 18px; }
+.wt-slate small i { font-style: normal; color: #ff9a2e; }
+.wt-slate .bar { width: min(420px, 60%); height: 3px; background: #26282c; position: relative; overflow: hidden; }
+.wt-slate .bar::after { content: ''; position: absolute; inset: 0; background: #ff9a2e; transform: scaleX(0); transform-origin: left; }
+.wt.live .wt-slate .bar::after { transform: scaleX(1); transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+.wt-slate.gone { clip-path: inset(0 0 0 100%); transition: clip-path .55s cubic-bezier(.77, 0, .18, 1); }
+
+/* big play, when paused */
+.wt-big { position: absolute; z-index: 2; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border: 0; background: #ff9a2e; color: #000;
+  display: grid; place-items: center; transition: transform .2s cubic-bezier(.16, 1, .3, 1), opacity .2s; }
+.wt-big:hover { transform: scale(1.06); } .wt-big:active { transform: scale(.94); }
+.wt-big svg { width: 28px; height: 28px; margin-left: 4px; }
+.wt.playing .wt-big, .wt.ended .wt-big { opacity: 0; pointer-events: none; transform: scale(.8); }
+
+/* resume note */
+.wt-resume { position: absolute; z-index: 2; left: 16px; top: 16px; display: flex; gap: 2px; font: 600 13px 'Manrope', sans-serif; opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .3s; pointer-events: none; }
+.wt-resume.on { opacity: 1; transform: none; pointer-events: auto; }
+.wt-resume span, .wt-resume button { background: rgba(0, 0, 0, .8); color: #f1eee7; padding: 9px 12px; border: 0; font: inherit; }
+.wt-resume button { color: #ff9a2e; } .wt-resume button:hover { background: #ff9a2e; color: #000; }
+
+/* end card */
+.wt-end { position: absolute; z-index: 2; inset: 0; background: rgba(5, 6, 8, .86); display: grid; align-content: center; justify-items: center; gap: 26px; padding: 6%; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity .4s; }
+.wt.ended .wt-end { opacity: 1; pointer-events: auto; }
+.wt-end b { font: 800 clamp(26px, 4.4vw, 60px)/1 'Syne', sans-serif; letter-spacing: -.02em; max-width: 14ch; }
+.wt-end b em { font-style: normal; color: #ff9a2e; }
+.wt-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.wt-acts a, .wt-acts button { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px; border: 1px solid #f1eee7; border-radius: 999px; background: none; color: #f1eee7;
+  font: 600 14px 'Manrope', sans-serif; text-decoration: none; transition: background .2s, color .2s; }
+.wt-acts a:hover, .wt-acts button:hover { background: #f1eee7; color: #000; }
+.wt-acts .wt-app { background: #b9f26a; border-color: #b9f26a; color: #000; }
+
+/* controls: play, the chapter track, time, captions, sound, full screen */
+.wt-bar { display: grid; grid-template-columns: auto 1fr auto auto auto auto; align-items: center; gap: 4px 14px; padding: 12px 12px 14px; }
+.wt-ic { width: 40px; height: 40px; border: 0; background: none; color: #f1eee7; display: grid; place-items: center; }
+.wt-ic:hover { background: #1b1c1f; }
+.wt-ic svg { width: 18px; height: 18px; fill: currentColor; }
+.wt-ic.cc { width: auto; padding: 0 10px; font: 700 11px 'JB', monospace; letter-spacing: .08em; color: #6f6c66; }
+.wt-ic.cc[aria-pressed="true"] { color: #f1eee7; box-shadow: inset 0 -2px 0 #ff9a2e; }
+.wt-time { font: 500 11px 'JB', monospace; letter-spacing: .08em; color: #a9a59d; font-variant-numeric: tabular-nums; }
+.wt-track { position: relative; height: 36px; display: flex; align-items: center; gap: 3px; touch-action: none; }
+.wt-seg { position: relative; height: 8px; background: #2a2c30; transform: scaleY(.5); transition: transform .15s; }
+.wt-seg i { position: absolute; inset: 0; background: #ff9a2e; transform: scaleX(0); transform-origin: left; }
+.wt-track:hover .wt-seg, .wt-track.drag .wt-seg { transform: none; }
+.wt-seg.now { background: #3a3d42; }
+.wt-chapnow { grid-column: 2 / 3; margin-top: -8px; font: 500 10.5px 'JB', monospace; letter-spacing: .12em; text-transform: uppercase; color: #6f6c66; height: 12px; }
+.wt-chapnow b { color: #f1eee7; font-weight: 500; }
+.wt-tip { position: absolute; bottom: 30px; transform: translateX(-50%); background: #f1eee7; color: #000; padding: 5px 8px; font: 600 11px 'JB', monospace; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; }
+.wt-track:hover .wt-tip, .wt-track.drag .wt-tip { opacity: 1; }
+
+/* the chapters as a list (phones) */
+.wt-list { display: none; }
+
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .wt-stage { --w: 100vw; }
+  .wt-c { display: none; }
+  .wt-top { padding: 0 4px 0 14px; gap: 12px; }
+  .wt-title { display: none; }
+  .wt-tc { margin-left: auto; }
+  .wt-bar { grid-template-columns: auto 1fr auto auto auto; padding: 10px 8px 6px; gap: 2px 8px; }
+  .wt-time { display: none; }
+  .wt-chapnow { grid-column: 1 / -1; margin: 0 4px; }
+  .wt-list { display: flex; gap: 6px; overflow-x: auto; padding: 12px 12px 18px; scrollbar-width: none; }
+  .wt-list::-webkit-scrollbar { display: none; }
+  .wt-list button { flex: none; display: grid; gap: 3px; text-align: left; padding: 9px 12px; border: 0; background: #131416; color: #a9a59d; font: 600 13px 'Manrope', sans-serif; }
+  .wt-list button small { font: 500 10px 'JB', monospace; letter-spacing: .08em; color: #6f6c66; }
+  .wt-list button.on { background: #f1eee7; color: #000; } .wt-list button.on small { color: #444; }
+  .wt-big { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
+}
+@media (max-width: 760px) and (orientation: landscape) { .wt-stage { --w: min(100vw, calc((100dvh - 110px) * 16 / 9)); } .wt-list, .wt-chapnow { display: none; } }
+.wt-stage:fullscreen { --w: 100vw; display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
+.wt-stage:fullscreen .wt-screen { aspect-ratio: auto; }
+@media (prefers-reduced-motion: reduce) { .wt *, .wt::backdrop { animation: none !important; transition: none !important; } }
