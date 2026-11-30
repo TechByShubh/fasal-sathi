@@ -329,7 +329,7 @@ export async function createWorld(canvas) {
   // top cap: solar panel and fan
   const capDisc = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, .07, 72), white); capDisc.position.y = 3.285; cap.add(capDisc);
   const solarTex = canvasTex(256, 256, (g) => { g.fillStyle = '#0c1a3a'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#5c7fbf'; g.lineWidth = 2; for (let i = 0; i <= 256; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke(); } g.fillStyle = '#c7d3ea'; g.fillRect(124, 0, 8, 256); });
-  const solar = new THREE.Mesh(new THREE.CylinderGeometry(.56, .56, .03, 64), [new THREE.MeshStandardMaterial({ color: 0x222833, metalness: .6, roughness: .3 }), new THREE.MeshPhysicalMaterial({ map: solarTex, roughness: .08, metalness: .3, clearcoat: 1 }), new THREE.MeshStandardMaterial({ color: 0x222833 })]);
+  const solar = new THREE.Mesh(new THREE.CylinderGeometry(.56, .56, .03, 64), [new THREE.MeshStandardMaterial({ color: 0x222833, metalness: .6, roughness: .3 }), new THREE.MeshPhysicalMaterial({ map: solarTex, roughness: .42, metalness: 0, clearcoat: .35, clearcoatRoughness: .3, envMapIntensity: .35 })   /* satin, so the cells read blue at any tilt (the mirror finish showed the cream sky) */, new THREE.MeshStandardMaterial({ color: 0x222833 })]);
   solar.position.set(0, 3.33, -.15); cap.add(solar);
   const fan = new THREE.Mesh(new RoundedBoxGeometry(.42, .1, .42, 2, .03), black); fan.position.set(0, 3.36, .62); cap.add(fan);
   const hub = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .02, 24), new THREE.MeshStandardMaterial({ color: 0x2a2c31 })); hub.position.set(0, 3.42, .62); cap.add(hub);
@@ -485,21 +485,44 @@ export async function createWorld(canvas) {
     fragmentShader: 'uniform vec3 uC; uniform float uA; varying float vA; void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(uC, smoothstep(.5, .0, d) * uA * vA); }' });
   scene.add(new THREE.Points(pg, dustMat));
 
+  // ── the probe cable: a thin wavy wire from the probe's collar up into the cobalt foot, seen only
+  // while the wand is apart (rebuilt as the gap opens; the collar top and the foot bottom are both y -2.30)
+  const wireMat = new THREE.MeshPhysicalMaterial({ color: 0x121316, roughness: .35, metalness: .05, clearcoat: .7, clearcoatRoughness: .2 });
+  const wire = new THREE.Mesh(new THREE.BufferGeometry(), wireMat); rig.add(wire); wire.visible = false;
+  let wireEx = -1;
+  const wv = new THREE.Vector3();
+  function placeWire(ex) {
+    wire.visible = ex > .04;
+    if (!wire.visible || Math.abs(ex - wireEx) < .002) return;
+    wireEx = ex;
+    const a = new THREE.Vector3(.3, -2.28, .36).applyAxisAngle(new THREE.Vector3(0, 1, 0), probe.rotation.y); a.y += probe.position.y;   // into the collar
+    const b = new THREE.Vector3(.3, -2.26 + lower.position.y, .36);                                                                      // into the foot
+    const pts = [];
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24, env = Math.sin(Math.PI * t);
+      wv.lerpVectors(a, b, t);
+      pts.push(new THREE.Vector3(wv.x + Math.sin(t * Math.PI * 3.2) * .085 * env, wv.y, wv.z + Math.cos(t * Math.PI * 3.2) * .05 * env));
+    }
+    wire.geometry.dispose();
+    wire.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 72, .021, 8, false);
+  }
+
   // ── labels for the teardown: anchors inside each part
   const ANCH = [
     ['cap', cap, [-.9, 3.3, 0], 'Solar panel + fan', 'Top cap · keeps it cool'],
     ['cam', upper, [-.36, 2.5, .98], 'HD camera + mic', 'Sees the crop · hears the name'],
-    ['tft', upper, [.47, 1.55, 1.0], 'Colour display', '2.4 in · 320 × 240'],
+    ['tft', upper, [.47, 1.55, 1.0], 'Display', '2.4 in · 320 × 240'],
     ['btn', upper, [-.27, .97, 1.0], 'Three buttons', 'Scan · Next · Prev'],
-    ['board', board, [.69, .1, 0], 'Arduino UNO Q', 'Linux + microcontroller'],
-    ['led', lower, [.1, -.41, .63], 'Status light', 'WS2812 · 17 states'],
+    ['board', board, [.69, .1, 0], 'Processing unit', 'Linux + microcontroller'],
+    ['led', lower, [.1, -.41, .63], 'RGB light', 'WS2812 · 17 states'],
     ['oled', lower, [-.19, -.8, .63], 'OLED screen', '128 × 64 · weather'],
     ['spk', lower, [.3, -1.43, .68], 'Speaker', 'Speaks the advice in Hindi'],
     ['probe', probe, [-.27, -3.3, .12], 'Soil probe', '4 steel prongs · RS-485'],
   ];
   const v3 = new THREE.Vector3();
+  const CAP_C = new THREE.Vector3(0, 3.15, 0), capV = new THREE.Vector3();   // the lid's middle
   const LEFT = new Set(['cap', 'cam', 'btn', 'oled', 'probe']);
-  const MOB = new Set(['cap', 'tft', 'board', 'spk', 'probe']);
+  const MOB = new Set(['cap', 'cam', 'tft', 'btn', 'board', 'led', 'oled', 'spk', 'probe']);   // every part, on phones too
 
   // ── state
   let W = 1, H = 1, mobile = false, fitK = 1, spinA = 0, last = performance.now(), time = 0;
@@ -548,7 +571,10 @@ export async function createWorld(canvas) {
     wand.scale.setScalar(s);
     // teardown
     const ex = ease(clamp(P.ex || 0));
-    cap.position.y = ex * 3.0; cap.rotation.y = ex * .5;
+    // the lid lifts and tips toward the viewer (about its own middle) to show the solar panel and fan
+    cap.rotation.set(.42 * ex, ex * .5, 0);
+    capV.copy(CAP_C).applyEuler(cap.rotation);
+    cap.position.set(CAP_C.x - capV.x, CAP_C.y - capV.y + ex * 3.0, CAP_C.z - capV.z);
     upper.position.y = ex * 1.65;
     lower.position.y = -ex * .95;
     probe.position.y = -ex * 2.45; probe.rotation.y = -ex * .4;
@@ -556,6 +582,7 @@ export async function createWorld(canvas) {
     board.position.set(0, mix(1.95, 1.1, ex), ex * .35);
     board.rotation.set(-.12 * ex, -wand.rotation.y + .22 * ex, 0);
     board.scale.setScalar(.6 + .55 * ex);
+    placeWire(ex);
 
     // TFT follows the story
     const soilP = ch.soil?.p || 0;
