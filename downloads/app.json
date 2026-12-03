@@ -1,27 +1,36 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.14",
+ "version": "2.5.15",
  "packed": "2026-12-03",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "sIgiCQpgnuTVLeCqklq7qg=="
+  "salt": "QUXdTx0dDbikipVEqi1bWA=="
  },
  "check": {
-  "iv": "r9LYO8Ad00uPN1NO",
-  "data": "XW9wQScMZZwuA1LOBZaCRXDLlpvbsO8+D4qLfXGvjMVyCQ=="
+  "iv": "Q/dcgbJ7D284df56",
+  "data": "9ai8WPFYQjw0kvq+SCXUHw8Ini10BibQ9m3mhia0epJhdg=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Manipuri is now all in Meetei Mayek, crop names included"
+   "Live wand: the whole wand drawn on your phone, in step with the real one",
+   "Press SCAN, NEXT and PREV on the phone and the wand does it",
+   "Its light, small screen and speaker move with the wand",
+   "The app waits while the wand is busy, so a test is never cut short"
   ],
   "hi": [
-   "मणिपुरी अब पूरी तरह मीतै मयेक लिपि में, फ़सलों के नाम भी"
+   "लाइव छड़ी: पूरी छड़ी आपके फ़ोन पर, असली छड़ी के साथ-साथ",
+   "फ़ोन पर SCAN, NEXT और PREV दबाएँ, वैंड वही करेगा",
+   "उसकी बत्ती, छोटी स्क्रीन और स्पीकर वैंड के साथ चलते हैं",
+   "वैंड व्यस्त हो तो ऐप रुकता है, कोई जाँच बीच में नहीं कटती"
   ],
   "mr": [
-   "मणिपुरी आता पूर्णपणे मीतै मयेक लिपीत, पिकांच्या नावांसह"
+   "लाइव्ह छडी: संपूर्ण वँड तुमच्या फोनवर, खऱ्या वँडसोबत",
+   "फोनवर SCAN, NEXT आणि PREV दाबा, वँड तेच करेल",
+   "त्याचा दिवा, छोटी स्क्रीन आणि स्पीकर वँडसोबत चालतात",
+   "वँड व्यस्त असताना ॲप थांबते, कोणतीही तपासणी मध्येच तुटत नाही"
   ]
  },
  "files": [
@@ -29,49 +38,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.14-ARM64.apk",
+   "name": "FasalSathi-2.5.15-ARM64.apk",
    "url": "arm64.zip",
-   "size": 37278141,
-   "encSize": 37278285,
-   "chunks": 9,
-   "iv": "tp/tNwlUnVKQT6EI",
-   "sha256": "abb935f2da6a228c4a7e9b7e098d73e6ad42ce21a5f6bcbde986996b228e4c2e"
+   "size": 38120137,
+   "encSize": 38120297,
+   "chunks": 10,
+   "iv": "oNOf30/u4gxUZIDM",
+   "sha256": "a74659214764e805b610fb31f7f7ae2fcdd890e0344b56ff3b7a2da120a31fbb"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.14-ARMv7.apk",
+   "name": "FasalSathi-2.5.15-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 36015149,
-   "encSize": 36015293,
+   "size": 36922677,
+   "encSize": 36922821,
    "chunks": 9,
-   "iv": "tgDifwYVoQ7b9ovh",
-   "sha256": "e7574a9434ff314a0d276f9d6a425b32ab75cb35a44b51ab5599d22374adb513"
+   "iv": "FfcJiXT6965EEAfq",
+   "sha256": "6b9572984de844a839e2c677f09d7b38866d7846c6b32f940141e4fd06c51d2a"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.14-x86_64.apk",
+   "name": "FasalSathi-2.5.15-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 38736315,
-   "encSize": 38736475,
+   "size": 39709383,
+   "encSize": 39709543,
    "chunks": 10,
-   "iv": "ylz/X+7JGck653kr",
-   "sha256": "bd5e9636071ca8322e3d52b5c9879a2f9c8ed86e31b28d79c473bb9b52e941c6"
+   "iv": "fchG+O2hSaRkMUlw",
+   "sha256": "caf5eda941508b67f61c969b6010db8e443f86a9f64cf3c41360d10221d0b3fc"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.14-Universal.apk",
+   "name": "FasalSathi-2.5.15-Universal.apk",
    "url": "universal.zip",
-   "size": 83907967,
-   "encSize": 83908303,
+   "size": 85339787,
+   "encSize": 85340123,
    "chunks": 21,
-   "iv": "LkkBHQSbqgXvWui1",
-   "sha256": "f64bb687fa8fe9c6d3080361caf0daeed18e02b8e328bf517fa439cf77291d94"
+   "iv": "VLpuXU/RsgF+i4ex",
+   "sha256": "ca72982357d3002aa8a6eee6bfb50678be6fd2eedb93cf0f69de9a33c9b1c917"
   }
  ]
 }
