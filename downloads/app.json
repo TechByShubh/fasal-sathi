@@ -1,36 +1,30 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.12",
+ "version": "2.5.13",
  "packed": "2026-12-03",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "SPlLvMicpAkfpDPpu4rWpA=="
+  "salt": "rohtKqvT1cDB+e7i8JXd2w=="
  },
  "check": {
-  "iv": "k5HfZrh6bOmZTQ11",
-  "data": "GG4u4xU9wbxPaqV+nVTxocgTNZLKe2Hpfn8LVEmty1i1kA=="
+  "iv": "Q9pEMNv5HOn4mC/R",
+  "data": "P4ziH3epgYNdxGdJ0nH2vGnywDh3qCTbT6+7dLnXPqKL/w=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Finds the wand again by itself when it changes Wi-Fi",
-   "Look for Wi-Fi now, from the wand's Wi-Fi page",
-   "The wand keeps the language you chose on it",
-   "Less battery: the phone stops calling out once connected"
+   "Translations checked by hand: broken words fixed in Urdu, Punjabi, Dogri, Sindhi, Sinhala, Santali and more",
+   "Sinhala crop names rewritten in Sinhala"
   ],
   "hi": [
-   "वैंड का वाई-फ़ाई बदलने पर ऐप उसे अपने आप फिर ढूँढ लेता है",
-   "वैंड के वाई-फ़ाई पेज से अभी वाई-फ़ाई ढूँढें",
-   "वैंड पर चुनी गई भाषा अब वैसी ही रहती है",
-   "कम बैटरी: जुड़ने के बाद फ़ोन बार-बार नहीं पुकारता"
+   "अनुवाद हाथ से जाँचे गए: उर्दू, पंजाबी, डोगरी, सिंधी, सिंहली, संथाली और अन्य में टूटे शब्द ठीक किए",
+   "सिंहली में फ़सलों के नाम फिर से लिखे गए"
   ],
   "mr": [
-   "वँडचे वाय-फाय बदलल्यावर ॲप त्याला आपोआप पुन्हा शोधते",
-   "वँडच्या वाय-फाय पानावरून आता वाय-फाय शोधा",
-   "वँडवर निवडलेली भाषा आता तशीच राहते",
-   "कमी बॅटरी: जोडल्यानंतर फोन सतत हाक मारत नाही"
+   "भाषांतरे हाताने तपासली: उर्दू, पंजाबी, डोगरी, सिंधी, सिंहली, संथाली आणि इतरांतील तुटलेले शब्द दुरुस्त",
+   "सिंहलीतील पिकांची नावे पुन्हा लिहिली"
   ]
  },
  "files": [
@@ -38,49 +32,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.12-ARM64.apk",
+   "name": "FasalSathi-2.5.13-ARM64.apk",
    "url": "arm64.zip",
    "size": 37278141,
    "encSize": 37278285,
    "chunks": 9,
-   "iv": "uDg3te9Q8U0BFviC",
-   "sha256": "99515968b55cd596b5b840cfa6f03e10d8201ad841cfba7b11b02d8596daecdf"
+   "iv": "adIVK0UB58D59rIF",
+   "sha256": "a119f4dbd49cfb30c9e7685f15698e7e80ed71910d84a5932496b4562aea2bc7"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.12-ARMv7.apk",
+   "name": "FasalSathi-2.5.13-ARMv7.apk",
    "url": "armv7.zip",
    "size": 36015149,
    "encSize": 36015293,
    "chunks": 9,
-   "iv": "nd5EVtakq9eMjQIY",
-   "sha256": "a3ce4aab21b9dc3972e5298df9d30cd4dd55278c7a8d66cc5ec7922c2f48ff2b"
+   "iv": "F+/aEM8w4JXdYzMp",
+   "sha256": "035de7b09e9d1580f3dd840fccbbfcc3f12deeed057e03c5810e60653e59762a"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.12-x86_64.apk",
+   "name": "FasalSathi-2.5.13-x86_64.apk",
    "url": "x86_64.zip",
    "size": 38736315,
    "encSize": 38736475,
    "chunks": 10,
-   "iv": "BIQPwFHupI9AkKxt",
-   "sha256": "443ee8567300d98dce53b3fefb6b52849253ef07f9182aea136aa5e93a784e3b"
+   "iv": "1Q8bbk6P9dFBdpt4",
+   "sha256": "797d28cfb256bbf19686e62b738c82e7e0475859db6c101f20315b4630e2c3d4"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.12-Universal.apk",
+   "name": "FasalSathi-2.5.13-Universal.apk",
    "url": "universal.zip",
-   "size": 83907971,
-   "encSize": 83908307,
+   "size": 83907967,
+   "encSize": 83908303,
    "chunks": 21,
-   "iv": "tfi5v2412MtWPnCT",
-   "sha256": "138f99a757d119ec1f73aa430a0fcc514fb8aa00cf07d999ea7b72c496eb977b"
+   "iv": "pN1Q6E1JSABvbtHd",
+   "sha256": "4ed706389061e553356e26f4adfed9732ef5dc59c526364ad157b472d66ebcae"
   }
  ]
 }
