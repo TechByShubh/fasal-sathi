@@ -1,27 +1,36 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.11",
- "packed": "2026-11-30",
+ "version": "2.5.12",
+ "packed": "2026-12-03",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "03AOVPtVkc+qoSHmCsZz3A=="
+  "salt": "SPlLvMicpAkfpDPpu4rWpA=="
  },
  "check": {
-  "iv": "jO9vdsyztN7cq0KI",
-  "data": "0KNcb3rTtDZyT97NY8eSPxK0lmwVgtSzZzliinEV5RzU3A=="
+  "iv": "k5HfZrh6bOmZTQ11",
+  "data": "GG4u4xU9wbxPaqV+nVTxocgTNZLKe2Hpfn8LVEmty1i1kA=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "The About page now carries the Sanketra signature"
+   "Finds the wand again by itself when it changes Wi-Fi",
+   "Look for Wi-Fi now, from the wand's Wi-Fi page",
+   "The wand keeps the language you chose on it",
+   "Less battery: the phone stops calling out once connected"
   ],
   "hi": [
-   "ऐप के बारे में पेज पर अब संकेत्र की पहचान"
+   "वैंड का वाई-फ़ाई बदलने पर ऐप उसे अपने आप फिर ढूँढ लेता है",
+   "वैंड के वाई-फ़ाई पेज से अभी वाई-फ़ाई ढूँढें",
+   "वैंड पर चुनी गई भाषा अब वैसी ही रहती है",
+   "कम बैटरी: जुड़ने के बाद फ़ोन बार-बार नहीं पुकारता"
   ],
   "mr": [
-   "ॲपबद्दल पानावर आता संकेत्रची ओळख"
+   "वँडचे वाय-फाय बदलल्यावर ॲप त्याला आपोआप पुन्हा शोधते",
+   "वँडच्या वाय-फाय पानावरून आता वाय-फाय शोधा",
+   "वँडवर निवडलेली भाषा आता तशीच राहते",
+   "कमी बॅटरी: जोडल्यानंतर फोन सतत हाक मारत नाही"
   ]
  },
  "files": [
@@ -29,49 +38,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.11-ARM64.apk",
+   "name": "FasalSathi-2.5.12-ARM64.apk",
    "url": "arm64.zip",
-   "size": 37212469,
-   "encSize": 37212613,
+   "size": 37278141,
+   "encSize": 37278285,
    "chunks": 9,
-   "iv": "g2akoEOpPg+DKsi0",
-   "sha256": "b4bb123481fee13c7147a85766e18083af15e01c4ee5aff36a0e20bf91f02f1f"
+   "iv": "uDg3te9Q8U0BFviC",
+   "sha256": "99515968b55cd596b5b840cfa6f03e10d8201ad841cfba7b11b02d8596daecdf"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.11-ARMv7.apk",
+   "name": "FasalSathi-2.5.12-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 35982241,
-   "encSize": 35982385,
+   "size": 36015149,
+   "encSize": 36015293,
    "chunks": 9,
-   "iv": "1IGW5hsEx1IwAeFp",
-   "sha256": "8f62d1c937e3200d22f13499a68f95a0186cfe36b5ed2242fdbd039539a0a7c1"
+   "iv": "nd5EVtakq9eMjQIY",
+   "sha256": "a3ce4aab21b9dc3972e5298df9d30cd4dd55278c7a8d66cc5ec7922c2f48ff2b"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.11-x86_64.apk",
+   "name": "FasalSathi-2.5.12-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 38736179,
-   "encSize": 38736339,
+   "size": 38736315,
+   "encSize": 38736475,
    "chunks": 10,
-   "iv": "yoS2P5rtje5j4HzI",
-   "sha256": "00dcaf56cee2710e66d6ffa3393c160fdef8c4ba33bdea8b080ed0d516e2810f"
+   "iv": "BIQPwFHupI9AkKxt",
+   "sha256": "443ee8567300d98dce53b3fefb6b52849253ef07f9182aea136aa5e93a784e3b"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.11-Universal.apk",
+   "name": "FasalSathi-2.5.12-Universal.apk",
    "url": "universal.zip",
-   "size": 83809523,
-   "encSize": 83809843,
-   "chunks": 20,
-   "iv": "YD/2vntwvhpoGpsG",
-   "sha256": "0a15c766bff5c6d1f8e41403e5b455898d976be6c7ca96f5a6797f9b55e1263d"
+   "size": 83907971,
+   "encSize": 83908307,
+   "chunks": 21,
+   "iv": "tfi5v2412MtWPnCT",
+   "sha256": "138f99a757d119ec1f73aa430a0fcc514fb8aa00cf07d999ea7b72c496eb977b"
   }
  ]
 }
