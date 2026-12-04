@@ -1,36 +1,33 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.15",
- "packed": "2026-12-03",
+ "version": "2.5.16",
+ "packed": "2026-12-04",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "QUXdTx0dDbikipVEqi1bWA=="
+  "salt": "VTqLZ4bCCsR/3myiMFGSzQ=="
  },
  "check": {
-  "iv": "Q/dcgbJ7D284df56",
-  "data": "9ai8WPFYQjw0kvq+SCXUHw8Ini10BibQ9m3mhia0epJhdg=="
+  "iv": "rB7CtEQQ6TkdTU90",
+  "data": "vCggpEKLDjfeXT/85wIQNTjkHOqzL2Rbe63fCInOMMZwwg=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Live wand: the whole wand drawn on your phone, in step with the real one",
-   "Press SCAN, NEXT and PREV on the phone and the wand does it",
-   "Its light, small screen and speaker move with the wand",
-   "The app waits while the wand is busy, so a test is never cut short"
+   "Live wand now shows the wand's real screen, exactly as the wand draws it",
+   "Works with the wand's new look: glass, smooth type and the tractor scene",
+   "The camera picture stays in colour on the live screen"
   ],
   "hi": [
-   "लाइव छड़ी: पूरी छड़ी आपके फ़ोन पर, असली छड़ी के साथ-साथ",
-   "फ़ोन पर SCAN, NEXT और PREV दबाएँ, वैंड वही करेगा",
-   "उसकी बत्ती, छोटी स्क्रीन और स्पीकर वैंड के साथ चलते हैं",
-   "वैंड व्यस्त हो तो ऐप रुकता है, कोई जाँच बीच में नहीं कटती"
+   "लाइव छड़ी अब वैंड की असली स्क्रीन दिखाती है, ठीक वैसी जैसी वैंड बनाता है",
+   "वैंड के नए रूप के साथ: शीशे जैसे बटन, साफ़ अक्षर और ट्रैक्टर वाला दृश्य",
+   "लाइव स्क्रीन पर कैमरे की तस्वीर रंगीन रहती है"
   ],
   "mr": [
-   "लाइव्ह छडी: संपूर्ण वँड तुमच्या फोनवर, खऱ्या वँडसोबत",
-   "फोनवर SCAN, NEXT आणि PREV दाबा, वँड तेच करेल",
-   "त्याचा दिवा, छोटी स्क्रीन आणि स्पीकर वँडसोबत चालतात",
-   "वँड व्यस्त असताना ॲप थांबते, कोणतीही तपासणी मध्येच तुटत नाही"
+   "लाइव्ह छडी आता वँडची खरी स्क्रीन दाखवते, अगदी वँड जशी काढतो तशी",
+   "वँडच्या नव्या रूपासह: काचेसारखी बटणे, स्वच्छ अक्षरे आणि ट्रॅक्टरचे दृश्य",
+   "लाइव्ह स्क्रीनवर कॅमेऱ्याचे चित्र रंगीत राहते"
   ]
  },
  "files": [
@@ -38,49 +35,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.15-ARM64.apk",
+   "name": "FasalSathi-2.5.16-ARM64.apk",
    "url": "arm64.zip",
    "size": 38120137,
    "encSize": 38120297,
    "chunks": 10,
-   "iv": "oNOf30/u4gxUZIDM",
-   "sha256": "a74659214764e805b610fb31f7f7ae2fcdd890e0344b56ff3b7a2da120a31fbb"
+   "iv": "0iME4bxZcdGOZl/h",
+   "sha256": "44867582637d73d6f5d774c8efecb07084519fd627bd48f8b92859097124785b"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.15-ARMv7.apk",
+   "name": "FasalSathi-2.5.16-ARMv7.apk",
    "url": "armv7.zip",
    "size": 36922677,
    "encSize": 36922821,
    "chunks": 9,
-   "iv": "FfcJiXT6965EEAfq",
-   "sha256": "6b9572984de844a839e2c677f09d7b38866d7846c6b32f940141e4fd06c51d2a"
+   "iv": "J0h7oP/DrNtVBStE",
+   "sha256": "5113f748bf08f320f2f71d21a293948aacbfbd0399ebf622e7a0758917223c7f"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.15-x86_64.apk",
+   "name": "FasalSathi-2.5.16-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 39709383,
-   "encSize": 39709543,
+   "size": 39709379,
+   "encSize": 39709539,
    "chunks": 10,
-   "iv": "fchG+O2hSaRkMUlw",
-   "sha256": "caf5eda941508b67f61c969b6010db8e443f86a9f64cf3c41360d10221d0b3fc"
+   "iv": "uaziwu49z1Vyqkos",
+   "sha256": "e5e396c0f6d95ac8041092ca8be2383cd82317c6762faef4a44f13f383b28e93"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.15-Universal.apk",
+   "name": "FasalSathi-2.5.16-Universal.apk",
    "url": "universal.zip",
    "size": 85339787,
    "encSize": 85340123,
    "chunks": 21,
-   "iv": "VLpuXU/RsgF+i4ex",
-   "sha256": "ca72982357d3002aa8a6eee6bfb50678be6fd2eedb93cf0f69de9a33c9b1c917"
+   "iv": "WH46qHpMkY3GJiKc",
+   "sha256": "762051008e4b145612385d2491b22729558b4da24d5ed55c2d2f7e3cc3a91f93"
   }
  ]
 }
