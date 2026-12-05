@@ -1,39 +1,57 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.17",
+ "version": "2.5.18",
  "packed": "2026-12-05",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "TDCBLJw++h2VhR7StKoBOg=="
+  "salt": "G//49VKF4qTEn/1RBf0k0Q=="
  },
  "check": {
-  "iv": "SVm1noiHFEqMqTDt",
-  "data": "bFDascs0AdVWUAVOIknAVMt2moOhdZBlEs6SspKcS8ktqw=="
+  "iv": "ePAqc65DGrytGn/M",
+  "data": "xDn5JFynRgO2kBH7r/+e8vQfhi9QKGXrSAxOamwKVPYx9A=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "The turning wand is smooth everywhere in the app: no more flicker or shaking",
-   "A new Wand page: the wand's live screen up top, with its three keys that press the real ones",
-   "Big tiles for Scan soil and Check plant, and Ask right below",
-   "Set the wand's volume, screen and light, and turn spoken advice on or off, without opening Settings",
-   "Pull down to sync; fewer, clearer buttons"
+   "The wand in your notifications: see what it is doing even with the app closed - soil reading with a progress bar, the report's numbers, the crop and plant results",
+   "Answer the wand from the notification: Yes / No for the crop, Next / Done for advice, Open camera when it wants a photo, and its three keys",
+   "A morning field brief at 7, and harvest reminders with a season bar",
+   "Turn it off any time: Settings, Wand in notifications",
+   "Inside the wand: its processor, memory, heat, GPU, storage, Wi-Fi and busiest programs, live",
+   "Add a Wi-Fi to the wand by scanning the router's QR code",
+   "Update the wand from the app: new wand software arrives by itself, checked and installed safely",
+   "Check the probe, and reset the wand behind a PIN",
+   "Share a report as a PDF to print or send",
+   "Test reminders for every farmer, every 7, 14 or 30 days",
+   "Hear the wand's voice and volume before you change them"
   ],
   "hi": [
-   "ऐप में घूमती छड़ी अब हर जगह एकदम स्मूद है: न झिलमिलाहट, न हिलना",
-   "छड़ी का नया पन्ना: ऊपर छड़ी की लाइव स्क्रीन, और उसके तीन बटन जो असली बटन दबाते हैं",
-   "मिट्टी जाँचें और पौधा जाँचें के बड़े बटन, और उनके ठीक नीचे पूछें",
-   "सेटिंग खोले बिना छड़ी की आवाज़, स्क्रीन और लाइट बदलें, और बोली गई सलाह चालू या बंद करें",
-   "सिंक के लिए नीचे खींचें; कम और साफ़ बटन"
+   "सूचनाओं में छड़ी: ऐप बंद होने पर भी देखें कि छड़ी क्या कर रही है - मिट्टी की जाँच की प्रगति, रिपोर्ट के अंक, फसल और पौधे के नतीजे",
+   "सूचना से ही छड़ी को जवाब दें: फसल के लिए हाँ / नहीं, सलाह के लिए आगे / हो गया, फ़ोटो के लिए कैमरा खोलें, और इसके तीनों बटन",
+   "सुबह 7 बजे खेत का हाल, और फसल कटाई की याद मौसम की पट्टी के साथ",
+   "जब चाहें बंद करें: सेटिंग, सूचनाओं में छड़ी",
+   "छड़ी के अंदर: इसका प्रोसेसर, मेमोरी, गर्मी, GPU, स्टोरेज, वाई-फ़ाई और सबसे व्यस्त प्रोग्राम, लाइव",
+   "राउटर का QR कोड स्कैन करके छड़ी में वाई-फ़ाई जोड़ें",
+   "ऐप से छड़ी अपडेट करें: नया सॉफ़्टवेयर अपने-आप आता है, जाँचकर सुरक्षित इंस्टॉल होता है",
+   "प्रोब जाँचें, और पिन से छड़ी रीसेट करें",
+   "रिपोर्ट को PDF में भेजें या प्रिंट करें",
+   "हर किसान के लिए 7, 14 या 30 दिन पर जाँच की याद",
+   "बदलने से पहले छड़ी की आवाज़ और वॉल्यूम सुनें"
   ],
   "mr": [
-   "ॲपमध्ये फिरणारी छडी आता सगळीकडे अगदी स्मूद आहे: ना लुकलुकणे, ना हलणे",
-   "छडीचे नवे पान: वर छडीची लाइव्ह स्क्रीन, आणि तिची तीन बटणे जी खरी बटणे दाबतात",
-   "माती तपासा आणि रोप तपासा यांची मोठी बटणे, आणि त्यांच्या खाली विचारा",
-   "सेटिंग न उघडता छडीचा आवाज, स्क्रीन आणि लाइट बदला, आणि बोललेला सल्ला चालू किंवा बंद करा",
-   "सिंकसाठी खाली ओढा; कमी आणि स्पष्ट बटणे"
+   "सूचनांमध्ये छडी: ॲप बंद असतानाही छडी काय करत आहे ते पाहा - माती तपासणीची प्रगती, अहवालाचे आकडे, पीक आणि रोपाचे निकाल",
+   "सूचनेतूनच छडीला उत्तर द्या: पिकासाठी हो / नाही, सल्ल्यासाठी पुढे / झाले, फोटोसाठी कॅमेरा उघडा, आणि तिची तीन बटणे",
+   "सकाळी 7 वाजता शेताचा आढावा, आणि हंगामाच्या पट्टीसह कापणीची आठवण",
+   "कधीही बंद करा: सेटिंग, सूचनांमध्ये छडी",
+   "छडीच्या आत: तिचा प्रोसेसर, मेमरी, उष्णता, GPU, स्टोरेज, वाय-फाय आणि सर्वात व्यस्त प्रोग्राम, लाइव्ह",
+   "राउटरचा QR कोड स्कॅन करून छडीत वाय-फाय जोडा",
+   "ॲपमधून छडी अपडेट करा: नवे सॉफ्टवेअर आपोआप येते, तपासून सुरक्षित इन्स्टॉल होते",
+   "प्रोब तपासा, आणि पिनने छडी रीसेट करा",
+   "अहवाल PDF मध्ये पाठवा किंवा छापा",
+   "प्रत्येक शेतकऱ्यासाठी 7, 14 किंवा 30 दिवसांनी तपासणीची आठवण",
+   "बदलण्यापूर्वी छडीचा आवाज आणि आवाजाची पातळी ऐका"
   ]
  },
  "files": [
@@ -41,49 +59,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.17-ARM64.apk",
+   "name": "FasalSathi-2.5.18-ARM64.apk",
    "url": "arm64.zip",
-   "size": 38231233,
-   "encSize": 38231393,
+   "size": 39101365,
+   "encSize": 39101525,
    "chunks": 10,
-   "iv": "W8iTHz4JKqnv7Bvg",
-   "sha256": "215f1dbcf422c648c43651640dd1c8483113a000ecbaafa399d6918f7997e691"
+   "iv": "kc78KLljLsrlPYxv",
+   "sha256": "f9e7b1642818c1feef98b57dcc241f013a0ef86e51a95883cab65bcee70b86a7"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.17-ARMv7.apk",
+   "name": "FasalSathi-2.5.18-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 37066541,
-   "encSize": 37066685,
-   "chunks": 9,
-   "iv": "YxaTY/T/L4BvPwSS",
-   "sha256": "07e80799066ed805dc2d2c472b4c9a3badfd89222b654fcbd528c8d531998411"
+   "size": 38034977,
+   "encSize": 38035137,
+   "chunks": 10,
+   "iv": "e1V/LCNabpV/uZEk",
+   "sha256": "cef60bda494bbb1a0f43027149a5a012e7d9bf96c003ca1fa6d581c23f7e62f0"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.17-x86_64.apk",
+   "name": "FasalSathi-2.5.18-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 39820479,
-   "encSize": 39820639,
+   "size": 40690607,
+   "encSize": 40690767,
    "chunks": 10,
-   "iv": "Opgx9EJyK2v6wdbg",
-   "sha256": "cc9c31afef6ad298a47908eeb3a6a3f62041dfad8fb0c246c80410a70d4f698a"
+   "iv": "Zwq/2LMkjC0W5z4Q",
+   "sha256": "5cc663c0bec69ad49c99898db15c60fccdc5bea13b1b12915a2af35e07b78dd8"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.17-Universal.apk",
+   "name": "FasalSathi-2.5.18-Universal.apk",
    "url": "universal.zip",
-   "size": 85483651,
-   "encSize": 85483987,
+   "size": 87500663,
+   "encSize": 87500999,
    "chunks": 21,
-   "iv": "Ao1mluvdaUCL5jME",
-   "sha256": "570aa69f219593904ff51ca29c7d97563bfa6f268b98cb24f5a0d6582fda3647"
+   "iv": "pYYPQ0eVuR68Mbuw",
+   "sha256": "8d7d3f594ad0dd6b07301b29e44027c97b02b06ed00fcb0da064a82e0c687b75"
   }
  ]
 }
