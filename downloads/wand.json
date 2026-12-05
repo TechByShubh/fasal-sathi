@@ -1,26 +1,26 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.3",
+ "version": "1.0.4",
  "packed": "2026-12-05",
- "notes": "Safe recovery if the power goes off during an update",
+ "notes": "Animated AI credits; fresh balance; clearer first words in spoken advice.",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "dD0quIrS+0dMjLF0NwtK4A=="
+  "salt": "+yAWG6ZK8lKAqVxGsgNy6g=="
  },
  "check": {
-  "iv": "iqYeOOlYkwSWIfq9",
-  "data": "se8fN6BAo9oCwSdaN4ETsaym0TY2KGB00P7b7yBKbdBWbA=="
+  "iv": "g+Eqw3lLVvdHmUgD",
+  "data": "g2f2MYfjybtSiDNoFRautuhKtF1e8M+XQ6DVaJje5c2jMw=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 683931,
-  "encSize": 683947,
+  "size": 686280,
+  "encSize": 686296,
   "chunks": 1,
-  "iv": "rLYH8D5rQqnO/ixS",
-  "sha256": "de7b9bfe17ffd3beb3ae9e109c696352b3861e8d0ccf32863eb97b3535d498e6"
+  "iv": "CRf9peODskWqVEXR",
+  "sha256": "bf0f1d6612302146442134a506ef646514cbbab71f9f4bbf7fffcbdd66f5c813"
  }
 }
