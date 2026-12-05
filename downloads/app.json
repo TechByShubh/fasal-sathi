@@ -1,33 +1,39 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.16",
- "packed": "2026-12-04",
+ "version": "2.5.17",
+ "packed": "2026-12-05",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "VTqLZ4bCCsR/3myiMFGSzQ=="
+  "salt": "TDCBLJw++h2VhR7StKoBOg=="
  },
  "check": {
-  "iv": "rB7CtEQQ6TkdTU90",
-  "data": "vCggpEKLDjfeXT/85wIQNTjkHOqzL2Rbe63fCInOMMZwwg=="
+  "iv": "SVm1noiHFEqMqTDt",
+  "data": "bFDascs0AdVWUAVOIknAVMt2moOhdZBlEs6SspKcS8ktqw=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Live wand now shows the wand's real screen, exactly as the wand draws it",
-   "Works with the wand's new look: glass, smooth type and the tractor scene",
-   "The camera picture stays in colour on the live screen"
+   "The turning wand is smooth everywhere in the app: no more flicker or shaking",
+   "A new Wand page: the wand's live screen up top, with its three keys that press the real ones",
+   "Big tiles for Scan soil and Check plant, and Ask right below",
+   "Set the wand's volume, screen and light, and turn spoken advice on or off, without opening Settings",
+   "Pull down to sync; fewer, clearer buttons"
   ],
   "hi": [
-   "लाइव छड़ी अब वैंड की असली स्क्रीन दिखाती है, ठीक वैसी जैसी वैंड बनाता है",
-   "वैंड के नए रूप के साथ: शीशे जैसे बटन, साफ़ अक्षर और ट्रैक्टर वाला दृश्य",
-   "लाइव स्क्रीन पर कैमरे की तस्वीर रंगीन रहती है"
+   "ऐप में घूमती छड़ी अब हर जगह एकदम स्मूद है: न झिलमिलाहट, न हिलना",
+   "छड़ी का नया पन्ना: ऊपर छड़ी की लाइव स्क्रीन, और उसके तीन बटन जो असली बटन दबाते हैं",
+   "मिट्टी जाँचें और पौधा जाँचें के बड़े बटन, और उनके ठीक नीचे पूछें",
+   "सेटिंग खोले बिना छड़ी की आवाज़, स्क्रीन और लाइट बदलें, और बोली गई सलाह चालू या बंद करें",
+   "सिंक के लिए नीचे खींचें; कम और साफ़ बटन"
   ],
   "mr": [
-   "लाइव्ह छडी आता वँडची खरी स्क्रीन दाखवते, अगदी वँड जशी काढतो तशी",
-   "वँडच्या नव्या रूपासह: काचेसारखी बटणे, स्वच्छ अक्षरे आणि ट्रॅक्टरचे दृश्य",
-   "लाइव्ह स्क्रीनवर कॅमेऱ्याचे चित्र रंगीत राहते"
+   "ॲपमध्ये फिरणारी छडी आता सगळीकडे अगदी स्मूद आहे: ना लुकलुकणे, ना हलणे",
+   "छडीचे नवे पान: वर छडीची लाइव्ह स्क्रीन, आणि तिची तीन बटणे जी खरी बटणे दाबतात",
+   "माती तपासा आणि रोप तपासा यांची मोठी बटणे, आणि त्यांच्या खाली विचारा",
+   "सेटिंग न उघडता छडीचा आवाज, स्क्रीन आणि लाइट बदला, आणि बोललेला सल्ला चालू किंवा बंद करा",
+   "सिंकसाठी खाली ओढा; कमी आणि स्पष्ट बटणे"
   ]
  },
  "files": [
@@ -35,49 +41,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.16-ARM64.apk",
+   "name": "FasalSathi-2.5.17-ARM64.apk",
    "url": "arm64.zip",
-   "size": 38120137,
-   "encSize": 38120297,
+   "size": 38231233,
+   "encSize": 38231393,
    "chunks": 10,
-   "iv": "0iME4bxZcdGOZl/h",
-   "sha256": "44867582637d73d6f5d774c8efecb07084519fd627bd48f8b92859097124785b"
+   "iv": "W8iTHz4JKqnv7Bvg",
+   "sha256": "215f1dbcf422c648c43651640dd1c8483113a000ecbaafa399d6918f7997e691"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.16-ARMv7.apk",
+   "name": "FasalSathi-2.5.17-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 36922677,
-   "encSize": 36922821,
+   "size": 37066541,
+   "encSize": 37066685,
    "chunks": 9,
-   "iv": "J0h7oP/DrNtVBStE",
-   "sha256": "5113f748bf08f320f2f71d21a293948aacbfbd0399ebf622e7a0758917223c7f"
+   "iv": "YxaTY/T/L4BvPwSS",
+   "sha256": "07e80799066ed805dc2d2c472b4c9a3badfd89222b654fcbd528c8d531998411"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.16-x86_64.apk",
+   "name": "FasalSathi-2.5.17-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 39709379,
-   "encSize": 39709539,
+   "size": 39820479,
+   "encSize": 39820639,
    "chunks": 10,
-   "iv": "uaziwu49z1Vyqkos",
-   "sha256": "e5e396c0f6d95ac8041092ca8be2383cd82317c6762faef4a44f13f383b28e93"
+   "iv": "Opgx9EJyK2v6wdbg",
+   "sha256": "cc9c31afef6ad298a47908eeb3a6a3f62041dfad8fb0c246c80410a70d4f698a"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.16-Universal.apk",
+   "name": "FasalSathi-2.5.17-Universal.apk",
    "url": "universal.zip",
-   "size": 85339787,
-   "encSize": 85340123,
+   "size": 85483651,
+   "encSize": 85483987,
    "chunks": 21,
-   "iv": "WH46qHpMkY3GJiKc",
-   "sha256": "762051008e4b145612385d2491b22729558b4da24d5ed55c2d2f7e3cc3a91f93"
+   "iv": "Ao1mluvdaUCL5jME",
+   "sha256": "570aa69f219593904ff51ca29c7d97563bfa6f268b98cb24f5a0d6582fda3647"
   }
  ]
 }
