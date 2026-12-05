@@ -1,57 +1,36 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.18",
+ "version": "2.5.19",
  "packed": "2026-12-05",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "G//49VKF4qTEn/1RBf0k0Q=="
+  "salt": "o3GVzXbyiSOfxgDI9etTtQ=="
  },
  "check": {
-  "iv": "ePAqc65DGrytGn/M",
-  "data": "xDn5JFynRgO2kBH7r/+e8vQfhi9QKGXrSAxOamwKVPYx9A=="
+  "iv": "7mi1+mdYYg/3tfrs",
+  "data": "FfnTqKAc0hgd6mB/hvsU1gPBiuI/vWgI+15HwgeqruYn8Q=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "The wand in your notifications: see what it is doing even with the app closed - soil reading with a progress bar, the report's numbers, the crop and plant results",
-   "Answer the wand from the notification: Yes / No for the crop, Next / Done for advice, Open camera when it wants a photo, and its three keys",
-   "A morning field brief at 7, and harvest reminders with a season bar",
-   "Turn it off any time: Settings, Wand in notifications",
-   "Inside the wand: its processor, memory, heat, GPU, storage, Wi-Fi and busiest programs, live",
-   "Add a Wi-Fi to the wand by scanning the router's QR code",
-   "Update the wand from the app: new wand software arrives by itself, checked and installed safely",
-   "Check the probe, and reset the wand behind a PIN",
-   "Share a report as a PDF to print or send",
-   "Test reminders for every farmer, every 7, 14 or 30 days",
-   "Hear the wand's voice and volume before you change them"
+   "A new Update wand button at the bottom of the Wand page, with its own animation while it checks",
+   "Wand updates are now checked every time the app opens",
+   "If the wand is off or loses power during an update, it is handled safely",
+   "The scan reminder days now sit neatly in Settings"
   ],
   "hi": [
-   "सूचनाओं में छड़ी: ऐप बंद होने पर भी देखें कि छड़ी क्या कर रही है - मिट्टी की जाँच की प्रगति, रिपोर्ट के अंक, फसल और पौधे के नतीजे",
-   "सूचना से ही छड़ी को जवाब दें: फसल के लिए हाँ / नहीं, सलाह के लिए आगे / हो गया, फ़ोटो के लिए कैमरा खोलें, और इसके तीनों बटन",
-   "सुबह 7 बजे खेत का हाल, और फसल कटाई की याद मौसम की पट्टी के साथ",
-   "जब चाहें बंद करें: सेटिंग, सूचनाओं में छड़ी",
-   "छड़ी के अंदर: इसका प्रोसेसर, मेमोरी, गर्मी, GPU, स्टोरेज, वाई-फ़ाई और सबसे व्यस्त प्रोग्राम, लाइव",
-   "राउटर का QR कोड स्कैन करके छड़ी में वाई-फ़ाई जोड़ें",
-   "ऐप से छड़ी अपडेट करें: नया सॉफ़्टवेयर अपने-आप आता है, जाँचकर सुरक्षित इंस्टॉल होता है",
-   "प्रोब जाँचें, और पिन से छड़ी रीसेट करें",
-   "रिपोर्ट को PDF में भेजें या प्रिंट करें",
-   "हर किसान के लिए 7, 14 या 30 दिन पर जाँच की याद",
-   "बदलने से पहले छड़ी की आवाज़ और वॉल्यूम सुनें"
+   "छड़ी पेज के नीचे नया 'छड़ी अपडेट करें' बटन, जाँच के समय अपने एनिमेशन के साथ",
+   "अब हर बार ऐप खुलने पर छड़ी के अपडेट की जाँच होती है",
+   "अपडेट के दौरान छड़ी बंद हो या बिजली चली जाए, तो उसे सुरक्षित संभाला जाता है",
+   "सेटिंग में जाँच की याद के दिन अब ठीक से दिखते हैं"
   ],
   "mr": [
-   "सूचनांमध्ये छडी: ॲप बंद असतानाही छडी काय करत आहे ते पाहा - माती तपासणीची प्रगती, अहवालाचे आकडे, पीक आणि रोपाचे निकाल",
-   "सूचनेतूनच छडीला उत्तर द्या: पिकासाठी हो / नाही, सल्ल्यासाठी पुढे / झाले, फोटोसाठी कॅमेरा उघडा, आणि तिची तीन बटणे",
-   "सकाळी 7 वाजता शेताचा आढावा, आणि हंगामाच्या पट्टीसह कापणीची आठवण",
-   "कधीही बंद करा: सेटिंग, सूचनांमध्ये छडी",
-   "छडीच्या आत: तिचा प्रोसेसर, मेमरी, उष्णता, GPU, स्टोरेज, वाय-फाय आणि सर्वात व्यस्त प्रोग्राम, लाइव्ह",
-   "राउटरचा QR कोड स्कॅन करून छडीत वाय-फाय जोडा",
-   "ॲपमधून छडी अपडेट करा: नवे सॉफ्टवेअर आपोआप येते, तपासून सुरक्षित इन्स्टॉल होते",
-   "प्रोब तपासा, आणि पिनने छडी रीसेट करा",
-   "अहवाल PDF मध्ये पाठवा किंवा छापा",
-   "प्रत्येक शेतकऱ्यासाठी 7, 14 किंवा 30 दिवसांनी तपासणीची आठवण",
-   "बदलण्यापूर्वी छडीचा आवाज आणि आवाजाची पातळी ऐका"
+   "छडी पानाच्या तळाशी नवे 'छडी अपडेट करा' बटण, तपासताना स्वतःच्या ॲनिमेशनसह",
+   "आता प्रत्येक वेळी ॲप उघडल्यावर छडीच्या अपडेटची तपासणी होते",
+   "अपडेटदरम्यान छडी बंद झाली किंवा वीज गेली तर ते सुरक्षितपणे हाताळले जाते",
+   "सेटिंगमध्ये तपासणीच्या आठवणीचे दिवस आता नीट दिसतात"
   ]
  },
  "files": [
@@ -59,49 +38,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.18-ARM64.apk",
+   "name": "FasalSathi-2.5.19-ARM64.apk",
    "url": "arm64.zip",
    "size": 39101365,
    "encSize": 39101525,
    "chunks": 10,
-   "iv": "kc78KLljLsrlPYxv",
-   "sha256": "f9e7b1642818c1feef98b57dcc241f013a0ef86e51a95883cab65bcee70b86a7"
+   "iv": "vS/dR1eQuTdjsNE2",
+   "sha256": "b1bbdc33979b911863d3cd95c787238610fb24341ef23fa218ea28c636fc3e7d"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.18-ARMv7.apk",
+   "name": "FasalSathi-2.5.19-ARMv7.apk",
    "url": "armv7.zip",
    "size": 38034977,
    "encSize": 38035137,
    "chunks": 10,
-   "iv": "e1V/LCNabpV/uZEk",
-   "sha256": "cef60bda494bbb1a0f43027149a5a012e7d9bf96c003ca1fa6d581c23f7e62f0"
+   "iv": "hieR5z3nBra553Xd",
+   "sha256": "f775ab06896c0e58d68b5a8e72f3a43336a947b088e676bafc8b3ea5e27db7df"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.18-x86_64.apk",
+   "name": "FasalSathi-2.5.19-x86_64.apk",
    "url": "x86_64.zip",
    "size": 40690607,
    "encSize": 40690767,
    "chunks": 10,
-   "iv": "Zwq/2LMkjC0W5z4Q",
-   "sha256": "5cc663c0bec69ad49c99898db15c60fccdc5bea13b1b12915a2af35e07b78dd8"
+   "iv": "vgUfJRrCZRXlG0VY",
+   "sha256": "c8a32e4f00dbcfa0cf9ce17903d2a226bd436d3f42f119b48773c4d009c649a0"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.18-Universal.apk",
+   "name": "FasalSathi-2.5.19-Universal.apk",
    "url": "universal.zip",
    "size": 87500663,
    "encSize": 87500999,
    "chunks": 21,
-   "iv": "pYYPQ0eVuR68Mbuw",
-   "sha256": "8d7d3f594ad0dd6b07301b29e44027c97b02b06ed00fcb0da064a82e0c687b75"
+   "iv": "LqHlFHtXjvy+Dd3B",
+   "sha256": "28a056964a1c0a8b51377f773986fb1f6233d73cebb27b29b1877e58b4a76ac1"
   }
  ]
 }

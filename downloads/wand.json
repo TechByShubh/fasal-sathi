@@ -1,26 +1,26 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.2",
+ "version": "1.0.3",
  "packed": "2026-12-05",
- "notes": "Probe check, reset with PIN, power-cut notice, clock from the phone, faster fixes",
+ "notes": "Safe recovery if the power goes off during an update",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "Quvx/s1mE/9b/TLs9cGTfg=="
+  "salt": "dD0quIrS+0dMjLF0NwtK4A=="
  },
  "check": {
-  "iv": "8D1i1KkRAS2FuBgA",
-  "data": "K6cizlFVh0TZyF916g7LmnpuDVabX2uG6v+WOySrH2GEMQ=="
+  "iv": "iqYeOOlYkwSWIfq9",
+  "data": "se8fN6BAo9oCwSdaN4ETsaym0TY2KGB00P7b7yBKbdBWbA=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 683689,
-  "encSize": 683705,
+  "size": 683931,
+  "encSize": 683947,
   "chunks": 1,
-  "iv": "ooM5g0+nlEmgEK22",
-  "sha256": "ef243f8555dc6799a5d86c347d5e309c8b335542eb510992dd72b1da52e968b8"
+  "iv": "rLYH8D5rQqnO/ixS",
+  "sha256": "de7b9bfe17ffd3beb3ae9e109c696352b3861e8d0ccf32863eb97b3535d498e6"
  }
 }
