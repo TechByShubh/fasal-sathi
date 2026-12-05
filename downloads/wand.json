@@ -1,26 +1,26 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.4",
- "packed": "2026-12-05",
- "notes": "Animated AI credits; fresh balance; clearer first words in spoken advice.",
+ "version": "1.0.5",
+ "packed": "2026-12-06",
+ "notes": "Faster phone disconnect detection when the app closes.",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "+yAWG6ZK8lKAqVxGsgNy6g=="
+  "salt": "SuqQ5yc/W3DCrkbsLsjlaQ=="
  },
  "check": {
-  "iv": "g+Eqw3lLVvdHmUgD",
-  "data": "g2f2MYfjybtSiDNoFRautuhKtF1e8M+XQ6DVaJje5c2jMw=="
+  "iv": "ihuiqZQhJKvkPtAK",
+  "data": "yYE4ZK13xf4Q9ylfYkKGPMu0XIafMdyWyGbGs/z+pbLpvw=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 686280,
-  "encSize": 686296,
+  "size": 686322,
+  "encSize": 686338,
   "chunks": 1,
-  "iv": "CRf9peODskWqVEXR",
-  "sha256": "bf0f1d6612302146442134a506ef646514cbbab71f9f4bbf7fffcbdd66f5c813"
+  "iv": "5rO5OwbavmVRofke",
+  "sha256": "4c54fe107f02974c183d3f22a2546119dc14732783b63f879f48068ec2f49fe2"
  }
 }
