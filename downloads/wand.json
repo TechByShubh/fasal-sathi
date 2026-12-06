@@ -1,26 +1,26 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.5",
+ "version": "1.0.6",
  "packed": "2026-12-06",
- "notes": "Faster phone disconnect detection when the app closes.",
+ "notes": "Faster app disconnect detection; fixes wand screen build.",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "SuqQ5yc/W3DCrkbsLsjlaQ=="
+  "salt": "qLWTv/4wV1BghuqcYonVxA=="
  },
  "check": {
-  "iv": "ihuiqZQhJKvkPtAK",
-  "data": "yYE4ZK13xf4Q9ylfYkKGPMu0XIafMdyWyGbGs/z+pbLpvw=="
+  "iv": "Soqs/dmd11b4UakH",
+  "data": "k1yd93wk6d6aX1T0SpJEAwV8OmE1gtnq3bIBXhoFAKhp/w=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 686322,
-  "encSize": 686338,
+  "size": 686774,
+  "encSize": 686790,
   "chunks": 1,
-  "iv": "5rO5OwbavmVRofke",
-  "sha256": "4c54fe107f02974c183d3f22a2546119dc14732783b63f879f48068ec2f49fe2"
+  "iv": "c/rdb2dNDUbWl2Rv",
+  "sha256": "e085badf8ca7ed3293c17074279b5c26c293249956f0f74b0f38068645ea7594"
  }
 }
