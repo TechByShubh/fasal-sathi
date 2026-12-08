@@ -1,30 +1,36 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.24",
- "packed": "2026-12-08",
+ "version": "2.5.25",
+ "packed": "2026-12-09",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "NHSDpGGkFjXxN7afwGGwKQ=="
+  "salt": "Eu/emQsRAXivw3upfwA+CQ=="
  },
  "check": {
-  "iv": "aAHBXMKQpxgKCI/0",
-  "data": "hVgzZUXLs2/pKJ6NwyFlVXvYZ5+5dbd2H9y+06lDNUOzVQ=="
+  "iv": "4P3hi5fwBsYvZNBX",
+  "data": "PLf/w6kEYI+SQHfQ2IfNd0pagK3njso+yo+K7LEC8j0VHA=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Live wand is smooth now: up to 20 frames a second, sharper picture.",
-   "The wand no longer beeps again and again while the app is in the background."
+   "A new report PDF: the wand's photo, a soil score dial, reading bars, in any language you choose.",
+   "Wand health check: test every part of the wand from the phone.",
+   "Alerts when a soil reading starts drifting, with its trend line.",
+   "Read a report aloud on the wand, and a smoother remote: swipe, tap and hold."
   ],
   "hi": [
-   "लाइव छड़ी अब स्मूद है: एक सेकंड में 20 तक फ़्रेम, और साफ़ तस्वीर।",
-   "ऐप पीछे चलते समय छड़ी अब बार-बार बीप नहीं करती।"
+   "नई रिपोर्ट PDF: छड़ी की फ़ोटो, मिट्टी स्कोर डायल, रीडिंग बार, आपकी चुनी भाषा में।",
+   "छड़ी की जाँच: फ़ोन से छड़ी का हर हिस्सा जाँचें।",
+   "मिट्टी की रीडिंग बिगड़ने लगे तो चेतावनी, उसकी रेखा के साथ।",
+   "रिपोर्ट छड़ी पर सुनें, और बेहतर रिमोट: स्वाइप, टैप और दबाकर रखें।"
   ],
   "mr": [
-   "लाइव्ह छडी आता सुरळीत: सेकंदाला 20 पर्यंत फ्रेम, अधिक स्पष्ट चित्र.",
-   "ॲप मागे चालू असताना छडी आता पुन्हा पुन्हा बीप करत नाही."
+   "नवा अहवाल PDF: छडीचा फोटो, माती गुण डायल, वाचन पट्ट्या, तुम्ही निवडलेल्या भाषेत.",
+   "छडीची तपासणी: फोनवरून छडीचा प्रत्येक भाग तपासा.",
+   "माती वाचन बिघडू लागल्यास इशारा, त्याच्या रेषेसह.",
+   "अहवाल छडीवर ऐका, आणि सुधारित रिमोट: स्वाइप, टॅप आणि दाबून ठेवा."
   ]
  },
  "files": [
@@ -32,49 +38,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.24-ARM64.apk",
+   "name": "FasalSathi-2.5.25-ARM64.apk",
    "url": "arm64.zip",
-   "size": 39101361,
-   "encSize": 39101521,
+   "size": 39298181,
+   "encSize": 39298341,
    "chunks": 10,
-   "iv": "/EQssRaXwJe80Kzp",
-   "sha256": "607a88fe8119dd76d541bd49cb1ef48a522c9528c96773ea4eb09071a4bd173d"
+   "iv": "snKl00choe8HuiwA",
+   "sha256": "f65909dee7f3f104e8934c15fa991a563798e71fcd6086bf1b26776ce53120a1"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.24-ARMv7.apk",
+   "name": "FasalSathi-2.5.25-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 38018593,
-   "encSize": 38018753,
+   "size": 38248181,
+   "encSize": 38248341,
    "chunks": 10,
-   "iv": "0T1ySRgQ61hX8TIJ",
-   "sha256": "9be291d064199911558230f3c021b279c7fd391e1d0c49fd43448383ecebeeb9"
+   "iv": "HEBUGDw3gKHgDkbF",
+   "sha256": "79bb449e610c83c9a23677d2b598b79cf20960712865ba132f86d4b96726d2ea"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.24-x86_64.apk",
+   "name": "FasalSathi-2.5.25-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 40690607,
-   "encSize": 40690767,
+   "size": 40887431,
+   "encSize": 40887591,
    "chunks": 10,
-   "iv": "xyOGCgIPWeZjHDqY",
-   "sha256": "ee941eae9fac0ee96b9ce38b2bafe223c8edf99df293b88ef6afae9565e86b82"
+   "iv": "ngqlKGeotl/gWevf",
+   "sha256": "93726a1ee4950bf085237a2045356e5fa04c42b8af9d6244f7a2134383a85fe8"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.24-Universal.apk",
+   "name": "FasalSathi-2.5.25-Universal.apk",
    "url": "universal.zip",
-   "size": 87484279,
-   "encSize": 87484615,
-   "chunks": 21,
-   "iv": "F1zFegurU7rw/rvJ",
-   "sha256": "ee55f3758a3c2d5be7b4dd5975b1af25489d51d507363ab5f510667787e9f273"
+   "size": 88107083,
+   "encSize": 88107435,
+   "chunks": 22,
+   "iv": "xiCdFI7a+VtkIuHC",
+   "sha256": "9cadf55fb191c5179333b9b1b648e4d086485766cea6a708014cac529a8792c5"
   }
  ]
 }

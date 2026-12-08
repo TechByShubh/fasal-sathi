@@ -1,31 +1,31 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.8",
- "packed": "2026-12-08",
- "notes": "Beeps and the voice now play together cleanly; no repeated beeping while the app is in the background; Live wand at 20 frames a second; Settings > Update wand",
+ "version": "1.0.9",
+ "packed": "2026-12-09",
+ "notes": "Today's work on the NEXT key; full advice and voice without internet; past scans; a health check for every part; a new-update offer at start",
  "notes_i18n": {
-  "hi": "बीप और आवाज़ अब एक साथ ठीक से बजती हैं; ऐप पीछे होने पर बार-बार बीप नहीं; लाइव छड़ी 20 फ़्रेम/सेकंड; सेटिंग में 'डिवाइस अपडेट'।",
-  "mr": "बीप आणि आवाज आता एकत्र नीट वाजतात; ॲप मागे असताना वारंवार बीप नाही; लाइव्ह छडी 20 फ्रेम/सेकंद; सेटिंगमध्ये 'डिव्हाइस अपडेट'.",
-  "en": "Beeps and the voice now play together cleanly; no repeated beeping while the app is in the background; Live wand at 20 frames a second; Settings > Update wand"
+  "hi": "आज का काम (NEXT बटन), बिना इंटरनेट पूरी सलाह और आवाज़, पिछली जाँचें, छड़ी की पूरी जाँच, नए अपडेट की सूचना।",
+  "mr": "आजचे काम (NEXT बटण), इंटरनेटशिवाय पूर्ण सल्ला आणि आवाज, मागील तपासण्या, छडीची पूर्ण तपासणी, नव्या अपडेटची सूचना.",
+  "en": "Today's work on the NEXT key; full advice and voice without internet; past scans; a health check for every part; a new-update offer at start"
  },
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "RFfkRAhC5+EAYTwqs0JT9Q=="
+  "salt": "cbkFtMdlhhzK+HKWE0edkg=="
  },
  "check": {
-  "iv": "Dx+fbGFpHYmdcHfp",
-  "data": "iYZoMuIDsymDBdBjotE90CCWtQR/t+1qMJhquuLXHy06/Q=="
+  "iv": "uH0hiWFOGZ8VmZ/x",
+  "data": "y9iLS7dwbu2evPMO46hbBA3mmwXmO9F+B9jGVo0ufv3xMg=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 700414,
-  "encSize": 700430,
+  "size": 943648,
+  "encSize": 943664,
   "chunks": 1,
-  "iv": "vuUB563uScgfnPJO",
-  "sha256": "23c965b83d98a4092631b898c1a1e8d5a977d58aae72b9a8cfc89df1fe77ef06"
+  "iv": "8svh0QVmd+4Ti8BR",
+  "sha256": "421bf8f752d51a2f36aa43daf90ae35768ddb478fad29582b4b1ad1e09f4cb73"
  }
 }
