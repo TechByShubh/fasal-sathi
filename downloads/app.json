@@ -1,30 +1,30 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.23",
+ "version": "2.5.24",
  "packed": "2026-12-08",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "+RggQQ4kFO/L98oZnFpYmw=="
+  "salt": "NHSDpGGkFjXxN7afwGGwKQ=="
  },
  "check": {
-  "iv": "rDi9JAD5JoAjz/67",
-  "data": "w8o2C7jLfVbtrRUgWec1mHHEKlNq5AxFPW0RxY9ZdaekWg=="
+  "iv": "aAHBXMKQpxgKCI/0",
+  "data": "hVgzZUXLs2/pKJ6NwyFlVXvYZ5+5dbd2H9y+06lDNUOzVQ=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "A new, clearer picture while the wand updates: the progress shows on the wand's own screen.",
-   "Version numbers in headings are easier to read."
+   "Live wand is smooth now: up to 20 frames a second, sharper picture.",
+   "The wand no longer beeps again and again while the app is in the background."
   ],
   "hi": [
-   "छड़ी अपडेट होते समय नई, साफ़ तस्वीर: प्रगति छड़ी की अपनी स्क्रीन पर दिखती है।",
-   "शीर्षकों में संस्करण संख्या पढ़ना आसान हुआ।"
+   "लाइव छड़ी अब स्मूद है: एक सेकंड में 20 तक फ़्रेम, और साफ़ तस्वीर।",
+   "ऐप पीछे चलते समय छड़ी अब बार-बार बीप नहीं करती।"
   ],
   "mr": [
-   "छडी अपडेट होताना नवीन, स्पष्ट चित्र: प्रगती छडीच्या स्वतःच्या स्क्रीनवर दिसते.",
-   "शीर्षकांतील आवृत्ती क्रमांक वाचणे सोपे झाले."
+   "लाइव्ह छडी आता सुरळीत: सेकंदाला 20 पर्यंत फ्रेम, अधिक स्पष्ट चित्र.",
+   "ॲप मागे चालू असताना छडी आता पुन्हा पुन्हा बीप करत नाही."
   ]
  },
  "files": [
@@ -32,49 +32,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.23-ARM64.apk",
+   "name": "FasalSathi-2.5.24-ARM64.apk",
    "url": "arm64.zip",
    "size": 39101361,
    "encSize": 39101521,
    "chunks": 10,
-   "iv": "mClNFC4OSaUKJbm6",
-   "sha256": "ce10254f18ccdb1f78b2dc08721a5824cdc2efe9c2405399bb11ac158e0caf3c"
+   "iv": "/EQssRaXwJe80Kzp",
+   "sha256": "607a88fe8119dd76d541bd49cb1ef48a522c9528c96773ea4eb09071a4bd173d"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.23-ARMv7.apk",
+   "name": "FasalSathi-2.5.24-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 38002209,
-   "encSize": 38002369,
+   "size": 38018593,
+   "encSize": 38018753,
    "chunks": 10,
-   "iv": "KIKFP7ioxN9r2bB7",
-   "sha256": "b6e70a054459721230b9866b675c73abfd953738ea94934359e110ab867e1842"
+   "iv": "0T1ySRgQ61hX8TIJ",
+   "sha256": "9be291d064199911558230f3c021b279c7fd391e1d0c49fd43448383ecebeeb9"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.23-x86_64.apk",
+   "name": "FasalSathi-2.5.24-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 40625075,
-   "encSize": 40625235,
+   "size": 40690607,
+   "encSize": 40690767,
    "chunks": 10,
-   "iv": "E41Lhc42sOwN9vcT",
-   "sha256": "10b21212f4b3a4636144c8bcabfb6c50b0605680dbc7da851995ac8ba0cd9b98"
+   "iv": "xyOGCgIPWeZjHDqY",
+   "sha256": "ee941eae9fac0ee96b9ce38b2bafe223c8edf99df293b88ef6afae9565e86b82"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.23-Universal.apk",
+   "name": "FasalSathi-2.5.24-Universal.apk",
    "url": "universal.zip",
-   "size": 87402359,
-   "encSize": 87402695,
+   "size": 87484279,
+   "encSize": 87484615,
    "chunks": 21,
-   "iv": "Y1owrKmUxs0o7LXo",
-   "sha256": "7a9fbc4883410f1d6a4c9b1e14baa2cd99eb7b728eca4c86f008e0aa2d684b32"
+   "iv": "F1zFegurU7rw/rvJ",
+   "sha256": "ee55f3758a3c2d5be7b4dd5975b1af25489d51d507363ab5f510667787e9f273"
   }
  ]
 }

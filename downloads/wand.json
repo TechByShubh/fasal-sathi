@@ -1,26 +1,31 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.7",
+ "version": "1.0.8",
  "packed": "2026-12-08",
- "notes": "Clearer AI & credits loading picture; no false 'disconnected' chime on a weak Wi-Fi moment or during a phone photo",
+ "notes": "Beeps and the voice now play together cleanly; no repeated beeping while the app is in the background; Live wand at 20 frames a second; Settings > Update wand",
+ "notes_i18n": {
+  "hi": "बीप और आवाज़ अब एक साथ ठीक से बजती हैं; ऐप पीछे होने पर बार-बार बीप नहीं; लाइव छड़ी 20 फ़्रेम/सेकंड; सेटिंग में 'डिवाइस अपडेट'।",
+  "mr": "बीप आणि आवाज आता एकत्र नीट वाजतात; ॲप मागे असताना वारंवार बीप नाही; लाइव्ह छडी 20 फ्रेम/सेकंद; सेटिंगमध्ये 'डिव्हाइस अपडेट'.",
+  "en": "Beeps and the voice now play together cleanly; no repeated beeping while the app is in the background; Live wand at 20 frames a second; Settings > Update wand"
+ },
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "9oL2AVKVL+mHz/Cxb+sHBA=="
+  "salt": "RFfkRAhC5+EAYTwqs0JT9Q=="
  },
  "check": {
-  "iv": "tOHAkpT0TTwaO7gx",
-  "data": "in6ewNZQEH4pfNPeIG1Jcll3/aj9N7GQ1c+Wi5XOJvIKNA=="
+  "iv": "Dx+fbGFpHYmdcHfp",
+  "data": "iYZoMuIDsymDBdBjotE90CCWtQR/t+1qMJhquuLXHy06/Q=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 686993,
-  "encSize": 687009,
+  "size": 700414,
+  "encSize": 700430,
   "chunks": 1,
-  "iv": "/nwK6BEkJXOT55Rp",
-  "sha256": "987be9c605ed09541220014db36bc996b572ba312f6887d7bf35a43a828929dd"
+  "iv": "vuUB563uScgfnPJO",
+  "sha256": "23c965b83d98a4092631b898c1a1e8d5a977d58aae72b9a8cfc89df1fe77ef06"
  }
 }
