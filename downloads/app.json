@@ -1,30 +1,30 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.21",
- "packed": "2026-12-06",
+ "version": "2.5.22",
+ "packed": "2026-12-08",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "v+Pf1Z/nytKyL9wkkzeSOg=="
+  "salt": "aoFs0FjFNZDP3xlek8RbAQ=="
  },
  "check": {
-  "iv": "zzksdvSZDnDjLZwg",
-  "data": "lBHByU4wp2mwzMpeQ4vnZVLP3KAfepcoVbnBCbHcUW8xMQ=="
+  "iv": "1eBeOk5JMBrEr7D/",
+  "data": "bEo1stD0RDToCqUEqcYvlTCc4bKbOv8tPfnN0tONrSEqhg=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Wand update checks retry after a network failure.",
-   "The wand detects a closed app sooner, and app disconnects send a goodbye before leaving Wi-Fi."
+   "The wand no longer says 'disconnected' while you take a photo with the phone.",
+   "A weak Wi-Fi moment no longer drops the wand connection."
   ],
   "hi": [
-   "नेटवर्क में समस्या आने पर छड़ी अपडेट की जाँच फिर से होती है।",
-   "ऐप बंद होने पर छड़ी अब जल्दी डिस्कनेक्ट होती है; वाई-फ़ाई छोड़ने से पहले ऐप अलविदा संदेश भेजता है।"
+   "फ़ोन से फ़ोटो लेते समय छड़ी अब 'डिस्कनेक्ट' नहीं कहती।",
+   "कमज़ोर वाई-फ़ाई के पल में अब छड़ी का कनेक्शन नहीं टूटता।"
   ],
   "mr": [
-   "नेटवर्कमध्ये अडचण आल्यास छडी अपडेटची तपासणी पुन्हा होते.",
-   "ॲप बंद झाल्यावर छडी आता लवकर डिस्कनेक्ट होते; वाय-फाय सोडण्यापूर्वी ॲप निरोप पाठवते."
+   "फोनने फोटो काढताना छडी आता 'डिस्कनेक्ट' म्हणत नाही.",
+   "कमकुवत वाय-फायच्या क्षणी आता छडीचे कनेक्शन तुटत नाही."
   ]
  },
  "files": [
@@ -32,49 +32,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.21-ARM64.apk",
+   "name": "FasalSathi-2.5.22-ARM64.apk",
    "url": "arm64.zip",
    "size": 39101361,
    "encSize": 39101521,
    "chunks": 10,
-   "iv": "TQB2LeviDQlsDASU",
-   "sha256": "070a1f9d3ac27f032614fec53432a1d1a80597f3bb9a98060804bd5609c47a16"
+   "iv": "MfDB3qohrId3tPdf",
+   "sha256": "5ca96249702e324ecb54f9e97f13cd2744764aa536c3f7446a7c16bc113ec8b6"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.21-ARMv7.apk",
+   "name": "FasalSathi-2.5.22-ARMv7.apk",
    "url": "armv7.zip",
    "size": 38034977,
    "encSize": 38035137,
    "chunks": 10,
-   "iv": "L1kduIAILU7D2S+e",
-   "sha256": "51899665272c2b36e29445f4a0e179f3e7c4d99fbb2e0735c04eee8700f9e760"
+   "iv": "JyNsIt+4isO4uXPZ",
+   "sha256": "d98a088b892765399887977a8f159102aa31c41e6aca91119103f387974212cb"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.21-x86_64.apk",
+   "name": "FasalSathi-2.5.22-x86_64.apk",
    "url": "x86_64.zip",
    "size": 40690607,
    "encSize": 40690767,
    "chunks": 10,
-   "iv": "Qht6qyG280UCh1iB",
-   "sha256": "f803b729431816871dc53aa688fe6be8f7f814963c36ec2444a0b3feba1de3c8"
+   "iv": "4OG4vaGKkg3vaZl1",
+   "sha256": "3867c0603dd271b8acb577755ac141869dd5b5d405e234edec3a833cfb6dca45"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.21-Universal.apk",
+   "name": "FasalSathi-2.5.22-Universal.apk",
    "url": "universal.zip",
    "size": 87500663,
    "encSize": 87500999,
    "chunks": 21,
-   "iv": "ytIwSyz+z2qdh3UM",
-   "sha256": "a5d2b42dfef1f2e9b33607af3250d3d252c53a88f9e6f7b27fc0f7b6d7244fc8"
+   "iv": "Ga/vhSRlHc9Fj31q",
+   "sha256": "38a7f5c51013f8771fab59e9197f65dba654999261d1e01ad77101ff4ed0c714"
   }
  ]
 }

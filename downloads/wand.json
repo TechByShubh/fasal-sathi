@@ -1,26 +1,26 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.6",
- "packed": "2026-12-06",
- "notes": "Faster app disconnect detection; fixes wand screen build.",
+ "version": "1.0.7",
+ "packed": "2026-12-08",
+ "notes": "Clearer AI & credits loading picture; no false 'disconnected' chime on a weak Wi-Fi moment or during a phone photo",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "qLWTv/4wV1BghuqcYonVxA=="
+  "salt": "9oL2AVKVL+mHz/Cxb+sHBA=="
  },
  "check": {
-  "iv": "Soqs/dmd11b4UakH",
-  "data": "k1yd93wk6d6aX1T0SpJEAwV8OmE1gtnq3bIBXhoFAKhp/w=="
+  "iv": "tOHAkpT0TTwaO7gx",
+  "data": "in6ewNZQEH4pfNPeIG1Jcll3/aj9N7GQ1c+Wi5XOJvIKNA=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 686774,
-  "encSize": 686790,
+  "size": 686993,
+  "encSize": 687009,
   "chunks": 1,
-  "iv": "c/rdb2dNDUbWl2Rv",
-  "sha256": "e085badf8ca7ed3293c17074279b5c26c293249956f0f74b0f38068645ea7594"
+  "iv": "/nwK6BEkJXOT55Rp",
+  "sha256": "987be9c605ed09541220014db36bc996b572ba312f6887d7bf35a43a828929dd"
  }
 }
