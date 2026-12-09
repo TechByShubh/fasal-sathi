@@ -1,31 +1,31 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.10",
+ "version": "1.0.11",
  "packed": "2026-12-09",
- "notes": "Today's work, offline advice and voice, past scans, health check; the new-update picture fits its card",
+ "notes": "Today's work for the phone's home screen; steadier pages; a limit on live views",
  "notes_i18n": {
   "hi": "आज का काम (NEXT बटन), बिना इंटरनेट पूरी सलाह और आवाज़, पिछली जाँचें, छड़ी की पूरी जाँच, नए अपडेट की सूचना।",
   "mr": "आजचे काम (NEXT बटण), इंटरनेटशिवाय पूर्ण सल्ला आणि आवाज, मागील तपासण्या, छडीची पूर्ण तपासणी, नव्या अपडेटची सूचना.",
-  "en": "Today's work, offline advice and voice, past scans, health check; the new-update picture fits its card"
+  "en": "Today's work for the phone's home screen; steadier pages; a limit on live views"
  },
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "CIolAb8AMgXMTJ2l+w5S6A=="
+  "salt": "Uql1HZWJ72wOpiQ1iU/KEw=="
  },
  "check": {
-  "iv": "eYl/jmwuOI2dHXgd",
-  "data": "h5R6NFZ8jpAFPm9g/wR7vpNnLV2Jf9VglaVZ9bni6S7vjw=="
+  "iv": "/AO5MiHPnZxWpsm7",
+  "data": "FmZxbsBD4Bw1L3gFiwyYidjmmju6kwirA85HesAaa91Lyg=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 943686,
-  "encSize": 943702,
+  "size": 944322,
+  "encSize": 944338,
   "chunks": 1,
-  "iv": "vfX1o2zJqMUJ4/wz",
-  "sha256": "ecec1e627ab7cf1382405db6eb7756cb4b2fb4b412e9a23b09e1989bd45b1efb"
+  "iv": "U7bByMKe2o/kpjaV",
+  "sha256": "09d07eba7c3822d0ac01360790b599e2a4aac26136ec022b25824ef2b180cd94"
  }
 }

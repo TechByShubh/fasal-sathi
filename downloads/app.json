@@ -1,30 +1,33 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.26",
+ "version": "2.5.27",
  "packed": "2026-12-09",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "GmI6dLRqnDeRXRfIVKJBCw=="
+  "salt": "1CPi27UnqilRf1wOEtbtrg=="
  },
  "check": {
-  "iv": "o/tn7bzewZ52+Qsy",
-  "data": "67K1zBTmNFFxz3gw4x4YII8iXYmVKDkRsL8VZ6SAaltUhg=="
+  "iv": "TkMhvqt9iDObQPcH",
+  "data": "f1PU6auE9J78RaGIVe5H7bAiR+osFrvhr5TeC1KuYfBRkw=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Fixes the update message that kept coming back after updating.",
-   "The PDF window now has its own panel, and the page builds up so you can watch it."
+   "Today's work from the wand right on the home screen.",
+   "No more double wand notifications; the wand card no longer disappears.",
+   "Rain alerts now say when: today or tomorrow."
   ],
   "hi": [
-   "अपडेट के बाद बार-बार आने वाला अपडेट संदेश ठीक किया।",
-   "PDF खिड़की अब अपने पैनल में है, और पेज बनता हुआ दिखता है।"
+   "छड़ी से आज का काम अब होम स्क्रीन पर।",
+   "छड़ी की दो-दो सूचनाएँ अब नहीं; छड़ी का कार्ड अब गायब नहीं होता।",
+   "बारिश की चेतावनी अब बताती है कब: आज या कल।"
   ],
   "mr": [
-   "अपडेटनंतर पुन्हा पुन्हा येणारा अपडेट संदेश दुरुस्त केला.",
-   "PDF खिडकी आता स्वतःच्या पॅनेलमध्ये आहे, आणि पान तयार होताना दिसते."
+   "छडीकडून आजचे काम आता होम स्क्रीनवर.",
+   "छडीच्या दुहेरी सूचना आता नाहीत; छडीचे कार्ड आता गायब होत नाही.",
+   "पावसाचा इशारा आता सांगतो केव्हा: आज की उद्या."
   ]
  },
  "files": [
@@ -32,49 +35,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.26-ARM64.apk",
+   "name": "FasalSathi-2.5.27-ARM64.apk",
    "url": "arm64.zip",
-   "size": 39298181,
-   "encSize": 39298341,
+   "size": 39298185,
+   "encSize": 39298345,
    "chunks": 10,
-   "iv": "hx32aD7HLwx73ISi",
-   "sha256": "b651e759e9d0dfff7a23fa64f86366daef96bf8d06272e1b4256949f77e49849"
+   "iv": "mnSLcKFA4be+k/rh",
+   "sha256": "139f9053200171a4034c2627dd9df0fdf27a239c8a0d9593227e9d89886503a9"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.26-ARMv7.apk",
+   "name": "FasalSathi-2.5.27-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 38248181,
-   "encSize": 38248341,
+   "size": 38297333,
+   "encSize": 38297493,
    "chunks": 10,
-   "iv": "P2c2srPQx9HlpsV9",
-   "sha256": "49536bf9747ed785ef435c4cf583e382552a7b2bda77d27508a2ef155d808906"
+   "iv": "RqDcZYG0XYuT461o",
+   "sha256": "5f2db00410930d3104512b3b98d6683a4574c4997bd859bed446204788c64302"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.26-x86_64.apk",
+   "name": "FasalSathi-2.5.27-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 40887427,
-   "encSize": 40887587,
+   "size": 40952967,
+   "encSize": 40953127,
    "chunks": 10,
-   "iv": "CXSbBrxE6oUK0W4O",
-   "sha256": "e98db0698fd50eb58c5d52805224b46296518a03ff6aa2df58573431bde3d043"
+   "iv": "Q+Waew1mzGQjm0fn",
+   "sha256": "38926c604a3a46a38ce185af3e7518f2366824bab40a5d00ec504dd1ae4e74b8"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.26-Universal.apk",
+   "name": "FasalSathi-2.5.27-Universal.apk",
    "url": "universal.zip",
-   "size": 88107083,
-   "encSize": 88107435,
+   "size": 88221771,
+   "encSize": 88222123,
    "chunks": 22,
-   "iv": "zJ1/bcwGRY+v1xsY",
-   "sha256": "f1a3f3b471cfccfb924e389e99ae17105cbd053f6ab9f465366c1f18fa78eda1"
+   "iv": "B29fPT1CSedn7882",
+   "sha256": "0a4f51f22382bdd6914f8ee89de1e36f0b23adbbab5ece9ffec72cf60fd37d9e"
   }
  ]
 }
