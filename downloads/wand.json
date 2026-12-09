@@ -1,31 +1,31 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.11",
+ "version": "1.0.12",
  "packed": "2026-12-09",
- "notes": "Today's work for the phone's home screen; steadier pages; a limit on live views",
+ "notes": "",
  "notes_i18n": {
-  "hi": "आज का काम (NEXT बटन), बिना इंटरनेट पूरी सलाह और आवाज़, पिछली जाँचें, छड़ी की पूरी जाँच, नए अपडेट की सूचना।",
-  "mr": "आजचे काम (NEXT बटण), इंटरनेटशिवाय पूर्ण सल्ला आणि आवाज, मागील तपासण्या, छडीची पूर्ण तपासणी, नव्या अपडेटची सूचना.",
-  "en": "Today's work for the phone's home screen; steadier pages; a limit on live views"
+  "en": "",
+  "hi": "फ़ोन अब कोड से जुड़ते हैं; ताले वाला, हस्ताक्षरित कनेक्शन; फ़ायरवॉल; आपका डेटा छड़ी पर ताले में; चालू होते समय जाँच; सेटिंग्स में जुड़े फ़ोन।",
+  "mr": "फोन आता कोडने जोडतात; कुलूपबंद, स्वाक्षरीत जोडणी; फायरवॉल; तुमचा डेटा कांडीवर कुलूपबंद; सुरू होताना तपासणी; सेटिंग्जमध्ये जोडलेले फोन."
  },
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "Uql1HZWJ72wOpiQ1iU/KEw=="
+  "salt": "iQX8PWKA+JqQ4gG263b86Q=="
  },
  "check": {
-  "iv": "/AO5MiHPnZxWpsm7",
-  "data": "FmZxbsBD4Bw1L3gFiwyYidjmmju6kwirA85HesAaa91Lyg=="
+  "iv": "Gr4l8/35feOiMvVM",
+  "data": "zSzvLKae7Uh990EDBlK4+9AO7Z+Eqcd79RE2Cnuxljgivg=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 944322,
-  "encSize": 944338,
+  "size": 958486,
+  "encSize": 958502,
   "chunks": 1,
-  "iv": "U7bByMKe2o/kpjaV",
-  "sha256": "09d07eba7c3822d0ac01360790b599e2a4aac26136ec022b25824ef2b180cd94"
+  "iv": "759sjv3JcImWCbZ2",
+  "sha256": "a57ed300540b7799a9d97ac5269ecfd49db84e94bb2c2d9db268c6e8f2bda073"
  }
 }

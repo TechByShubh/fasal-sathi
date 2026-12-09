@@ -1,33 +1,33 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.27",
+ "version": "2.5.28",
  "packed": "2026-12-09",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "1CPi27UnqilRf1wOEtbtrg=="
+  "salt": "0xyTwgVgtJG0CGyILUjkNA=="
  },
  "check": {
-  "iv": "TkMhvqt9iDObQPcH",
-  "data": "f1PU6auE9J78RaGIVe5H7bAiR+osFrvhr5TeC1KuYfBRkw=="
+  "iv": "Sqz8Br9M018Dj+7G",
+  "data": "Xo9rgrhiJqsRUt8dAXkeRCO7hTLOqFhNRBtRJ/tKkMskTA=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Today's work from the wand right on the home screen.",
-   "No more double wand notifications; the wand card no longer disappears.",
-   "Rain alerts now say when: today or tomorrow."
+   "Your phone and wand now pair with a code and talk over an encrypted, signed connection.",
+   "New: Privacy and security in Settings, with the wand's security log and Delete all my data.",
+   "Screenshots are blocked while a pairing code or PIN is on screen."
   ],
   "hi": [
-   "छड़ी से आज का काम अब होम स्क्रीन पर।",
-   "छड़ी की दो-दो सूचनाएँ अब नहीं; छड़ी का कार्ड अब गायब नहीं होता।",
-   "बारिश की चेतावनी अब बताती है कब: आज या कल।"
+   "आपका फ़ोन और छड़ी अब एक कोड से जुड़ते हैं और ताले वाले, हस्ताक्षरित कनेक्शन पर बात करते हैं।",
+   "नया: सेटिंग्स में निजता और सुरक्षा, छड़ी के सुरक्षा रिकॉर्ड और 'मेरा सारा डेटा मिटाएँ' के साथ।",
+   "जोड़ने का कोड या PIN दिखते समय स्क्रीनशॉट नहीं लिया जा सकता।"
   ],
   "mr": [
-   "छडीकडून आजचे काम आता होम स्क्रीनवर.",
-   "छडीच्या दुहेरी सूचना आता नाहीत; छडीचे कार्ड आता गायब होत नाही.",
-   "पावसाचा इशारा आता सांगतो केव्हा: आज की उद्या."
+   "तुमचा फोन आणि कांडी आता एका कोडने जोडतात आणि कुलूपबंद, स्वाक्षरीत जोडणीवर बोलतात.",
+   "नवीन: सेटिंग्जमध्ये गोपनीयता आणि सुरक्षा, कांडीची सुरक्षा नोंद आणि 'माझा सर्व डेटा पुसा' सह.",
+   "जोडणी कोड किंवा PIN दिसत असताना स्क्रीनशॉट घेता येत नाही."
   ]
  },
  "files": [
@@ -35,49 +35,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.27-ARM64.apk",
+   "name": "FasalSathi-2.5.28-ARM64.apk",
    "url": "arm64.zip",
-   "size": 39298185,
-   "encSize": 39298345,
+   "size": 39645609,
+   "encSize": 39645769,
    "chunks": 10,
-   "iv": "mnSLcKFA4be+k/rh",
-   "sha256": "139f9053200171a4034c2627dd9df0fdf27a239c8a0d9593227e9d89886503a9"
+   "iv": "P3Ft/qsS50TDvJLK",
+   "sha256": "fe837d4bea422bfea935a6b1be6f663e15a7baaf4b2b5df7b6341a6cd7bbcc91"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.27-ARMv7.apk",
+   "name": "FasalSathi-2.5.28-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 38297333,
-   "encSize": 38297493,
+   "size": 38644761,
+   "encSize": 38644921,
    "chunks": 10,
-   "iv": "RqDcZYG0XYuT461o",
-   "sha256": "5f2db00410930d3104512b3b98d6683a4574c4997bd859bed446204788c64302"
+   "iv": "LHnJPlYMJ/I5aaN5",
+   "sha256": "7807a655b6e14b4a3586bfd190590c76fc483fb1661d8c53008150aa849a11c9"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.27-x86_64.apk",
+   "name": "FasalSathi-2.5.28-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 40952967,
-   "encSize": 40953127,
+   "size": 41300391,
+   "encSize": 41300551,
    "chunks": 10,
-   "iv": "Q+Waew1mzGQjm0fn",
-   "sha256": "38926c604a3a46a38ce185af3e7518f2366824bab40a5d00ec504dd1ae4e74b8"
+   "iv": "j9qTRA6RlAz05Ugi",
+   "sha256": "4bfa991223a96fe0523c4e7b4fa8ece021ba67c4fe99ed3e788d9568d1965bbb"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.27-Universal.apk",
+   "name": "FasalSathi-2.5.28-Universal.apk",
    "url": "universal.zip",
-   "size": 88221771,
-   "encSize": 88222123,
+   "size": 89224559,
+   "encSize": 89224911,
    "chunks": 22,
-   "iv": "B29fPT1CSedn7882",
-   "sha256": "0a4f51f22382bdd6914f8ee89de1e36f0b23adbbab5ece9ffec72cf60fd37d9e"
+   "iv": "6MZbghuEBVtuD1dJ",
+   "sha256": "5351bb73cdd4a5a30c8c0322f1de8eca44e56868ce2505e100b27a372e4e8771"
   }
  ]
 }
