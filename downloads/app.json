@@ -1,36 +1,30 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.25",
+ "version": "2.5.26",
  "packed": "2026-12-09",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "Eu/emQsRAXivw3upfwA+CQ=="
+  "salt": "GmI6dLRqnDeRXRfIVKJBCw=="
  },
  "check": {
-  "iv": "4P3hi5fwBsYvZNBX",
-  "data": "PLf/w6kEYI+SQHfQ2IfNd0pagK3njso+yo+K7LEC8j0VHA=="
+  "iv": "o/tn7bzewZ52+Qsy",
+  "data": "67K1zBTmNFFxz3gw4x4YII8iXYmVKDkRsL8VZ6SAaltUhg=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "A new report PDF: the wand's photo, a soil score dial, reading bars, in any language you choose.",
-   "Wand health check: test every part of the wand from the phone.",
-   "Alerts when a soil reading starts drifting, with its trend line.",
-   "Read a report aloud on the wand, and a smoother remote: swipe, tap and hold."
+   "Fixes the update message that kept coming back after updating.",
+   "The PDF window now has its own panel, and the page builds up so you can watch it."
   ],
   "hi": [
-   "नई रिपोर्ट PDF: छड़ी की फ़ोटो, मिट्टी स्कोर डायल, रीडिंग बार, आपकी चुनी भाषा में।",
-   "छड़ी की जाँच: फ़ोन से छड़ी का हर हिस्सा जाँचें।",
-   "मिट्टी की रीडिंग बिगड़ने लगे तो चेतावनी, उसकी रेखा के साथ।",
-   "रिपोर्ट छड़ी पर सुनें, और बेहतर रिमोट: स्वाइप, टैप और दबाकर रखें।"
+   "अपडेट के बाद बार-बार आने वाला अपडेट संदेश ठीक किया।",
+   "PDF खिड़की अब अपने पैनल में है, और पेज बनता हुआ दिखता है।"
   ],
   "mr": [
-   "नवा अहवाल PDF: छडीचा फोटो, माती गुण डायल, वाचन पट्ट्या, तुम्ही निवडलेल्या भाषेत.",
-   "छडीची तपासणी: फोनवरून छडीचा प्रत्येक भाग तपासा.",
-   "माती वाचन बिघडू लागल्यास इशारा, त्याच्या रेषेसह.",
-   "अहवाल छडीवर ऐका, आणि सुधारित रिमोट: स्वाइप, टॅप आणि दाबून ठेवा."
+   "अपडेटनंतर पुन्हा पुन्हा येणारा अपडेट संदेश दुरुस्त केला.",
+   "PDF खिडकी आता स्वतःच्या पॅनेलमध्ये आहे, आणि पान तयार होताना दिसते."
   ]
  },
  "files": [
@@ -38,49 +32,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.25-ARM64.apk",
+   "name": "FasalSathi-2.5.26-ARM64.apk",
    "url": "arm64.zip",
    "size": 39298181,
    "encSize": 39298341,
    "chunks": 10,
-   "iv": "snKl00choe8HuiwA",
-   "sha256": "f65909dee7f3f104e8934c15fa991a563798e71fcd6086bf1b26776ce53120a1"
+   "iv": "hx32aD7HLwx73ISi",
+   "sha256": "b651e759e9d0dfff7a23fa64f86366daef96bf8d06272e1b4256949f77e49849"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.25-ARMv7.apk",
+   "name": "FasalSathi-2.5.26-ARMv7.apk",
    "url": "armv7.zip",
    "size": 38248181,
    "encSize": 38248341,
    "chunks": 10,
-   "iv": "HEBUGDw3gKHgDkbF",
-   "sha256": "79bb449e610c83c9a23677d2b598b79cf20960712865ba132f86d4b96726d2ea"
+   "iv": "P2c2srPQx9HlpsV9",
+   "sha256": "49536bf9747ed785ef435c4cf583e382552a7b2bda77d27508a2ef155d808906"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.25-x86_64.apk",
+   "name": "FasalSathi-2.5.26-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 40887431,
-   "encSize": 40887591,
+   "size": 40887427,
+   "encSize": 40887587,
    "chunks": 10,
-   "iv": "ngqlKGeotl/gWevf",
-   "sha256": "93726a1ee4950bf085237a2045356e5fa04c42b8af9d6244f7a2134383a85fe8"
+   "iv": "CXSbBrxE6oUK0W4O",
+   "sha256": "e98db0698fd50eb58c5d52805224b46296518a03ff6aa2df58573431bde3d043"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.25-Universal.apk",
+   "name": "FasalSathi-2.5.26-Universal.apk",
    "url": "universal.zip",
    "size": 88107083,
    "encSize": 88107435,
    "chunks": 22,
-   "iv": "xiCdFI7a+VtkIuHC",
-   "sha256": "9cadf55fb191c5179333b9b1b648e4d086485766cea6a708014cac529a8792c5"
+   "iv": "zJ1/bcwGRY+v1xsY",
+   "sha256": "f1a3f3b471cfccfb924e389e99ae17105cbd053f6ab9f465366c1f18fa78eda1"
   }
  ]
 }
