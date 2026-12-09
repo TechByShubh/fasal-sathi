@@ -1,33 +1,33 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.28",
- "packed": "2026-12-09",
+ "version": "2.5.29",
+ "packed": "2026-12-10",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "0xyTwgVgtJG0CGyILUjkNA=="
+  "salt": "dL9JKy9mherWhgxMB4Gg4Q=="
  },
  "check": {
-  "iv": "Sqz8Br9M018Dj+7G",
-  "data": "Xo9rgrhiJqsRUt8dAXkeRCO7hTLOqFhNRBtRJ/tKkMskTA=="
+  "iv": "rUT0n3aZhYX1+YIw",
+  "data": "tIAg05+ptlWPXhvvFWVU3i8zqsXqBk11rl5xIqHfOfPgvg=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Your phone and wand now pair with a code and talk over an encrypted, signed connection.",
-   "New: Privacy and security in Settings, with the wand's security log and Delete all my data.",
-   "Screenshots are blocked while a pairing code or PIN is on screen."
+   "The Live wand is now drawn by the phone itself: smooth, instant, with the tractor film.",
+   "Hold the middle key in the app like the real one: the wand shows the hold, cancels at 3 s, power menu at 7 s.",
+   "Only one phone can use the wand at a time; the app says when another phone has it, and pairs again by itself if needed."
   ],
   "hi": [
-   "आपका फ़ोन और छड़ी अब एक कोड से जुड़ते हैं और ताले वाले, हस्ताक्षरित कनेक्शन पर बात करते हैं।",
-   "नया: सेटिंग्स में निजता और सुरक्षा, छड़ी के सुरक्षा रिकॉर्ड और 'मेरा सारा डेटा मिटाएँ' के साथ।",
-   "जोड़ने का कोड या PIN दिखते समय स्क्रीनशॉट नहीं लिया जा सकता।"
+   "लाइव छड़ी अब फ़ोन ख़ुद बनाता है: स्मूथ, तुरंत, ट्रैक्टर वीडियो के साथ।",
+   "ऐप में बीच का बटन असली की तरह दबाकर रखें: छड़ी होल्ड दिखाती है, 3 सेकंड पर रद्द, 7 सेकंड पर पावर मेनू।",
+   "एक समय में एक ही फ़ोन छड़ी चला सकता है; दूसरा फ़ोन जुड़ा हो तो ऐप बताता है, और ज़रूरत हो तो ख़ुद फिर से जोड़ता है।"
   ],
   "mr": [
-   "तुमचा फोन आणि कांडी आता एका कोडने जोडतात आणि कुलूपबंद, स्वाक्षरीत जोडणीवर बोलतात.",
-   "नवीन: सेटिंग्जमध्ये गोपनीयता आणि सुरक्षा, कांडीची सुरक्षा नोंद आणि 'माझा सर्व डेटा पुसा' सह.",
-   "जोडणी कोड किंवा PIN दिसत असताना स्क्रीनशॉट घेता येत नाही."
+   "लाइव्ह कांडी आता फोन स्वतः काढतो: स्मूथ, लगेच, ट्रॅक्टर व्हिडिओसह.",
+   "ॲपमध्ये मधले बटण खऱ्यासारखे दाबून ठेवा: कांडी होल्ड दाखवते, 3 सेकंदांनी रद्द, 7 सेकंदांनी पॉवर मेनू.",
+   "एका वेळी एकच फोन कांडी वापरू शकतो; दुसरा फोन जोडलेला असेल तर ॲप सांगते, आणि गरज असल्यास स्वतः पुन्हा जोडते."
   ]
  },
  "files": [
@@ -35,49 +35,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.28-ARM64.apk",
+   "name": "FasalSathi-2.5.29-ARM64.apk",
    "url": "arm64.zip",
-   "size": 39645609,
-   "encSize": 39645769,
+   "size": 39776905,
+   "encSize": 39777065,
    "chunks": 10,
-   "iv": "P3Ft/qsS50TDvJLK",
-   "sha256": "fe837d4bea422bfea935a6b1be6f663e15a7baaf4b2b5df7b6341a6cd7bbcc91"
+   "iv": "ZwY+4RltGkQGlbTZ",
+   "sha256": "063d6aefcf9033c046d2401b54b89630d63ccd78417c6c3d8fc673c3d57676ee"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.28-ARMv7.apk",
+   "name": "FasalSathi-2.5.29-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 38644761,
-   "encSize": 38644921,
+   "size": 38776057,
+   "encSize": 38776217,
    "chunks": 10,
-   "iv": "LHnJPlYMJ/I5aaN5",
-   "sha256": "7807a655b6e14b4a3586bfd190590c76fc483fb1661d8c53008150aa849a11c9"
+   "iv": "xlQ+QCG2JsZJkBn4",
+   "sha256": "9db00ff259c0953de8f2a24eee052ce90bfdc4d8a5da7386c1c61037aa4e56e1"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.28-x86_64.apk",
+   "name": "FasalSathi-2.5.29-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 41300391,
-   "encSize": 41300551,
+   "size": 41366151,
+   "encSize": 41366311,
    "chunks": 10,
-   "iv": "j9qTRA6RlAz05Ugi",
-   "sha256": "4bfa991223a96fe0523c4e7b4fa8ece021ba67c4fe99ed3e788d9568d1965bbb"
+   "iv": "jIFRMydoUqII0PdS",
+   "sha256": "598fb9dbaa6816ff48e5f156b7d7f86b571f01146a70169e9bf222889015f39c"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.28-Universal.apk",
+   "name": "FasalSathi-2.5.29-Universal.apk",
    "url": "universal.zip",
-   "size": 89224559,
-   "encSize": 89224911,
+   "size": 89552463,
+   "encSize": 89552815,
    "chunks": 22,
-   "iv": "6MZbghuEBVtuD1dJ",
-   "sha256": "5351bb73cdd4a5a30c8c0322f1de8eca44e56868ce2505e100b27a372e4e8771"
+   "iv": "dgG/k+JTgeCWxIGs",
+   "sha256": "0908f6ac399c6ef4b094ae1d91817f454bf0ac71e1245f4ce5af5c6303683b86"
   }
  ]
 }
