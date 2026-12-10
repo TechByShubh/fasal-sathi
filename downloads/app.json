@@ -1,33 +1,30 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.29",
+ "version": "2.5.30",
  "packed": "2026-12-10",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "dL9JKy9mherWhgxMB4Gg4Q=="
+  "salt": "0Qs+rhE98bdF5NDpdFnAig=="
  },
  "check": {
-  "iv": "rUT0n3aZhYX1+YIw",
-  "data": "tIAg05+ptlWPXhvvFWVU3i8zqsXqBk11rl5xIqHfOfPgvg=="
+  "iv": "3dAeGGWEZISjJGXx",
+  "data": "Kcc9Z1umd2TfikaS0Pd1cM54xeFnH+GbhJyq+3yr8BXdDw=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "The Live wand is now drawn by the phone itself: smooth, instant, with the tractor film.",
-   "Hold the middle key in the app like the real one: the wand shows the hold, cancels at 3 s, power menu at 7 s.",
-   "Only one phone can use the wand at a time; the app says when another phone has it, and pairs again by itself if needed."
+   "Today's work moved to the Wand tab as a field almanac: the real sky of this hour, task cards to tick off.",
+   "Cleaner Home and Settings; the Live wand shows the Ask key on answers."
   ],
   "hi": [
-   "लाइव छड़ी अब फ़ोन ख़ुद बनाता है: स्मूथ, तुरंत, ट्रैक्टर वीडियो के साथ।",
-   "ऐप में बीच का बटन असली की तरह दबाकर रखें: छड़ी होल्ड दिखाती है, 3 सेकंड पर रद्द, 7 सेकंड पर पावर मेनू।",
-   "एक समय में एक ही फ़ोन छड़ी चला सकता है; दूसरा फ़ोन जुड़ा हो तो ऐप बताता है, और ज़रूरत हो तो ख़ुद फिर से जोड़ता है।"
+   "आज का काम अब छड़ी टैब में, खेत पंचांग की तरह: इस घड़ी का असली आसमान, काम के कार्ड जिन पर निशान लगाएँ।",
+   "होम और सेटिंग्स और साफ़; लाइव छड़ी में जवाब पर पूछें बटन।"
   ],
   "mr": [
-   "लाइव्ह कांडी आता फोन स्वतः काढतो: स्मूथ, लगेच, ट्रॅक्टर व्हिडिओसह.",
-   "ॲपमध्ये मधले बटण खऱ्यासारखे दाबून ठेवा: कांडी होल्ड दाखवते, 3 सेकंदांनी रद्द, 7 सेकंदांनी पॉवर मेनू.",
-   "एका वेळी एकच फोन कांडी वापरू शकतो; दुसरा फोन जोडलेला असेल तर ॲप सांगते, आणि गरज असल्यास स्वतः पुन्हा जोडते."
+   "आजचे काम आता कांडी टॅबमध्ये, शेत पंचांगासारखे: या वेळेचे खरे आकाश, खूण करता येणारी कामाची कार्डे.",
+   "होम आणि सेटिंग्ज अधिक स्वच्छ; लाइव्ह कांडीत उत्तरावर विचारा बटण."
   ]
  },
  "files": [
@@ -35,49 +32,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.29-ARM64.apk",
+   "name": "FasalSathi-2.5.30-ARM64.apk",
    "url": "arm64.zip",
-   "size": 39776905,
-   "encSize": 39777065,
+   "size": 39777261,
+   "encSize": 39777421,
    "chunks": 10,
-   "iv": "ZwY+4RltGkQGlbTZ",
-   "sha256": "063d6aefcf9033c046d2401b54b89630d63ccd78417c6c3d8fc673c3d57676ee"
+   "iv": "eU5MMAgE7joVpPAM",
+   "sha256": "acb50be993a743ecf7dc3af48fee8a09fcff3e65dc24871f8c6ea3cdcb64f130"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.29-ARMv7.apk",
+   "name": "FasalSathi-2.5.30-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 38776057,
-   "encSize": 38776217,
+   "size": 38792797,
+   "encSize": 38792957,
    "chunks": 10,
-   "iv": "xlQ+QCG2JsZJkBn4",
-   "sha256": "9db00ff259c0953de8f2a24eee052ce90bfdc4d8a5da7386c1c61037aa4e56e1"
+   "iv": "5jvZkh7/RxKDf2ZP",
+   "sha256": "ab4e301d587513f95d5625d4206f5db92f17f9dcbd5aedea4fb18511bd9e8be4"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.29-x86_64.apk",
+   "name": "FasalSathi-2.5.30-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 41366151,
-   "encSize": 41366311,
+   "size": 41366507,
+   "encSize": 41366667,
    "chunks": 10,
-   "iv": "jIFRMydoUqII0PdS",
-   "sha256": "598fb9dbaa6816ff48e5f156b7d7f86b571f01146a70169e9bf222889015f39c"
+   "iv": "p8/oFznOhgssG4z9",
+   "sha256": "452e5306632d26b62e537bc9c8718773b0b384c8d5960338005750b85fbc2762"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.29-Universal.apk",
+   "name": "FasalSathi-2.5.30-Universal.apk",
    "url": "universal.zip",
-   "size": 89552463,
-   "encSize": 89552815,
+   "size": 89569203,
+   "encSize": 89569555,
    "chunks": 22,
-   "iv": "dgG/k+JTgeCWxIGs",
-   "sha256": "0908f6ac399c6ef4b094ae1d91817f454bf0ac71e1245f4ce5af5c6303683b86"
+   "iv": "496K3HFNbSWvU+rn",
+   "sha256": "ae238a2f25d75efbfb925f30fe4ffce1f07dd582f45491458ef74e83fc835b1e"
   }
  ]
 }
