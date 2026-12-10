@@ -1,30 +1,30 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.30",
+ "version": "2.5.31",
  "packed": "2026-12-10",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "0Qs+rhE98bdF5NDpdFnAig=="
+  "salt": "baXh0O0bFRJJET+UwkcrTQ=="
  },
  "check": {
-  "iv": "3dAeGGWEZISjJGXx",
-  "data": "Kcc9Z1umd2TfikaS0Pd1cM54xeFnH+GbhJyq+3yr8BXdDw=="
+  "iv": "FD7+O4PHtthZCp0C",
+  "data": "xtqUgcyHXuvUpv6/WavOstYJsmcyspI9J3cUTVwyw64cfA=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Today's work moved to the Wand tab as a field almanac: the real sky of this hour, task cards to tick off.",
-   "Cleaner Home and Settings; the Live wand shows the Ask key on answers."
+   "Live wand: no more jumping back and forth when you press keys quickly.",
+   "The tractor film plays on without restarting; the old screen no longer flashes in between."
   ],
   "hi": [
-   "आज का काम अब छड़ी टैब में, खेत पंचांग की तरह: इस घड़ी का असली आसमान, काम के कार्ड जिन पर निशान लगाएँ।",
-   "होम और सेटिंग्स और साफ़; लाइव छड़ी में जवाब पर पूछें बटन।"
+   "लाइव छड़ी: जल्दी-जल्दी बटन दबाने पर अब आगे-पीछे कूदना नहीं।",
+   "ट्रैक्टर वीडियो बिना दोबारा शुरू हुए चलता है; बीच में पुरानी स्क्रीन अब नहीं दिखती।"
   ],
   "mr": [
-   "आजचे काम आता कांडी टॅबमध्ये, शेत पंचांगासारखे: या वेळेचे खरे आकाश, खूण करता येणारी कामाची कार्डे.",
-   "होम आणि सेटिंग्ज अधिक स्वच्छ; लाइव्ह कांडीत उत्तरावर विचारा बटण."
+   "लाइव्ह कांडी: पटापट बटणे दाबल्यावर आता मागे-पुढे उडी नाही.",
+   "ट्रॅक्टर व्हिडिओ पुन्हा सुरू न होता चालतो; मधेच जुनी स्क्रीन आता दिसत नाही."
   ]
  },
  "files": [
@@ -32,49 +32,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.30-ARM64.apk",
+   "name": "FasalSathi-2.5.31-ARM64.apk",
    "url": "arm64.zip",
    "size": 39777261,
    "encSize": 39777421,
    "chunks": 10,
-   "iv": "eU5MMAgE7joVpPAM",
-   "sha256": "acb50be993a743ecf7dc3af48fee8a09fcff3e65dc24871f8c6ea3cdcb64f130"
+   "iv": "zHqb5foh8gd/bKI9",
+   "sha256": "50bde99fde2104b2341942f81445094bba137a457c8551fb6975e11f4789d722"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.30-ARMv7.apk",
+   "name": "FasalSathi-2.5.31-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 38792797,
-   "encSize": 38792957,
+   "size": 38809181,
+   "encSize": 38809341,
    "chunks": 10,
-   "iv": "5jvZkh7/RxKDf2ZP",
-   "sha256": "ab4e301d587513f95d5625d4206f5db92f17f9dcbd5aedea4fb18511bd9e8be4"
+   "iv": "vGT8sg6cSIVv5e8g",
+   "sha256": "8e37d9077dbe8037397d4ec285cd48220dee6dac9260f34a5ca0a4ca696dbe0e"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.30-x86_64.apk",
+   "name": "FasalSathi-2.5.31-x86_64.apk",
    "url": "x86_64.zip",
    "size": 41366507,
    "encSize": 41366667,
    "chunks": 10,
-   "iv": "p8/oFznOhgssG4z9",
-   "sha256": "452e5306632d26b62e537bc9c8718773b0b384c8d5960338005750b85fbc2762"
+   "iv": "/Q4Pg4cthZB+wGIP",
+   "sha256": "22e969e57dc56a59e260a26dec95d05737f14f78767acae07c00c5e85c75e4c1"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.30-Universal.apk",
+   "name": "FasalSathi-2.5.31-Universal.apk",
    "url": "universal.zip",
-   "size": 89569203,
-   "encSize": 89569555,
+   "size": 89585583,
+   "encSize": 89585935,
    "chunks": 22,
-   "iv": "496K3HFNbSWvU+rn",
-   "sha256": "ae238a2f25d75efbfb925f30fe4ffce1f07dd582f45491458ef74e83fc835b1e"
+   "iv": "M39XA8HZlL2wPWVB",
+   "sha256": "6ecb3dbaf79864e73da6bcdbf5924f8905be6859340f3465383052f27425a990"
   }
  ]
 }
