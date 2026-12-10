@@ -1,30 +1,33 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.31",
+ "version": "2.5.32",
  "packed": "2026-12-10",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "baXh0O0bFRJJET+UwkcrTQ=="
+  "salt": "VQl+LOyc9eZwQQE6tvXJmw=="
  },
  "check": {
-  "iv": "FD7+O4PHtthZCp0C",
-  "data": "xtqUgcyHXuvUpv6/WavOstYJsmcyspI9J3cUTVwyw64cfA=="
+  "iv": "MPLVz7lcy6pZw+wW",
+  "data": "VeSk6F1USvFS+7oqJ51cyCSacSkJb9nAb1RqBfNB6K4lIA=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Live wand: no more jumping back and forth when you press keys quickly.",
-   "The tractor film plays on without restarting; the old screen no longer flashes in between."
+   "Today's work is a living field now: the sky of this hour, rain, birds and swaying wheat, with tasks on glass that bends light.",
+   "Glass that bends light also on the tab bar and on Home.",
+   "Fixed translations: Dogri, Santali, Manipuri and Konkani had words in other languages."
   ],
   "hi": [
-   "लाइव छड़ी: जल्दी-जल्दी बटन दबाने पर अब आगे-पीछे कूदना नहीं।",
-   "ट्रैक्टर वीडियो बिना दोबारा शुरू हुए चलता है; बीच में पुरानी स्क्रीन अब नहीं दिखती।"
+   "आज का काम अब एक जीता-जागता खेत है: इस घड़ी का आसमान, बारिश, पंछी और लहराती गेहूँ, काम रोशनी मोड़ने वाले काँच पर।",
+   "रोशनी मोड़ने वाला काँच टैब बार और होम पर भी।",
+   "अनुवाद ठीक किए: डोगरी, संथाली, मणिपुरी और कोंकणी में दूसरी भाषाओं के शब्द थे।"
   ],
   "mr": [
-   "लाइव्ह कांडी: पटापट बटणे दाबल्यावर आता मागे-पुढे उडी नाही.",
-   "ट्रॅक्टर व्हिडिओ पुन्हा सुरू न होता चालतो; मधेच जुनी स्क्रीन आता दिसत नाही."
+   "आजचे काम आता जिवंत शेत आहे: या वेळेचे आकाश, पाऊस, पक्षी आणि डोलणारा गहू, कामे प्रकाश वाकवणाऱ्या काचेवर.",
+   "प्रकाश वाकवणारी काच टॅब बार आणि होमवरही.",
+   "भाषांतरे दुरुस्त: डोगरी, संथाली, मणिपुरी आणि कोंकणीत इतर भाषांचे शब्द होते."
   ]
  },
  "files": [
@@ -32,49 +35,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.31-ARM64.apk",
+   "name": "FasalSathi-2.5.32-ARM64.apk",
    "url": "arm64.zip",
-   "size": 39777261,
-   "encSize": 39777421,
+   "size": 39830320,
+   "encSize": 39830480,
    "chunks": 10,
-   "iv": "zHqb5foh8gd/bKI9",
-   "sha256": "50bde99fde2104b2341942f81445094bba137a457c8551fb6975e11f4789d722"
+   "iv": "JTqWwBPRmfhB5tEl",
+   "sha256": "12bd7f4448053c1cbf61df1fbd7217ef45d9285345030aef38eca74e53062c3a"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.31-ARMv7.apk",
+   "name": "FasalSathi-2.5.32-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 38809181,
-   "encSize": 38809341,
+   "size": 38911392,
+   "encSize": 38911552,
    "chunks": 10,
-   "iv": "vGT8sg6cSIVv5e8g",
-   "sha256": "8e37d9077dbe8037397d4ec285cd48220dee6dac9260f34a5ca0a4ca696dbe0e"
+   "iv": "gJD6uEOTlu4hoJpT",
+   "sha256": "b040b37e84033ec96834eeb42c894b704edf419e0a4bbbd5b05279d369b85c60"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.31-x86_64.apk",
+   "name": "FasalSathi-2.5.32-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 41366507,
-   "encSize": 41366667,
+   "size": 41485102,
+   "encSize": 41485262,
    "chunks": 10,
-   "iv": "/Q4Pg4cthZB+wGIP",
-   "sha256": "22e969e57dc56a59e260a26dec95d05737f14f78767acae07c00c5e85c75e4c1"
+   "iv": "8k11t5jh1yi0h94A",
+   "sha256": "ad0a01be0b55104c43ab027faa637d480acd6c6d4cc16b84925c837f5dfda757"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.31-Universal.apk",
+   "name": "FasalSathi-2.5.32-Universal.apk",
    "url": "universal.zip",
-   "size": 89585583,
-   "encSize": 89585935,
+   "size": 89753334,
+   "encSize": 89753686,
    "chunks": 22,
-   "iv": "M39XA8HZlL2wPWVB",
-   "sha256": "6ecb3dbaf79864e73da6bcdbf5924f8905be6859340f3465383052f27425a990"
+   "iv": "isN1bzmhncG1Xj9q",
+   "sha256": "d017a4a9678bc2f4f03182d491f006f5049ce07429f089cb153da6ad81a8a086"
   }
  ]
 }
