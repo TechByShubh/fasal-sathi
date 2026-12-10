@@ -1,27 +1,33 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.33",
+ "version": "2.5.34",
  "packed": "2026-12-10",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "lPfeJC6t64P+J2gGdnxnKA=="
+  "salt": "/ECu102LsWoR/3Ml6qfORQ=="
  },
  "check": {
-  "iv": "+WCKvmqf6+i2b/E7",
-  "data": "qL8jfke77Xix7gyermjmk8QYXSUjueRh15TFsMI1UDEx6g=="
+  "iv": "lwrMsTrSk13YxcIJ",
+  "data": "UFupJZWXS07QzbQfHVvUgDEc+TBGarE1hayVAXW3ZVUl0Q=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "More glass that bends light: round buttons, messages, the camera's buttons, the demo video's controls and the main screen keys."
+   "Cards are no longer flat: each is a slab lit from above, with a glowing edge and faint soil-map lines.",
+   "Every tab lives in its own light: green for the field, blue for the wand, warm for the profile.",
+   "Language tiles, sheets and buttons get the same finish."
   ],
   "hi": [
-   "रोशनी मोड़ने वाला काँच और जगह: गोल बटन, संदेश, कैमरे के बटन, डेमो वीडियो के बटन और होम की कुंजियाँ।"
+   "कार्ड अब सपाट नहीं: हर कार्ड ऊपर से रोशन पट्टी है, चमकता किनारा और मिट्टी के नक्शे जैसी हल्की रेखाएँ।",
+   "हर टैब की अपनी रोशनी: खेत के लिए हरी, छड़ी के लिए नीली, प्रोफ़ाइल के लिए गुनगुनी।",
+   "भाषा के खाने, नीचे से खुलने वाले पन्ने और बटन भी वैसे ही।"
   ],
   "mr": [
-   "प्रकाश वाकवणारी काच आणखी ठिकाणी: गोल बटणे, संदेश, कॅमेऱ्याची बटणे, डेमो व्हिडिओची बटणे आणि होमवरील कळा."
+   "कार्ड आता सपाट नाहीत: प्रत्येक कार्ड वरून उजळलेली पाटी आहे, चमकणारी कड आणि मातीच्या नकाशासारख्या हलक्या रेषा.",
+   "प्रत्येक टॅबचा स्वतःचा प्रकाश: शेतासाठी हिरवा, छडीसाठी निळा, प्रोफाइलसाठी उबदार.",
+   "भाषेचे चौकोन, खालून उघडणारी पाने आणि बटणेही तशीच."
   ]
  },
  "files": [
@@ -29,49 +35,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.33-ARM64.apk",
+   "name": "FasalSathi-2.5.34-ARM64.apk",
    "url": "arm64.zip",
-   "size": 39830320,
-   "encSize": 39830480,
+   "size": 39895856,
+   "encSize": 39896016,
    "chunks": 10,
-   "iv": "KnWZ574Ol+KOuVFk",
-   "sha256": "8ece48485708b2e66df23a4c6fe47b80cec6920a0aa5b5dff7c3f84f49aef916"
+   "iv": "WxViza90f+4Ux61K",
+   "sha256": "4070b9424eb8b2c89873bce7cc5296836f76513a3becfc61950c08dd9f388686"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.33-ARMv7.apk",
+   "name": "FasalSathi-2.5.34-ARMv7.apk",
    "url": "armv7.zip",
    "size": 38911392,
    "encSize": 38911552,
    "chunks": 10,
-   "iv": "RaPb8ZEUkPZglt91",
-   "sha256": "ea446327cdca274f6b14b625552979f88f458a8c16e09de3fdffa8360a293d6d"
+   "iv": "nJ5ACvTApgVEZBft",
+   "sha256": "dd968d8097e95c77b1f597a4a761f1d39ffb822e88614b1cd34c566a27a2e1cf"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.33-x86_64.apk",
+   "name": "FasalSathi-2.5.34-x86_64.apk",
    "url": "x86_64.zip",
    "size": 41485102,
    "encSize": 41485262,
    "chunks": 10,
-   "iv": "WFYCU3LRnaXMVi7X",
-   "sha256": "72365c37151bb09d8879f34985566e240c8139539e033f23edc648deaf156df6"
+   "iv": "kYg3U6JZn7i1WvcP",
+   "sha256": "d483a3578f2b9424b284b375f92594883313ce1c7c4c6f237771294f94fd9ca0"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.33-Universal.apk",
+   "name": "FasalSathi-2.5.34-Universal.apk",
    "url": "universal.zip",
-   "size": 89753330,
-   "encSize": 89753682,
+   "size": 89818870,
+   "encSize": 89819222,
    "chunks": 22,
-   "iv": "qAv0/SwF1KRQJ1Ji",
-   "sha256": "8d4d0c5b4708e50acd06d3a0df1c80835d7d98371b06e05372d6b66c582c79d8"
+   "iv": "XSAcN1uuLOF3k9tt",
+   "sha256": "ebd70126839e7cb760526954b9ff37f16eb96bf62de46e7554c473af9e65f8f7"
   }
  ]
 }
