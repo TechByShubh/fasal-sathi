@@ -1,31 +1,31 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.28",
+ "version": "1.0.29",
  "packed": "2026-12-15",
- "notes": "Every spoken language now has backup voices and never falls silent (Russian fixed); an offline voice when there is no internet; faster, steadier AI answers and translations checked for the right script.",
+ "notes": "Another phone is told which farmer is using the wand, not the phone's pairing name.",
  "notes_i18n": {
-  "en": "Every spoken language now has backup voices and never falls silent (Russian fixed); an offline voice when there is no internet; faster, steadier AI answers and translations checked for the right script.",
-  "hi": "हर भाषा के लिए अब बैकअप आवाज़ें हैं, छड़ी कभी चुप नहीं रहती (रूसी ठीक); इंटरनेट न हो तब भी आवाज़; AI जवाब तेज़ और भरोसेमंद, और अनुवाद की लिपि जाँची जाती है।",
-  "mr": "प्रत्येक भाषेसाठी आता बॅकअप आवाज आहेत, कांडी कधीही गप्प राहत नाही (रशियन दुरुस्त); इंटरनेट नसतानाही आवाज; AI उत्तरे जलद आणि विश्वासार्ह, आणि भाषांतराची लिपी तपासली जाते."
+  "en": "Another phone is told which farmer is using the wand, not the phone's pairing name.",
+  "hi": "दूसरे फ़ोन को अब दिखता है कि कौन सा किसान छड़ी इस्तेमाल कर रहा है।",
+  "mr": "दुसऱ्या फोनला आता कळते की कोणता शेतकरी कांडी वापरत आहे."
  },
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "h5Kw5ukJoTQeTmzBgunHoA=="
+  "salt": "YQzFPvVnJ4bi6x+LBsbKug=="
  },
  "check": {
-  "iv": "r2t/wtnukYlZLV2c",
-  "data": "R8VAYtH2AmSOmaWCC/IeSiaAokHyhOet5aOnnE7/iADtfA=="
+  "iv": "YR/h2iva/rjs1TF2",
+  "data": "W24gQ31dz2AWZ7iPgtyx0ksxQK1hPnRnxS6WSZdaohW1uw=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 981417,
-  "encSize": 981433,
+  "size": 981617,
+  "encSize": 981633,
   "chunks": 1,
-  "iv": "jDUSWEaoEAkYoB4e",
-  "sha256": "c03127accb5a1ff1fb6fba00996049c3c3ebd4ad582a041592e9e05701e3f6a8"
+  "iv": "nKuuTqoMQIHcqf9R",
+  "sha256": "27e557507f77700bbdf9ec2dd99a400963d0d8100f01850ce66d8f9bfaeaca9c"
  }
 }

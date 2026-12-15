@@ -1,36 +1,27 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.39",
+ "version": "2.5.40",
  "packed": "2026-12-15",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "i2JnpjoLP4BFGLdTpgp0Ag=="
+  "salt": "o1x7UaEt1vRw8gaROzhlWg=="
  },
  "check": {
-  "iv": "VBGGQeL8Ber/fyMM",
-  "data": "Mc/mlKnnXhi++QW+LgRtIZAMnvAThflA4y8oNBl8n/n/hg=="
+  "iv": "w7D13I42THdj0Pjq",
+  "data": "nI5xAVQb4ZtliBDxvVtU7oiHYgH7n6KzjnJq3quNaNEYHg=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "When another phone is using the wand, the app says so steadily and takes over by itself, instead of flickering back to Find.",
-   "Clearer when the probe is in air or dry soil, and every nutrient is marked measured, estimated or missing.",
-   "Wand updates carry on across reconnects, and the camera hands over to the wand cleanly.",
-   "Unpairing now asks first, and Profile no longer shows an empty list."
+   "When another phone has the wand, it now names the farmer selected there, not the phone's paired name."
   ],
   "hi": [
-   "जब दूसरा फ़ोन छड़ी चला रहा हो, ऐप यह साफ़ बताता है और बाद में खुद जुड़ जाता है; अब 'छड़ी खोजें' पर बार-बार नहीं लौटता।",
-   "प्रोब हवा या सूखी मिट्टी में हो तो साफ़ संदेश, और हर पोषक तत्व पर लिखा है: मापा गया, अनुमान या उपलब्ध नहीं।",
-   "दोबारा जुड़ने पर भी छड़ी का अपडेट चलता रहता है, और कैमरा छड़ी को ठीक से सौंपा जाता है।",
-   "फ़ोन अलग करने से पहले अब पूछा जाता है, और प्रोफ़ाइल में खाली सूची नहीं दिखती।"
+   "जब छड़ी दूसरे फ़ोन पर हो, तो अब वहाँ चुने गए किसान का नाम दिखता है, फ़ोन का जोड़ा गया नाम नहीं।"
   ],
   "mr": [
-   "दुसरा फोन कांडी वापरत असताना ॲप ते स्पष्ट सांगते आणि नंतर आपोआप जोडते; आता 'कांडी शोधा' वर पुन्हा पुन्हा परत जात नाही.",
-   "प्रोब हवेत किंवा कोरड्या मातीत असल्यास स्पष्ट संदेश, आणि प्रत्येक पोषक घटकावर लिहिलेले: मोजलेले, अंदाज किंवा उपलब्ध नाही.",
-   "पुन्हा जोडल्यावरही कांडीचे अपडेट चालू राहते, आणि कॅमेरा कांडीकडे नीट सोपवला जातो.",
-   "फोन वेगळा करण्यापूर्वी आता विचारले जाते, आणि प्रोफाइलमध्ये रिकामी यादी दिसत नाही."
+   "कांडी दुसऱ्या फोनवर असताना, आता तिथे निवडलेल्या शेतकऱ्याचे नाव दिसते, फोनचे जोडलेले नाव नाही."
   ]
  },
  "files": [
@@ -38,49 +29,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.39-ARM64.apk",
+   "name": "FasalSathi-2.5.40-ARM64.apk",
    "url": "arm64.zip",
    "size": 39895856,
    "encSize": 39896016,
    "chunks": 10,
-   "iv": "0fcHPz2EUQtllyeg",
-   "sha256": "7006254e5e7d5f3113fb24ee68c920943aad0c3e08da0af6e9755b6ae1274c0c"
+   "iv": "jyo29PSN9QHxbXvd",
+   "sha256": "81a9379db90bb5215171e16632ac619e4f1f2ab3c5d690bbaf0c2386ba7d7b31"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.39-ARMv7.apk",
+   "name": "FasalSathi-2.5.40-ARMv7.apk",
    "url": "armv7.zip",
    "size": 38960544,
    "encSize": 38960704,
    "chunks": 10,
-   "iv": "lqvbjOtHKC007cFi",
-   "sha256": "69094d3844a93e1bc895aa9aba8a3e8126d1919433a0defe3430c38c3ab1b952"
+   "iv": "OK44riV+ULuE2/BO",
+   "sha256": "2727f9c69a001a4ce17fbbb95bdb3e31b96ec415d007fc307970d55bbf83ff08"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.39-x86_64.apk",
+   "name": "FasalSathi-2.5.40-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 41485102,
-   "encSize": 41485262,
+   "size": 41485106,
+   "encSize": 41485266,
    "chunks": 10,
-   "iv": "an85c3OK1ybwbsID",
-   "sha256": "870574bf405a029f45899d13561b3a799655c9bf20d34dea28b7537dacfd0523"
+   "iv": "7z0yamiguXCEZj6M",
+   "sha256": "df6d4491815899f84bd2ccaaea6cd051f8c0e2e3ca1281c09e4c9827b2c21f23"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.39-Universal.apk",
+   "name": "FasalSathi-2.5.40-Universal.apk",
    "url": "universal.zip",
    "size": 89868022,
    "encSize": 89868374,
    "chunks": 22,
-   "iv": "FUetm1lZ46Ul7xAp",
-   "sha256": "e1683704059f1a3fd04e837001b5bd1be0f7e8d07c63571de803caebf32ede16"
+   "iv": "06N+am2FTuVAnh9Q",
+   "sha256": "ece83bde4fa2d01c324d9b40c47ea0f0726087dcc89215551659cbcf68bdb95b"
   }
  ]
 }
