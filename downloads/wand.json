@@ -1,31 +1,31 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.26",
+ "version": "1.0.28",
  "packed": "2026-12-15",
- "notes": "Smoother small screen with a new start-up animation, a clean goodbye when switching off, steadier light colours, quicker phone handover and many fixes.",
+ "notes": "Every spoken language now has backup voices and never falls silent (Russian fixed); an offline voice when there is no internet; faster, steadier AI answers and translations checked for the right script.",
  "notes_i18n": {
-  "en": "Smoother small screen with a new start-up animation, a clean goodbye when switching off, steadier light colours, quicker phone handover and many fixes.",
-  "hi": "छोटी स्क्रीन अब साफ़ बदलती है और चालू होते समय नया एनिमेशन दिखाती है; बंद करते समय साफ़ विदाई; रोशनी के रंग स्थिर; फ़ोन बदलना आसान; और कई सुधार।",
-  "mr": "छोटी स्क्रीन आता स्वच्छ बदलते आणि सुरू होताना नवीन ॲनिमेशन दाखवते; बंद करताना स्वच्छ निरोप; दिव्याचे रंग स्थिर; फोन बदलणे सोपे; आणि अनेक सुधारणा."
+  "en": "Every spoken language now has backup voices and never falls silent (Russian fixed); an offline voice when there is no internet; faster, steadier AI answers and translations checked for the right script.",
+  "hi": "हर भाषा के लिए अब बैकअप आवाज़ें हैं, छड़ी कभी चुप नहीं रहती (रूसी ठीक); इंटरनेट न हो तब भी आवाज़; AI जवाब तेज़ और भरोसेमंद, और अनुवाद की लिपि जाँची जाती है।",
+  "mr": "प्रत्येक भाषेसाठी आता बॅकअप आवाज आहेत, कांडी कधीही गप्प राहत नाही (रशियन दुरुस्त); इंटरनेट नसतानाही आवाज; AI उत्तरे जलद आणि विश्वासार्ह, आणि भाषांतराची लिपी तपासली जाते."
  },
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "Bsbf4cAuNAPs60yWMhLRBg=="
+  "salt": "h5Kw5ukJoTQeTmzBgunHoA=="
  },
  "check": {
-  "iv": "wElFdvtudDPdjglK",
-  "data": "l7HJcjMC/xkd+v/CfnQX6DSIeeHvY6c1z8TcfuiWX1vkIg=="
+  "iv": "r2t/wtnukYlZLV2c",
+  "data": "R8VAYtH2AmSOmaWCC/IeSiaAokHyhOet5aOnnE7/iADtfA=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 976086,
-  "encSize": 976102,
+  "size": 981417,
+  "encSize": 981433,
   "chunks": 1,
-  "iv": "JVLVoASK10maKRdA",
-  "sha256": "af4bfa88e992fc603396750e273277be57df0c87a2e15777e328a831319a0535"
+  "iv": "jDUSWEaoEAkYoB4e",
+  "sha256": "c03127accb5a1ff1fb6fba00996049c3c3ebd4ad582a041592e9e05701e3f6a8"
  }
 }
