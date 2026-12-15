@@ -1,27 +1,27 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.40",
+ "version": "2.5.41",
  "packed": "2026-12-15",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "o1x7UaEt1vRw8gaROzhlWg=="
+  "salt": "m7mFYGfYg4svmUObbWAGrw=="
  },
  "check": {
-  "iv": "w7D13I42THdj0Pjq",
-  "data": "nI5xAVQb4ZtliBDxvVtU7oiHYgH7n6KzjnJq3quNaNEYHg=="
+  "iv": "BR+tEmAY1weU/y8V",
+  "data": "shVN2Kl1Hvs4anaOeg23+K3Ddx6zsr/YLshUl1Pglxj4MQ=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "When another phone has the wand, it now names the farmer selected there, not the phone's paired name."
+   "Taking over the wand from a closed phone now takes about 6 seconds instead of 25."
   ],
   "hi": [
-   "जब छड़ी दूसरे फ़ोन पर हो, तो अब वहाँ चुने गए किसान का नाम दिखता है, फ़ोन का जोड़ा गया नाम नहीं।"
+   "बंद फ़ोन से छड़ी लेना अब 25 की जगह लगभग 6 सेकंड में होता है।"
   ],
   "mr": [
-   "कांडी दुसऱ्या फोनवर असताना, आता तिथे निवडलेल्या शेतकऱ्याचे नाव दिसते, फोनचे जोडलेले नाव नाही."
+   "बंद फोनकडून कांडी घेणे आता 25 ऐवजी सुमारे 6 सेकंदांत होते."
   ]
  },
  "files": [
@@ -29,49 +29,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.40-ARM64.apk",
+   "name": "FasalSathi-2.5.41-ARM64.apk",
    "url": "arm64.zip",
    "size": 39895856,
    "encSize": 39896016,
    "chunks": 10,
-   "iv": "jyo29PSN9QHxbXvd",
-   "sha256": "81a9379db90bb5215171e16632ac619e4f1f2ab3c5d690bbaf0c2386ba7d7b31"
+   "iv": "XFFWxVHFzwqtyDDI",
+   "sha256": "950c12b8be298d2ad89885730e6df098fec4b0fe52e380ac8b91f65a25a6a0fc"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.40-ARMv7.apk",
+   "name": "FasalSathi-2.5.41-ARMv7.apk",
    "url": "armv7.zip",
    "size": 38960544,
    "encSize": 38960704,
    "chunks": 10,
-   "iv": "OK44riV+ULuE2/BO",
-   "sha256": "2727f9c69a001a4ce17fbbb95bdb3e31b96ec415d007fc307970d55bbf83ff08"
+   "iv": "/ne/Ey7SV5ueFUgh",
+   "sha256": "41ea2633bb603bbf4bb018918e0bdc29ac51cc83ff0d23fca47f8204a4a1a0e4"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.40-x86_64.apk",
+   "name": "FasalSathi-2.5.41-x86_64.apk",
    "url": "x86_64.zip",
-   "size": 41485106,
-   "encSize": 41485266,
+   "size": 41485102,
+   "encSize": 41485262,
    "chunks": 10,
-   "iv": "7z0yamiguXCEZj6M",
-   "sha256": "df6d4491815899f84bd2ccaaea6cd051f8c0e2e3ca1281c09e4c9827b2c21f23"
+   "iv": "uGaHVZoghk4HZrcf",
+   "sha256": "aeebca4cce7ad78991a7d7a21397e663f77707d034a13417b395221cfdaee12d"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.40-Universal.apk",
+   "name": "FasalSathi-2.5.41-Universal.apk",
    "url": "universal.zip",
    "size": 89868022,
    "encSize": 89868374,
    "chunks": 22,
-   "iv": "06N+am2FTuVAnh9Q",
-   "sha256": "ece83bde4fa2d01c324d9b40c47ea0f0726087dcc89215551659cbcf68bdb95b"
+   "iv": "U+lg8GhvmCmiVWtQ",
+   "sha256": "c0b84f55a06766edb0ab781af64928633b7495a8e7355b31cdee2688e33dde84"
   }
  ]
 }

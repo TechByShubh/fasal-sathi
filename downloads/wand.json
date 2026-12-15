@@ -1,31 +1,31 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.29",
+ "version": "1.0.30",
  "packed": "2026-12-15",
- "notes": "Another phone is told which farmer is using the wand, not the phone's pairing name.",
+ "notes": "A phone that opens the app takes the wand about 6 seconds after the other phone stops using it (was 25).",
  "notes_i18n": {
-  "en": "Another phone is told which farmer is using the wand, not the phone's pairing name.",
-  "hi": "दूसरे फ़ोन को अब दिखता है कि कौन सा किसान छड़ी इस्तेमाल कर रहा है।",
-  "mr": "दुसऱ्या फोनला आता कळते की कोणता शेतकरी कांडी वापरत आहे."
+  "en": "A phone that opens the app takes the wand about 6 seconds after the other phone stops using it (was 25).",
+  "hi": "दूसरा फ़ोन इस्तेमाल बंद करे तो ऐप खोलने वाला फ़ोन लगभग 6 सेकंड में छड़ी ले लेता है (पहले 25)।",
+  "mr": "दुसरा फोन वापर थांबवल्यावर ॲप उघडणारा फोन सुमारे 6 सेकंदांत कांडी घेतो (आधी 25)."
  },
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "YQzFPvVnJ4bi6x+LBsbKug=="
+  "salt": "VFHdCzeyCTiIDCk9Pltyew=="
  },
  "check": {
-  "iv": "YR/h2iva/rjs1TF2",
-  "data": "W24gQ31dz2AWZ7iPgtyx0ksxQK1hPnRnxS6WSZdaohW1uw=="
+  "iv": "dnWDcTmTyYJ+OGB9",
+  "data": "aIVHPfGa7J9KSukrq+jeFcnaMHKo7lYqfXShW5l7gACYbw=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 981617,
-  "encSize": 981633,
+  "size": 981874,
+  "encSize": 981890,
   "chunks": 1,
-  "iv": "nKuuTqoMQIHcqf9R",
-  "sha256": "27e557507f77700bbdf9ec2dd99a400963d0d8100f01850ce66d8f9bfaeaca9c"
+  "iv": "1NIuP4o1QAvTM6yW",
+  "sha256": "f5d55062842ba9643eb4d1bb56e13c4cd6001d64195dafe7d74a156ceac26171"
  }
 }
