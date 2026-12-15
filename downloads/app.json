@@ -1,33 +1,36 @@
 {
  "app": "Fasal Sathi",
- "version": "2.5.34",
- "packed": "2026-12-10",
+ "version": "2.5.39",
+ "packed": "2026-12-15",
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "/ECu102LsWoR/3Ml6qfORQ=="
+  "salt": "i2JnpjoLP4BFGLdTpgp0Ag=="
  },
  "check": {
-  "iv": "lwrMsTrSk13YxcIJ",
-  "data": "UFupJZWXS07QzbQfHVvUgDEc+TBGarE1hayVAXW3ZVUl0Q=="
+  "iv": "VBGGQeL8Ber/fyMM",
+  "data": "Mc/mlKnnXhi++QW+LgRtIZAMnvAThflA4y8oNBl8n/n/hg=="
  },
  "chunk": 4194304,
  "notes": {
   "en": [
-   "Cards are no longer flat: each is a slab lit from above, with a glowing edge and faint soil-map lines.",
-   "Every tab lives in its own light: green for the field, blue for the wand, warm for the profile.",
-   "Language tiles, sheets and buttons get the same finish."
+   "When another phone is using the wand, the app says so steadily and takes over by itself, instead of flickering back to Find.",
+   "Clearer when the probe is in air or dry soil, and every nutrient is marked measured, estimated or missing.",
+   "Wand updates carry on across reconnects, and the camera hands over to the wand cleanly.",
+   "Unpairing now asks first, and Profile no longer shows an empty list."
   ],
   "hi": [
-   "कार्ड अब सपाट नहीं: हर कार्ड ऊपर से रोशन पट्टी है, चमकता किनारा और मिट्टी के नक्शे जैसी हल्की रेखाएँ।",
-   "हर टैब की अपनी रोशनी: खेत के लिए हरी, छड़ी के लिए नीली, प्रोफ़ाइल के लिए गुनगुनी।",
-   "भाषा के खाने, नीचे से खुलने वाले पन्ने और बटन भी वैसे ही।"
+   "जब दूसरा फ़ोन छड़ी चला रहा हो, ऐप यह साफ़ बताता है और बाद में खुद जुड़ जाता है; अब 'छड़ी खोजें' पर बार-बार नहीं लौटता।",
+   "प्रोब हवा या सूखी मिट्टी में हो तो साफ़ संदेश, और हर पोषक तत्व पर लिखा है: मापा गया, अनुमान या उपलब्ध नहीं।",
+   "दोबारा जुड़ने पर भी छड़ी का अपडेट चलता रहता है, और कैमरा छड़ी को ठीक से सौंपा जाता है।",
+   "फ़ोन अलग करने से पहले अब पूछा जाता है, और प्रोफ़ाइल में खाली सूची नहीं दिखती।"
   ],
   "mr": [
-   "कार्ड आता सपाट नाहीत: प्रत्येक कार्ड वरून उजळलेली पाटी आहे, चमकणारी कड आणि मातीच्या नकाशासारख्या हलक्या रेषा.",
-   "प्रत्येक टॅबचा स्वतःचा प्रकाश: शेतासाठी हिरवा, छडीसाठी निळा, प्रोफाइलसाठी उबदार.",
-   "भाषेचे चौकोन, खालून उघडणारी पाने आणि बटणेही तशीच."
+   "दुसरा फोन कांडी वापरत असताना ॲप ते स्पष्ट सांगते आणि नंतर आपोआप जोडते; आता 'कांडी शोधा' वर पुन्हा पुन्हा परत जात नाही.",
+   "प्रोब हवेत किंवा कोरड्या मातीत असल्यास स्पष्ट संदेश, आणि प्रत्येक पोषक घटकावर लिहिलेले: मोजलेले, अंदाज किंवा उपलब्ध नाही.",
+   "पुन्हा जोडल्यावरही कांडीचे अपडेट चालू राहते, आणि कॅमेरा कांडीकडे नीट सोपवला जातो.",
+   "फोन वेगळा करण्यापूर्वी आता विचारले जाते, आणि प्रोफाइलमध्ये रिकामी यादी दिसत नाही."
   ]
  },
  "files": [
@@ -35,49 +38,49 @@
    "id": "arm64",
    "arch": "ARM64",
    "note": "64-bit phones: almost every phone since 2019",
-   "name": "FasalSathi-2.5.34-ARM64.apk",
+   "name": "FasalSathi-2.5.39-ARM64.apk",
    "url": "arm64.zip",
    "size": 39895856,
    "encSize": 39896016,
    "chunks": 10,
-   "iv": "WxViza90f+4Ux61K",
-   "sha256": "4070b9424eb8b2c89873bce7cc5296836f76513a3becfc61950c08dd9f388686"
+   "iv": "0fcHPz2EUQtllyeg",
+   "sha256": "7006254e5e7d5f3113fb24ee68c920943aad0c3e08da0af6e9755b6ae1274c0c"
   },
   {
    "id": "armv7",
    "arch": "ARMv7",
    "note": "32-bit and older phones",
-   "name": "FasalSathi-2.5.34-ARMv7.apk",
+   "name": "FasalSathi-2.5.39-ARMv7.apk",
    "url": "armv7.zip",
-   "size": 38911392,
-   "encSize": 38911552,
+   "size": 38960544,
+   "encSize": 38960704,
    "chunks": 10,
-   "iv": "nJ5ACvTApgVEZBft",
-   "sha256": "dd968d8097e95c77b1f597a4a761f1d39ffb822e88614b1cd34c566a27a2e1cf"
+   "iv": "lqvbjOtHKC007cFi",
+   "sha256": "69094d3844a93e1bc895aa9aba8a3e8126d1919433a0defe3430c38c3ab1b952"
   },
   {
    "id": "x86_64",
    "arch": "x86_64",
    "note": "Chromebooks and emulators",
-   "name": "FasalSathi-2.5.34-x86_64.apk",
+   "name": "FasalSathi-2.5.39-x86_64.apk",
    "url": "x86_64.zip",
    "size": 41485102,
    "encSize": 41485262,
    "chunks": 10,
-   "iv": "kYg3U6JZn7i1WvcP",
-   "sha256": "d483a3578f2b9424b284b375f92594883313ce1c7c4c6f237771294f94fd9ca0"
+   "iv": "an85c3OK1ybwbsID",
+   "sha256": "870574bf405a029f45899d13561b3a799655c9bf20d34dea28b7537dacfd0523"
   },
   {
    "id": "universal",
    "arch": "Universal",
    "note": "Any Android device - bigger download",
-   "name": "FasalSathi-2.5.34-Universal.apk",
+   "name": "FasalSathi-2.5.39-Universal.apk",
    "url": "universal.zip",
-   "size": 89818870,
-   "encSize": 89819222,
+   "size": 89868022,
+   "encSize": 89868374,
    "chunks": 22,
-   "iv": "XSAcN1uuLOF3k9tt",
-   "sha256": "ebd70126839e7cb760526954b9ff37f16eb96bf62de46e7554c473af9e65f8f7"
+   "iv": "FUetm1lZ46Ul7xAp",
+   "sha256": "e1683704059f1a3fd04e837001b5bd1be0f7e8d07c63571de803caebf32ede16"
   }
  ]
 }

@@ -1,31 +1,31 @@
 {
  "app": "Fasal Sathi Wand",
- "version": "1.0.14",
- "packed": "2026-12-10",
- "notes": "",
+ "version": "1.0.26",
+ "packed": "2026-12-15",
+ "notes": "Smoother small screen with a new start-up animation, a clean goodbye when switching off, steadier light colours, quicker phone handover and many fixes.",
  "notes_i18n": {
-  "en": "",
-  "hi": "जोड़ने का कोड बड़ा दिखता है; लंबे जवाब आवाज़ के साथ पन्ने बदलते हैं; रुकने पर सवाल नहीं कटता; मनगढ़ंत सवाल नहीं; प्रोब जाँच में बटन दिखते हैं।",
-  "mr": "जोडणी कोड मोठा दिसतो; लांब उत्तरे आवाजासोबत पाने बदलतात; थांबल्यावर प्रश्न कापला जात नाही; खोटे प्रश्न नाहीत; प्रोब तपासणीत बटणे दिसतात."
+  "en": "Smoother small screen with a new start-up animation, a clean goodbye when switching off, steadier light colours, quicker phone handover and many fixes.",
+  "hi": "छोटी स्क्रीन अब साफ़ बदलती है और चालू होते समय नया एनिमेशन दिखाती है; बंद करते समय साफ़ विदाई; रोशनी के रंग स्थिर; फ़ोन बदलना आसान; और कई सुधार।",
+  "mr": "छोटी स्क्रीन आता स्वच्छ बदलते आणि सुरू होताना नवीन ॲनिमेशन दाखवते; बंद करताना स्वच्छ निरोप; दिव्याचे रंग स्थिर; फोन बदलणे सोपे; आणि अनेक सुधारणा."
  },
  "kdf": {
   "name": "PBKDF2",
   "hash": "SHA-256",
   "iterations": 310000,
-  "salt": "YAwob3tICvU5R/2l4OYFSA=="
+  "salt": "Bsbf4cAuNAPs60yWMhLRBg=="
  },
  "check": {
-  "iv": "wapV3CrAxjhRVNFj",
-  "data": "+t8LZKoiNW743h7tBWXIXUIYy5aDewuMYxBiWbrzdnBXDA=="
+  "iv": "wElFdvtudDPdjglK",
+  "data": "l7HJcjMC/xkd+v/CfnQX6DSIeeHvY6c1z8TcfuiWX1vkIg=="
  },
  "chunk": 4194304,
  "file": {
   "id": "wand",
   "url": "wand.zip",
-  "size": 966032,
-  "encSize": 966048,
+  "size": 976086,
+  "encSize": 976102,
   "chunks": 1,
-  "iv": "w0kBTKdeEzUvtf+n",
-  "sha256": "37bdf1f4b62eb699a39f6ce96c27153dea657e903d0b5fc79d8e88773d9ea349"
+  "iv": "JVLVoASK10maKRdA",
+  "sha256": "af4bfa88e992fc603396750e273277be57df0c87a2e15777e328a831319a0535"
  }
 }
